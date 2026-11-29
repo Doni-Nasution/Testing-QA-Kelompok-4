@@ -1,4 +1,4 @@
-﻿*** Settings ***
+*** Settings ***
 Documentation     Test Interface Layer (Web), SPIKE D04.
 ...               Keyword low-level (simple). Navigation = aksi input, Verification = pengecekan output.
 ...               Tidak berisi logika bisnis (itu tugas Domain Layer, D07/D10).
@@ -44,3 +44,29 @@ Verify Field Has Value
     ...    Parameter: locator (wajib); expected (wajib).
     [Arguments]    ${locator}    ${expected}
     Get Property    ${locator}    value    ==    ${expected}
+
+Wait For Element
+    [Documentation]    [Navigation, sinkronisasi] Menunggu elemen mencapai state tertentu. Tidak menilai hasil bisnis.
+    ...    Parameter: locator (wajib); state (default visible; opsi attached|visible|hidden|detached); timeout (default ${TIMEOUT}).
+    [Arguments]    ${locator}    ${state}=visible    ${timeout}=${TIMEOUT}
+    Wait For Elements State    ${locator}    ${state}    timeout=${timeout}
+
+Verify Element Is Visible
+    [Documentation]    [Verification] Memastikan elemen terlihat di halaman.
+    ...    Parameter: locator (wajib); timeout (default ${TIMEOUT}).
+    [Arguments]    ${locator}    ${timeout}=${TIMEOUT}
+    Wait For Elements State    ${locator}    visible    timeout=${timeout}
+
+Verify Element Text Contains
+    [Documentation]    [Verification] Memastikan teks elemen memuat potongan teks yang diharapkan.
+    ...    Parameter: locator (wajib); expected (wajib).
+    [Arguments]    ${locator}    ${expected}
+    Get Text    ${locator}    *=    ${expected}
+
+Verify Element Text Is Not Empty
+    [Documentation]    [Verification] Memastikan elemen terlihat dan teksnya tidak kosong.
+    ...    Parameter: locator (wajib); timeout (default ${TIMEOUT}).
+    [Arguments]    ${locator}    ${timeout}=${TIMEOUT}
+    Wait For Elements State    ${locator}    visible    timeout=${timeout}
+    ${text}=    Get Text    ${locator}
+    Should Not Be Empty    ${text}    msg=Teks elemen kosong: ${locator}
