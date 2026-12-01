@@ -7,7 +7,7 @@
 | Implementasi | `automation/resources/interface/web.resource` (Robot Framework + Browser library / Playwright) |
 | Referensi | ISO/IEC/IEEE 29119-5:2024 Cl.7.3.2 (Test Interface Layer); Annex A (penamaan imperatif); Tabel F.1 |
 | Pemilik | Ghatfani (Test Automation Expert, D.4) |
-| Status | DRAF v0.1, 2026-11-29 |
+| Status | DRAF v0.2, 2026-12-01 |
 
 ## 1. Prinsip Desain
 - **Navigation** = aksi input terhadap SUT (buka, ketik, klik, tunggu). **Verification** = pengecekan output (URL, nilai field, keterlihatan, teks). Keduanya tidak dicampur dalam satu keyword.
@@ -19,7 +19,7 @@
 ## 2. Daftar Keyword (format Tabel F.1)
 | ID | Keyword | Tipe | Parameter (default) | Deskripsi |
 |---|---|---|---|---|
-| IK-WEB-01 | Open Page | Navigation | `url` (`${BASE_URL}`); `browser` (`chromium`); `headless` (`${HEADLESS}` = True) | Membuka browser baru, konteks baru (viewport 1280x720), lalu memuat halaman |
+| IK-WEB-01 | Open Page | Navigation | `url` (`${BASE_URL}`); `browser` (`chromium`); `headless` (`${HEADLESS}` = True) | Membuka halaman pada context baru (viewport 1280x720). Browser dibuat sekali lalu dipakai ulang antar pemanggilan |
 | IK-WEB-02 | Input Text Into Field | Navigation | `locator` (wajib); `text` (wajib) | Mengosongkan lalu mengisi field. **Tidak mengirim/submit** |
 | IK-WEB-03 | Click Element | Navigation | `locator` (wajib) | Mengklik elemen |
 | IK-WEB-04 | Wait For Element | Navigation (sinkronisasi) | `locator` (wajib); `state` (`visible`; opsi `attached`/`visible`/`hidden`/`detached`); `timeout` (`${TIMEOUT}` = 30s) | Menunggu elemen mencapai state tertentu. Tidak menilai hasil bisnis |
@@ -28,6 +28,8 @@
 | IK-WEB-07 | Verify Element Is Visible | Verification | `locator` (wajib); `timeout` (`${TIMEOUT}`) | Memastikan elemen terlihat |
 | IK-WEB-08 | Verify Element Text Contains | Verification | `locator` (wajib); `expected` (wajib) | Memastikan teks elemen memuat potongan teks yang diharapkan |
 | IK-WEB-09 | Verify Element Text Is Not Empty | Verification | `locator` (wajib); `timeout` (`${TIMEOUT}`) | Memastikan elemen terlihat dan teksnya tidak kosong |
+| IK-WEB-10 | Close Page Context | Navigation (housekeeping) | - | Menutup context aktif agar test berikutnya terisolasi. Tidak gagal bila tidak ada context |
+| IK-WEB-11 | End Test Session | Navigation (housekeeping) | - | Menutup semua browser; dipakai di Suite Teardown |
 
 Catatan klasifikasi: `Wait For Element` diklasifikasikan Navigation (sinkronisasi) karena tidak menilai hasil bisnis, tetapi gagal bila timeout. Hal ini dicatat sebagai keputusan desain.
 
@@ -79,3 +81,4 @@ Open Consultation Chat
 | Versi | Tanggal | Perubahan | Oleh |
 |---|---|---|---|
 | 0.1 | 2026-11-29 | Draf awal, 9 keyword | ghatfani |
+| 0.2 | 2026-12-01 | Open Page memakai ulang browser; +2 keyword housekeeping | ghatfani |
