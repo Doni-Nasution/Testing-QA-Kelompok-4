@@ -1,0 +1,11 @@
+message_id,category,message
+MSG-001,valid,"Halo, saya ingin konsultasi pembuatan Starter / Landing Page (Web Profile Basic) untuk bisnis saya."
+MSG-002,valid,"Halo, saya ingin konsultasi pembuatan Professional Web untuk bisnis saya."
+MSG-003,valid,"Halo, saya ingin konsultasi pembuatan E-Commerce / Toko Online (F&B / Retail) untuk bisnis saya."
+MSG-004,valid,"Halo, saya ingin konsultasi pembuatan Starter / Landing Page (Web Profile Basic) untuk bisnis saya."
+MSG-005,valid,"Halo, saya ingin konsultasi pembuatan Professional Web untuk bisnis saya."
+MSG-006,valid,"Halo, saya ingin konsultasi pembuatan E-Commerce / Toko Online (F&B / Retail) untuk bisnis saya."
+MSG-007,edge_quotes,"Saya butuh website ""company profile"" & katalog produk 'toko kue'."
+MSG-008,edge_special_chars,Estimasi biaya sistem POS + inventory (SQL/NoSQL) <Rp 5jt> @2026?
+MSG-009,edge_emoji,Halo tim Wave Projects! Saya mau konsultasi aplikasi mobile 🚀📱✨
+MSG-010,edge_long_text,"Saya ingin membangun platform manajemen proyek internal dengan fitur pelacakan tugas, laporan otomatis, integrasi notifikasi, dan dashboard analitik untuk sekitar 50 pengguna aktif setiap hari."
