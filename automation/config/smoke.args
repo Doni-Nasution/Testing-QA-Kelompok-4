@@ -1,0 +1,4 @@
+--name Smoke Wave Projects
+--include smoke
+--outputdir automation/results/smoke
+--loglevel INFO
