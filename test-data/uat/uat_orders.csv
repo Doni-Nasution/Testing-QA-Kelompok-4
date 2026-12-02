@@ -1,0 +1,11 @@
+nama,email,whatsapp,paket,case_type
+Budi Nugroho,order.user01@example.com,081300002001,Starter / Landing Page (Web Profile Basic),valid
+Dewi Nugroho,order.user02@example.com,081300002002,Professional Web,valid
+Fajar Kusuma,order.user03@example.com,081300002003,E-Commerce / Toko Online (F&B / Retail),valid
+Nadia Permata,order.user04@example.com,081300002004,Starter / Landing Page (Web Profile Basic),valid
+Rizky Santoso,order.user05@example.com,081300002005,Professional Web,valid
+Bagus Pratama,order.user06@example.com,081300002006,E-Commerce / Toko Online (F&B / Retail),valid
+Rina Hidayat,order.user07@example.com,081300002007,Starter / Landing Page (Web Profile Basic),valid
+Putri Saputra,order.user08@example.com,081300002008,Professional Web,valid
+Andi Kusuma,order.edge09@example.com,12345,E-Commerce / Toko Online (F&B / Retail),edge_invalid_whatsapp
+,order.edge10@example.com,081300002010,Starter / Landing Page (Web Profile Basic),edge_empty_nama
