@@ -1,0 +1,11 @@
+user_id,nama,email,whatsapp,peran
+USR-001,Hendra Wijaya,uat.user01@example.com,081200001001,Customer
+USR-002,Budi Saputra,uat.user02@example.com,081200001002,Visitor
+USR-003,Dewi Kusuma,uat.user03@example.com,081200001003,Customer
+USR-004,Andi Wijaya,uat.user04@example.com,081200001004,Visitor
+USR-005,Hendra Nugroho,uat.user05@example.com,081200001005,Customer
+USR-006,Siti Permata,uat.user06@example.com,081200001006,Visitor
+USR-007,Fajar Santoso,uat.user07@example.com,081200001007,Customer
+USR-008,Budi Wijaya,uat.user08@example.com,081200001008,Visitor
+USR-009,Dewi Kusuma,uat.user09@example.com,081200001009,Customer
+USR-010,Dimas Permata,uat.user10@example.com,081200001010,Visitor

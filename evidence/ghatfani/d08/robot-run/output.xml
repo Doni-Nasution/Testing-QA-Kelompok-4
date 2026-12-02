@@ -1,0 +1,338 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.5.1 (Python 3.10.6 on win32)" generated="2026-11-29T16:17:01.657097" rpa="false" schemaversion="5">
+<suite id="s1" name="Spike Web" source="C:\Users\MassBull\Documents\Testing-QA-Kelompok-4\automation\suites\spike\spike_web.robot">
+<test id="s1-t1" name="SPIKE-01 Open Page Shows Home" line="14">
+<kw name="Open Page" owner="web">
+<kw name="New Browser" owner="Browser">
+<msg time="2026-11-29T16:17:02.384728" level="INFO">{"browser": "chromium", "headless": true, "chromiumSandbox": false, "devtools": false, "handleSIGHUP": true, "handleSIGINT": true, "handleSIGTERM": true, "slowMo": 0.0, "timeout": 30000.0, "tracesDir": "C:\\Users\\MassBull\\Documents\\Testing-QA-Kelompok-4\\evidence\\ghatfani\\d08\\robot-run\\browser\\traces\\temp\\b78da27a-4745-42e5-bae4-a8b48d8acf31"}</msg>
+<msg time="2026-11-29T16:17:02.426703" level="INFO">Starting Browser process C:\Users\MassBull\Documents\Testing-QA-Kelompok-4\.venv\lib\site-packages\Browser\wrapper\index.js using at 127.0.0.1:63368</msg>
+<msg time="2026-11-29T16:17:03.725284" level="INFO">Successfully created browser with options: {"browser":"chromium","headless":true,"chromiumSandbox":false,"devtools":false,"handleSIGHUP":true,"handleSIGINT":true,"handleSIGTERM":true,"slowMo":0,"timeout":30000,"tracesDir":"C:\\Users\\MassBull\\Documents\\Testing-QA-Kelompok-4\\evidence\\ghatfani\\d08\\robot-run\\browser\\traces\\temp\\b78da27a-4745-42e5-bae4-a8b48d8acf31"}</msg>
+<arg>browser=${browser}</arg>
+<arg>headless=${headless}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new playwright Browser with specified options.</doc>
+<status status="PASS" start="2026-11-29T16:17:02.382717" elapsed="1.346257"/>
+</kw>
+<kw name="New Context" owner="Browser">
+<msg time="2026-11-29T16:17:03.735428" level="INFO">{
+  "acceptDownloads": true,
+  "bypassCSP": false,
+  "forcedColors": "none",
+  "ignoreHTTPSErrors": false,
+  "javaScriptEnabled": true,
+  "offline": false,
+  "reducedMotion": "no-preference",
+  "serviceWorkers": "allow",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  }
+}</msg>
+<msg time="2026-11-29T16:17:03.748937" level="INFO">Successfully created context. </msg>
+<msg time="2026-11-29T16:17:03.748937" level="INFO">{'acceptDownloads': True, 'bypassCSP': False, 'forcedColors': 'none', 'ignoreHTTPSErrors': False, 'javaScriptEnabled': True, 'offline': False, 'reducedMotion': 'no-preference', 'serviceWorkers': 'allow', 'viewport': {'width': 1280, 'height': 720}}</msg>
+<arg>viewport={'width': 1280, 'height': 720}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new BrowserContext with specified options.</doc>
+<status status="PASS" start="2026-11-29T16:17:03.730981" elapsed="0.018880"/>
+</kw>
+<kw name="Set Browser Timeout" owner="Browser">
+<arg>${TIMEOUT}</arg>
+<tag>Config</tag>
+<tag>Setter</tag>
+<doc>Sets the timeout used by most input and getter keywords.</doc>
+<status status="PASS" start="2026-11-29T16:17:03.750369" elapsed="0.005602"/>
+</kw>
+<kw name="New Page" owner="Browser">
+<msg time="2026-11-29T16:17:05.426437" level="INFO">Successfully initialized new page object and opened url: https://wave-projects-center-id.vercel.app</msg>
+<arg>${url}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Open a new Page.</doc>
+<status status="PASS" start="2026-11-29T16:17:03.755971" elapsed="1.670466"/>
+</kw>
+<doc>[Navigation] Membuka browser lalu halaman tertentu.
+Parameter: url (default https://wave-projects-center-id.vercel.app); browser (default chromium); headless (default True).</doc>
+<status status="PASS" start="2026-11-29T16:17:02.380758" elapsed="3.045679"/>
+</kw>
+<kw name="Verify URL Contains" owner="web">
+<kw name="Get Url" owner="Browser">
+<arg>*=</arg>
+<arg>${expected}</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns the current URL.</doc>
+<status status="PASS" start="2026-11-29T16:17:05.434440" elapsed="0.007333"/>
+</kw>
+<arg>wave-projects-center-id.vercel.app</arg>
+<doc>[Verification] Memastikan URL saat ini memuat potongan teks yang diharapkan.
+Parameter: expected (wajib).</doc>
+<status status="PASS" start="2026-11-29T16:17:05.433276" elapsed="0.010791"/>
+</kw>
+<tag>navigation</tag>
+<tag>spike</tag>
+<status status="PASS" start="2026-11-29T16:17:02.378277" elapsed="3.065790"/>
+</test>
+<test id="s1-t2" name="SPIKE-02 Click Element Navigates To Chat" line="19">
+<kw name="Click Element" owner="web">
+<kw name="Click" owner="Browser">
+<msg time="2026-11-29T16:17:05.455005" level="INFO">Clicks the element 'css=a[href$="/chat"] &gt;&gt; nth=0'.</msg>
+<arg>${locator}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-29T16:17:05.455005" elapsed="0.242195"/>
+</kw>
+<arg>${NAV_CHAT}</arg>
+<doc>[Navigation] Mengklik sebuah elemen.
+Parameter: locator (wajib), selector Browser, mis. css=a[href$="/chat"] &gt;&gt; nth=0</doc>
+<status status="PASS" start="2026-11-29T16:17:05.455005" elapsed="0.242195"/>
+</kw>
+<kw name="Verify URL Contains" owner="web">
+<kw name="Get Url" owner="Browser">
+<arg>*=</arg>
+<arg>${expected}</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns the current URL.</doc>
+<status status="PASS" start="2026-11-29T16:17:05.697200" elapsed="0.069802"/>
+</kw>
+<arg>/chat</arg>
+<doc>[Verification] Memastikan URL saat ini memuat potongan teks yang diharapkan.
+Parameter: expected (wajib).</doc>
+<status status="PASS" start="2026-11-29T16:17:05.697200" elapsed="0.069802"/>
+</kw>
+<tag>navigation</tag>
+<tag>spike</tag>
+<status status="PASS" start="2026-11-29T16:17:05.449153" elapsed="0.317849"/>
+</test>
+<test id="s1-t3" name="SPIKE-03 Input Text Into Field Fills Chat Input" line="24">
+<kw name="Input Text Into Field" owner="web">
+<kw name="Fill Text" owner="Browser">
+<msg time="2026-11-29T16:17:05.791615" level="INFO">Fills the text 'Halo, ini uji otomatis QA (tidak dikirim)' in the given field.</msg>
+<arg>${locator}</arg>
+<arg>${text}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-11-29T16:17:05.791615" elapsed="0.372489"/>
+</kw>
+<arg>${CHAT_INPUT}</arg>
+<arg>${SAMPLE_TEXT}</arg>
+<doc>[Navigation] Mengosongkan lalu mengisi sebuah field. TIDAK mengirim/submit.
+Parameter: locator (wajib); text (wajib).</doc>
+<status status="PASS" start="2026-11-29T16:17:05.791615" elapsed="0.372489"/>
+</kw>
+<kw name="Verify Field Has Value" owner="web">
+<kw name="Get Property" owner="Browser">
+<msg time="2026-11-29T16:17:06.208100" level="INFO">Property: 'Halo, ini uji otomatis QA (tidak dikirim)'</msg>
+<arg>${locator}</arg>
+<arg>value</arg>
+<arg>==</arg>
+<arg>${expected}</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns the ``property`` of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-29T16:17:06.172616" elapsed="0.035484"/>
+</kw>
+<arg>${CHAT_INPUT}</arg>
+<arg>${SAMPLE_TEXT}</arg>
+<doc>[Verification] Memastikan nilai sebuah field sama dengan yang diharapkan.
+Parameter: locator (wajib); expected (wajib).</doc>
+<status status="PASS" start="2026-11-29T16:17:06.169932" elapsed="0.038168"/>
+</kw>
+<kw name="Take Screenshot" owner="Browser">
+<msg time="2026-11-29T16:17:09.314158" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="browser/screenshot/robotframework-browser-screenshot-1.png" target="_blank"&gt;&lt;img src="browser/screenshot/robotframework-browser-screenshot-1.png" style="max-width:800px;max-height:800px;"/&gt;&lt;/a&gt;</msg>
+<tag>PageContent</tag>
+<doc>Takes a screenshot of the current window or element and saves it to disk.</doc>
+<status status="PASS" start="2026-11-29T16:17:06.211747" elapsed="3.102411"/>
+</kw>
+<tag>navigation</tag>
+<tag>spike</tag>
+<status status="PASS" start="2026-11-29T16:17:05.773427" elapsed="3.540731"/>
+</test>
+<test id="s1-t4" name="SPIKE-04 Verify Element Is Visible On Chat Page" line="30">
+<kw name="Open Page" owner="web">
+<kw name="New Browser" owner="Browser">
+<msg time="2026-11-29T16:17:09.323844" level="INFO">Switching browser to browser=a66f0bce-3b1c-4364-93e0-093b7f549694</msg>
+<msg time="2026-11-29T16:17:09.328556" level="INFO">Successfully changed active browser: browser=a66f0bce-3b1c-4364-93e0-093b7f549694</msg>
+<msg time="2026-11-29T16:17:09.328556" level="INFO">Reusing existing browser with id: browser=a66f0bce-3b1c-4364-93e0-093b7f549694</msg>
+<arg>browser=${browser}</arg>
+<arg>headless=${headless}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new playwright Browser with specified options.</doc>
+<status status="PASS" start="2026-11-29T16:17:09.323844" elapsed="0.004712"/>
+</kw>
+<kw name="New Context" owner="Browser">
+<msg time="2026-11-29T16:17:09.332669" level="INFO">{
+  "acceptDownloads": true,
+  "bypassCSP": false,
+  "forcedColors": "none",
+  "ignoreHTTPSErrors": false,
+  "javaScriptEnabled": true,
+  "offline": false,
+  "reducedMotion": "no-preference",
+  "serviceWorkers": "allow",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  }
+}</msg>
+<msg time="2026-11-29T16:17:09.337110" level="INFO">Successfully created context. </msg>
+<msg time="2026-11-29T16:17:09.337110" level="INFO">{'acceptDownloads': True, 'bypassCSP': False, 'forcedColors': 'none', 'ignoreHTTPSErrors': False, 'javaScriptEnabled': True, 'offline': False, 'reducedMotion': 'no-preference', 'serviceWorkers': 'allow', 'viewport': {'width': 1280, 'height': 720}}</msg>
+<arg>viewport={'width': 1280, 'height': 720}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new BrowserContext with specified options.</doc>
+<status status="PASS" start="2026-11-29T16:17:09.328556" elapsed="0.008554"/>
+</kw>
+<kw name="Set Browser Timeout" owner="Browser">
+<arg>${TIMEOUT}</arg>
+<tag>Config</tag>
+<tag>Setter</tag>
+<doc>Sets the timeout used by most input and getter keywords.</doc>
+<status status="PASS" start="2026-11-29T16:17:09.337110" elapsed="0.000000"/>
+</kw>
+<kw name="New Page" owner="Browser">
+<msg time="2026-11-29T16:17:13.739014" level="INFO">Successfully initialized new page object and opened url: https://wave-projects-center-id.vercel.app</msg>
+<arg>${url}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Open a new Page.</doc>
+<status status="PASS" start="2026-11-29T16:17:09.337110" elapsed="4.401904"/>
+</kw>
+<doc>[Navigation] Membuka browser lalu halaman tertentu.
+Parameter: url (default https://wave-projects-center-id.vercel.app); browser (default chromium); headless (default True).</doc>
+<status status="PASS" start="2026-11-29T16:17:09.323844" elapsed="4.415170"/>
+</kw>
+<kw name="Verify Element Is Visible" owner="web">
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-11-29T16:17:13.780979" level="INFO">Waited for Element with selector css=a[href$="/chat"] &gt;&gt; nth=0 at state visible</msg>
+<arg>${locator}</arg>
+<arg>visible</arg>
+<arg>timeout=${timeout}</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-11-29T16:17:13.742315" elapsed="0.040288"/>
+</kw>
+<arg>${NAV_CHAT}</arg>
+<doc>[Verification] Memastikan elemen terlihat di halaman.
+Parameter: locator (wajib); timeout (default 30s).</doc>
+<status status="PASS" start="2026-11-29T16:17:13.739014" elapsed="0.043589"/>
+</kw>
+<tag>spike</tag>
+<tag>verification</tag>
+<status status="PASS" start="2026-11-29T16:17:09.322162" elapsed="4.460441"/>
+</test>
+<test id="s1-t5" name="SPIKE-05 Verify Element Text Is Not Empty For Home Title" line="35">
+<kw name="Verify Element Text Is Not Empty" owner="web">
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-11-29T16:17:13.798259" level="INFO">Waited for Element with selector css=h1 &gt;&gt; nth=0 at state visible</msg>
+<arg>${locator}</arg>
+<arg>visible</arg>
+<arg>timeout=${timeout}</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-11-29T16:17:13.790969" elapsed="0.007290"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-29T16:17:13.825953" level="INFO">Text: ['Inovasi Teknologi\nMasa Depan.']</msg>
+<msg time="2026-11-29T16:17:13.825953" level="INFO">${text} = Inovasi Teknologi
+Masa Depan.</msg>
+<var>${text}</var>
+<arg>${locator}</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-29T16:17:13.798259" elapsed="0.027694"/>
+</kw>
+<kw name="Should Not Be Empty" owner="BuiltIn">
+<msg time="2026-11-29T16:17:13.825953" level="INFO">Length is 29.</msg>
+<arg>${text}</arg>
+<arg>msg=Teks elemen kosong: ${locator}</arg>
+<doc>Verifies that the given item is not empty.</doc>
+<status status="PASS" start="2026-11-29T16:17:13.825953" elapsed="0.000000"/>
+</kw>
+<arg>${HERO_TITLE}</arg>
+<doc>[Verification] Memastikan elemen terlihat dan teksnya tidak kosong.
+Parameter: locator (wajib); timeout (default 30s).</doc>
+<status status="PASS" start="2026-11-29T16:17:13.789918" elapsed="0.036035"/>
+</kw>
+<tag>spike</tag>
+<tag>verification</tag>
+<status status="PASS" start="2026-11-29T16:17:13.787196" elapsed="0.038757"/>
+</test>
+<test id="s1-t6" name="SPIKE-06 Wait For Element And Verify Text Contains" line="39">
+<kw name="Wait For Element" owner="web">
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-11-29T16:17:13.860889" level="INFO">Waited for Element with selector css=a[href$="/chat"] &gt;&gt; nth=0 at state visible</msg>
+<arg>${locator}</arg>
+<arg>${state}</arg>
+<arg>timeout=${timeout}</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-11-29T16:17:13.849247" elapsed="0.011642"/>
+</kw>
+<arg>${NAV_CHAT}</arg>
+<doc>[Navigation, sinkronisasi] Menunggu elemen mencapai state tertentu. Tidak menilai hasil bisnis.
+Parameter: locator (wajib); state (default visible; opsi attached|visible|hidden|detached); timeout (default 30s).</doc>
+<status status="PASS" start="2026-11-29T16:17:13.847234" elapsed="0.013655"/>
+</kw>
+<kw name="Verify Element Text Contains" owner="web">
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-29T16:17:13.884145" level="INFO">Text: ['KONSULTASI AI']</msg>
+<arg>${locator}</arg>
+<arg>*=</arg>
+<arg>${expected}</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-29T16:17:13.867078" elapsed="0.017067"/>
+</kw>
+<arg>${NAV_CHAT}</arg>
+<arg>KONSULTASI AI</arg>
+<doc>[Verification] Memastikan teks elemen memuat potongan teks yang diharapkan.
+Parameter: locator (wajib); expected (wajib).</doc>
+<status status="PASS" start="2026-11-29T16:17:13.860889" elapsed="0.023256"/>
+</kw>
+<tag>spike</tag>
+<tag>verification</tag>
+<status status="PASS" start="2026-11-29T16:17:13.842332" elapsed="0.041813"/>
+</test>
+<kw name="Close Browser" owner="Browser" type="TEARDOWN">
+<msg time="2026-11-29T16:17:14.764852" level="INFO">Closed browser</msg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-11-29T16:17:13.884145" elapsed="0.880707"/>
+</kw>
+<doc>SPIKE D04 &amp; D08: validasi keyword Test Interface Layer pada SUT Wave Projects.
+Hanya baca dan ketik. Tidak ada pesan dikirim, tidak ada transaksi.</doc>
+<status status="PASS" start="2026-11-29T16:17:01.659922" elapsed="13.104930"/>
+</suite>
+<statistics>
+<total>
+<stat pass="6" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+<stat pass="3" fail="0" skip="0">navigation</stat>
+<stat pass="6" fail="0" skip="0">spike</stat>
+<stat pass="3" fail="0" skip="0">verification</stat>
+</tag>
+<suite>
+<stat name="Spike Web" id="s1" pass="6" fail="0" skip="0">Spike Web</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
