@@ -6,7 +6,7 @@ param(
 $repo = Split-Path -Parent $PSScriptRoot
 Push-Location $repo
 try {
-    $robotArgs = @("--argumentfile", "automation/config/smoke.args")
+    $robotArgs = @("--argumentfile", "automation/config/report.args", "--argumentfile", "automation/config/smoke.args")
     if ($Headed) { $robotArgs += @("-v", "HEADLESS:False") }
     if ($DryRun) { $robotArgs += "--dryrun" }
     $robotArgs += "automation/suites/smoke/smoke.robot"
