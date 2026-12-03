@@ -1,0 +1,21 @@
+Risk_ID,Module,Risk_Description,Impact,Likelihood,Impact_Score,Risk_Score,Priority,Mitigation_Test_Strategy,Owner,Status
+R-001,Navigation,Menu navigasi tidak berfungsi,Pengguna tidak dapat mengakses halaman tujuan,3,3,9,Medium,Navigation Testing,Domain Expert,Identified
+R-002,Package Selection,Paket layanan tidak dapat dipilih,Pengguna gagal memilih layanan,3,4,12,High,Functional Testing,Domain Expert,Identified
+R-003,Package Selection,Informasi harga paket tidak sesuai,Kesalahan informasi biaya layanan,3,4,12,High,Data Validation Testing,Domain Expert,Identified
+R-004,AI Consultation,Fitur konsultasi AI gagal memberikan respons,Pengguna tidak memperoleh informasi konsultasi,4,3,12,High,Functional Testing,Domain Expert,Identified
+R-005,AI Consultation,Respons AI tidak relevan,Pengguna menerima informasi yang tidak sesuai,3,3,9,Medium,Response Validation Testing,Domain Expert,Identified
+R-006,Checkout,Form checkout menerima data kosong,Data pemesanan tidak lengkap,4,4,16,High,Negative Testing,Domain Expert,Identified
+R-007,Checkout,Total harga pemesanan tidak sesuai,Kesalahan biaya transaksi,3,5,15,High,Calculation Testing,Domain Expert,Identified
+R-008,Checkout,Pemesanan gagal diproses,Pengguna tidak dapat menyelesaikan pemesanan,4,5,20,Critical,End-to-End Testing,Domain Expert,Identified
+R-009,Form Validation,Format email tidak valid diterima sistem,Data pengguna tidak valid,4,3,12,High,Input Validation Testing,Domain Expert,Identified
+R-010,Form Validation,Nomor telepon tidak valid diterima sistem,Kesalahan informasi kontak pelanggan,4,3,12,High,Boundary Value Testing,Domain Expert,Identified
+R-011,Login,Kredensial valid gagal digunakan,Pengguna tidak dapat masuk ke sistem,3,4,12,High,Authentication Testing,Domain Expert,Identified
+R-012,Login,Kredensial tidak valid diterima sistem,Akses tidak sah terhadap sistem,3,5,15,High,Negative Authentication Testing,Domain Expert,Identified
+R-013,Security,Data sensitif pengguna terekspos,Pelanggaran privasi pengguna,4,5,20,Critical,Authorized Security Testing,Domain Expert,Identified
+R-014,Performance,Waktu pemuatan halaman terlalu lama,Penurunan kenyamanan pengguna,4,3,12,High,Performance Testing,Domain Expert,Identified
+R-015,Responsive Design,Tampilan tidak sesuai pada perangkat mobile,Pengguna kesulitan mengakses fitur,3,3,9,Medium,Responsive Testing,Domain Expert,Identified
+R-016,Compatibility,Website tidak berjalan pada browser tertentu,Fitur tidak dapat digunakan secara optimal,2,3,6,Medium,Cross Browser Testing,Domain Expert,Identified
+R-017,Error Handling,Pesan kesalahan tidak informatif,Pengguna kesulitan memahami kesalahan,3,2,6,Medium,Error Handling Testing,Domain Expert,Identified
+R-018,Availability,Website tidak dapat diakses,Layanan tidak tersedia bagi pengguna,3,5,15,High,Availability Testing,Domain Expert,Identified
+R-019,User Interface,Tampilan antarmuka tidak konsisten,Penurunan pengalaman pengguna,2,2,4,Low,UI Testing,Domain Expert,Identified
+R-020,Data Integrity,Data pemesanan tidak tersimpan dengan benar,Kehilangan informasi pemesanan,4,5,20,Critical,Data Integrity Testing,Domain Expert,Identified
