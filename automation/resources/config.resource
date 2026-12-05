@@ -7,3 +7,6 @@ Documentation     Konfigurasi engine eksekusi (D10). Satu tempat untuk variabel 
 ${BASE_URL}       %{SUT_BASE_URL=https://wave-projects-center-id.vercel.app}
 ${HEADLESS}       ${True}
 ${TIMEOUT}        30s
+${ALLOW_WRITE}        ${False}
+${API_THROTTLE}       1s
+${API_USER_AGENT}     QA-Student-Project/Kelompok4 (api-test; read-only)
