@@ -11,7 +11,6 @@
 Dokumen ini bertujuan meninjau kesesuaian antara rancangan Keyword-Driven Testing (KDT) dengan dokumentasi keyword dan implementasi automation yang tersedia di repository proyek.
 
 Review dilakukan untuk:
-
 - Memeriksa keterlacakan Keyword Test Cases (KTC) terhadap keyword yang dirancang.
 - Membandingkan dokumentasi Interface Layer dengan implementasi resource Robot Framework.
 - Mengidentifikasi kesenjangan antara Domain Layer yang didokumentasikan dan implementasi automation.
@@ -32,18 +31,18 @@ Review berfokus pada pemeriksaan dokumentasi dan struktur implementasi. Dokumen 
 
 ## 3. Referensi
 
-| Referensi                    | Lokasi                                                |
-| ---------------------------- | ----------------------------------------------------- |
-| Keyword Test Cases           | `test-cases/keyword-test-cases/keyword-test-cases.md` |
-| Domain Keyword: Consultation | `keyword-library/domain/consultation.md`              |
-| Domain Keyword: Order        | `keyword-library/domain/order.md`                     |
-| Interface Keyword: Web       | `keyword-library/interface/web.md`                    |
-| Interface Resource: Web      | `automation/resources/interface/web.resource`         |
-| Reporting Resource           | `automation/resources/interface/reporting.resource`   |
-| Smoke Test Suite             | `automation/suites/smoke/smoke.robot`                 |
-| Pemetaan STLC                | `docs/01-planning/stlc-mapping.md`                    |
-| Strategi Unit Testing        | `docs/03-test-design/unit-strategy.md`                |
-| Skenario System Testing      | `docs/03-test-design/system-test-scenarios.md`        |
+| Referensi | Lokasi |
+|---|---|
+| Keyword Test Cases | `test-cases/keyword-test-cases/keyword-test-cases.md` |
+| Domain Keyword: Consultation | `keyword-library/domain/consultation.md` |
+| Domain Keyword: Order | `keyword-library/domain/order.md` |
+| Interface Keyword: Web | `keyword-library/interface/web.md` |
+| Interface Resource: Web | `automation/resources/interface/web.resource` |
+| Reporting Resource | `automation/resources/interface/reporting.resource` |
+| Smoke Test Suite | `automation/suites/smoke/smoke.robot` |
+| Pemetaan STLC | `docs/01-planning/stlc-mapping.md` |
+| Strategi Unit Testing | `docs/03-test-design/unit-strategy.md` |
+| Skenario System Testing | `docs/03-test-design/system-test-scenarios.md` |
 
 ## 4. Metodologi Review
 
@@ -66,11 +65,11 @@ Aktivitas review meliputi:
 
 Dokumen KTC memiliki total 27 kasus pengujian:
 
-| Jenis         | Rentang KTC                | Jumlah |
-| ------------- | -------------------------- | -----: |
-| Fungsional    | KTC-001 sampai KTC-019     |     19 |
-| Nonfungsional | KTC-020 sampai KTC-027     |      8 |
-| **Total**     | **KTC-001 sampai KTC-027** | **27** |
+| Jenis | Rentang KTC | Jumlah |
+|---|---|---:|
+| Fungsional | KTC-001 sampai KTC-019 | 19 |
+| Nonfungsional | KTC-020 sampai KTC-027 | 8 |
+| **Total** | **KTC-001 sampai KTC-027** | **27** |
 
 Pengujian nonfungsional tidak seluruhnya membutuhkan Domain Keyword karena beberapa pendekatan menggunakan alat ukur, observasi, konfigurasi lingkungan, dan prosedur khusus.
 
@@ -78,11 +77,11 @@ Pengujian nonfungsional tidak seluruhnya membutuhkan Domain Keyword karena beber
 
 Berdasarkan dokumentasi yang diperiksa, terdapat 14 Domain Keyword.
 
-| Domain       | Jumlah Keyword | Status Dokumentasi |
-| ------------ | -------------: | ------------------ |
-| Consultation |              6 | Draft v0.1         |
-| Order        |              8 | Draft v0.1         |
-| **Total**    |         **14** | **Draft**          |
+| Domain | Jumlah Keyword | Status Dokumentasi |
+|---|---:|---|
+| Consultation | 6 | Draft v0.1 |
+| Order | 8 | Draft v0.1 |
+| **Total** | **14** | **Draft** |
 
 Kedua dokumen Domain Layer masih mencantumkan keterangan `TBD (menunggu KTC D07)` pada pemetaan keyword.
 
@@ -92,12 +91,12 @@ Padahal dokumen KTC sudah tersedia. Hal ini menunjukkan bahwa pemetaan Domain Ke
 
 Hasil pemeriksaan direktori `automation/resources/` menunjukkan empat file resource:
 
-| File                           | Fungsi                                             |
-| ------------------------------ | -------------------------------------------------- |
-| `locators.resource`            | Penyimpanan locator elemen                         |
-| `config.resource`              | Konfigurasi automation                             |
-| `interface/web.resource`       | Implementasi Interface Keyword untuk interaksi web |
-| `interface/reporting.resource` | Pengelolaan bukti dan teardown                     |
+| File | Fungsi |
+|---|---|
+| `locators.resource` | Penyimpanan locator elemen |
+| `config.resource` | Konfigurasi automation |
+| `interface/web.resource` | Implementasi Interface Keyword untuk interaksi web |
+| `interface/reporting.resource` | Pengelolaan bukti dan teardown |
 
 Belum ditemukan file resource khusus Domain Layer.
 
@@ -117,16 +116,15 @@ Namun, keberadaan keyword dalam file resource belum otomatis membuktikan seluruh
 
 Smoke Test memiliki lima test case:
 
-| ID       | Skenario                         | Temuan                                                    |
-| -------- | -------------------------------- | --------------------------------------------------------- |
-| SMOKE-01 | Homepage ditampilkan             | Menggunakan Interface Keyword; tag KTC/REQ masih TODO     |
+| ID | Skenario | Temuan |
+|---|---|---|
+| SMOKE-01 | Homepage ditampilkan | Menggunakan Interface Keyword; tag KTC/REQ masih TODO |
 | SMOKE-02 | Halaman konsultasi dapat diakses | Menggunakan Interface Keyword; belum memiliki tag KTC/REQ |
-| SMOKE-03 | Halaman pemesanan dapat diakses  | Menggunakan Interface Keyword; belum memiliki tag KTC/REQ |
-| SMOKE-04 | Bagian layanan dapat diakses     | Menggunakan Interface Keyword; belum memiliki tag KTC/REQ |
-| SMOKE-05 | Input konsultasi menerima teks   | Menggunakan Interface Keyword; belum memiliki tag KTC/REQ |
+| SMOKE-03 | Halaman pemesanan dapat diakses | Menggunakan Interface Keyword; belum memiliki tag KTC/REQ |
+| SMOKE-04 | Bagian layanan dapat diakses | Menggunakan Interface Keyword; belum memiliki tag KTC/REQ |
+| SMOKE-05 | Input konsultasi menerima teks | Menggunakan Interface Keyword; belum memiliki tag KTC/REQ |
 
 Smoke Test menggunakan Interface Keyword secara langsung, seperti:
-
 - `Open Page`
 - `Click Element`
 - `Verify Element Is Visible`
@@ -143,7 +141,6 @@ Smoke Test juga menggunakan pendekatan read-only. Pesan konsultasi hanya diketik
 File `automation/resources/interface/reporting.resource` menyediakan mekanisme pengelolaan bukti kegagalan melalui screenshot dan pencatatan informasi terkait.
 
 Smoke Test menggunakan:
-
 - `Finish Test With Evidence` sebagai Test Teardown.
 - `End Test Session` sebagai Suite Teardown.
 
@@ -153,17 +150,16 @@ Mekanisme ini menunjukkan adanya pengelolaan bukti kegagalan dan pembersihan kon
 
 Berdasarkan hasil pemeriksaan, ditemukan beberapa kesenjangan berikut.
 
-| ID     | Temuan                                                                | Dampak                                                           | Prioritas |
-| ------ | --------------------------------------------------------------------- | ---------------------------------------------------------------- | --------- |
-| GAP-01 | Pemetaan Domain Keyword masih berstatus TBD                           | Keterlacakan KTC terhadap Domain Keyword belum lengkap           | Tinggi    |
-| GAP-02 | Belum ditemukan resource khusus Domain Layer                          | Rancangan Domain Keyword belum terbukti terimplementasi          | Tinggi    |
-| GAP-03 | Smoke Test menggunakan Interface Keyword secara langsung              | Integrasi dua lapisan KDT belum terlihat                         | Sedang    |
-| GAP-04 | Tag KTC/REQ belum lengkap pada Smoke Test                             | Traceability automation terhadap kebutuhan belum memadai         | Sedang    |
-| GAP-05 | Beberapa KTC membutuhkan keyword atau fasilitas tambahan              | Sebagian skenario belum siap dieksekusi                          | Sedang    |
-| GAP-06 | Status dokumentasi Domain Layer belum diselaraskan dengan KTC terbaru | Dokumentasi berpotensi tidak mencerminkan kondisi proyek terkini | Sedang    |
+| ID | Temuan | Dampak | Prioritas |
+|---|---|---|---|
+| GAP-01 | Pemetaan Domain Keyword masih berstatus TBD | Keterlacakan KTC terhadap Domain Keyword belum lengkap | Tinggi |
+| GAP-02 | Belum ditemukan resource khusus Domain Layer | Rancangan Domain Keyword belum terbukti terimplementasi | Tinggi |
+| GAP-03 | Smoke Test menggunakan Interface Keyword secara langsung | Integrasi dua lapisan KDT belum terlihat | Sedang |
+| GAP-04 | Tag KTC/REQ belum lengkap pada Smoke Test | Traceability automation terhadap kebutuhan belum memadai | Sedang |
+| GAP-05 | Beberapa KTC membutuhkan keyword atau fasilitas tambahan | Sebagian skenario belum siap dieksekusi | Sedang |
+| GAP-06 | Status dokumentasi Domain Layer belum diselaraskan dengan KTC terbaru | Dokumentasi berpotensi tidak mencerminkan kondisi proyek terkini | Sedang |
 
 Catatan:
-
 - GAP-05 tidak berarti seluruh KTC harus memiliki Domain Keyword. KTC nonfungsional dapat menggunakan pendekatan dan alat pengujian khusus.
 - Status Blocked atau Not Executed pada KTC tidak diubah berdasarkan pemeriksaan statis ini.
 - Temuan GAP-01 dan GAP-02 perlu dikonfirmasi bersama pemilik implementasi sebelum dilakukan perubahan.

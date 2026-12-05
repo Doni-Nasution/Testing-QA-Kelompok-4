@@ -1,0 +1,6 @@
+*** Test Cases ***,${method},${path},${expected_status},${content_type},${max_seconds},[Tags],[Documentation]
+API-DD-01 GET home route returns 200 HTML,GET,/,200,text/html,10,"feature-home,risk-high",Rute beranda (R-014/R-018)
+API-DD-02 GET chat route returns 200 HTML,GET,/chat,200,text/html,10,"feature-consultation,risk-high",Halaman chat dimuat tanpa mengirim pesan (R-004)
+API-DD-03 GET checkout route returns 200 HTML,GET,/checkout,200,text/html,10,"feature-order,risk-high",Halaman pemesanan dimuat tanpa order (R-006/R-008)
+API-DD-04 HEAD home route returns 200,HEAD,/,200,text/html,10,"feature-home,risk-medium",HEAD tanpa body (R-001/R-018)
+API-DD-05 GET unknown route returns 404,GET,/halaman-tidak-ada-qa-kelompok4,404,,10,"feature-home,risk-medium",Rute tidak dikenal (R-017; bila 200 SPA fallback catat sebagai observasi)

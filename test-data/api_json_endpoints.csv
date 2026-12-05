@@ -1,0 +1,4 @@
+*** Test Cases ***,${path},${expected_status},${required_key},[Tags],[Documentation]
+API-JSON-01 GET portfolios endpoint returns 200 JSON,/api/v1/portfolios,200,,"api,feature-home,risk-medium",Daftar portfolio di beranda (D03/D06 API-001)
+API-JSON-02 GET settings endpoint returns 200 JSON,/api/v1/settings,200,,"api,feature-home,risk-medium",Konfigurasi publik situs (D03/D06 API-002)
+API-JSON-03 GET packages endpoint returns 200 JSON,/api/v1/packages,200,,"api,feature-order,risk-high",Katalog paket layanan dari DB TiDB (D03/D06 API-003 R-002)
