@@ -27,6 +27,8 @@ on:
     paths:
       - "automation/**"
       - ".github/workflows/regression.yml"
+      - "api-tests/**"
+      - "test-data/**"
 
 permissions:
   contents: read
@@ -66,7 +68,7 @@ jobs:
         run: |
           mkdir -p automation/results
           suites=()
-          for d in automation/suites/smoke automation/suites/regression; do
+          for d in automation/suites/smoke automation/suites/regression api-tests/robot; do
             [ -d "$d" ] && suites+=("$d")
           done
           if [ ${#suites[@]} -eq 0 ]; then
