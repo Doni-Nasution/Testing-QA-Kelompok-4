@@ -10,3 +10,4 @@ sut/
 playwright-log.txt
 automation/results/*
 !automation/results/summary-*.md
+node_modules/
