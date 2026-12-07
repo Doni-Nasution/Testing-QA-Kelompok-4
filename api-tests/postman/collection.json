@@ -1,0 +1,172 @@
+{
+  "info": {
+    "_postman_id": "a6d2fca4-7b19-4f8a-9d13-qa-kelompok4-d13",
+    "name": "Testing QA Kelompok 4 - API D13",
+    "description": "Read-only API collection untuk validasi status, content type, JSON response, dan JSON Schema. Tidak mengirim request yang mengubah data.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "API-001 GET Portfolios",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "User-Agent",
+            "value": "QA-Student-Project/Kelompok4 (api-test; read-only)"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/portfolios",
+        "description": "Membaca daftar portfolio. Struktur detail respons belum dikonfirmasi."
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Content-Type is application/json', function () {",
+              "    pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+              "});",
+              "",
+              "pm.test('Response is valid JSON', function () {",
+              "    pm.expect(function () { pm.response.json(); }).to.not.throw();",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API-002 GET Settings",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "User-Agent",
+            "value": "QA-Student-Project/Kelompok4 (api-test; read-only)"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/settings",
+        "description": "Membaca konfigurasi publik situs. Struktur detail respons belum dikonfirmasi."
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Content-Type is application/json', function () {",
+              "    pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+              "});",
+              "",
+              "pm.test('Response is valid JSON', function () {",
+              "    pm.expect(function () { pm.response.json(); }).to.not.throw();",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API-003 GET Packages - JSON Schema",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "User-Agent",
+            "value": "QA-Student-Project/Kelompok4 (api-test; read-only)"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/packages",
+        "description": "Membaca katalog paket dan memvalidasi struktur JSON berdasarkan hasil graybox analysis."
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Content-Type is application/json', function () {",
+              "    pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+              "});",
+              "",
+              "const packageSchema = {",
+              "    type: 'object',",
+              "    required: ['success', 'data'],",
+              "    properties: {",
+              "        success: { type: 'boolean' },",
+              "        data: {",
+              "            type: 'array',",
+              "            items: {",
+              "                type: 'object',",
+              "                properties: {",
+              "                    id: { type: 'integer' },",
+              "                    name: { type: 'string' },",
+              "                    price: { type: 'integer' },",
+              "                    is_active: { type: 'integer' },",
+              "                    code: { type: 'array' },",
+              "                    created_at: { type: 'string' },",
+              "                    updated_at: { type: 'string' },",
+              "                    tag: { type: 'string' },",
+              "                    desc: { type: 'string' },",
+              "                    popular: { type: 'integer' },",
+              "                    estimated_days: { type: 'integer' },",
+              "                    features: { type: 'array' }",
+              "                },",
+              "                additionalProperties: true",
+              "            }",
+              "        }",
+              "    },",
+              "    additionalProperties: true",
+              "};",
+              "",
+              "pm.test('Packages response matches JSON Schema', function () {",
+              "    pm.response.to.have.jsonSchema(packageSchema);",
+              "});",
+              "",
+              "pm.test('Packages data contains at least one item', function () {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body.data).to.be.an('array').that.is.not.empty;",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://wave-projects-center-id.vercel.app",
+      "type": "string"
+    }
+  ]
+}
