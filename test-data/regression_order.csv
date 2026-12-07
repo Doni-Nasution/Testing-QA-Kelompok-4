@@ -1,0 +1,17 @@
+regression_id,source_data_id,scenario,related_test_ref,requirement_id,business_rule,test_type,name,email,whatsapp,package_id,description,expected_result,readiness,execution_status,priority
+REG-ORD-001,TD-ORD-001,Access service section,TC-003,FR-003,N/A,POSITIVE,,,,,,Service section displayed,DRAFT,NOT_RUN,MEDIUM
+REG-ORD-002,TD-ORD-002,Access checkout page,TC-009,FR-008,N/A,POSITIVE,,,,,,Checkout form displayed,DRAFT,NOT_RUN,HIGH
+REG-ORD-003,PACKAGE-SNAPSHOT-D08,Verify package information,TC-004,FR-004,BR-05,POSITIVE,,,,3,,Package name and price match approved current baseline,PENDING_BASELINE,NOT_RUN,HIGH
+REG-ORD-004,PACKAGE-SNAPSHOT-D08,Select available package,TC-005,FR-005,BR-04;BR-06,POSITIVE,,,,3,,Available package can be selected,PENDING_BASELINE,NOT_RUN,HIGH
+REG-ORD-005,TD-ORD-003,Valid customer data,TC-011,FR-009;FR-010,BR-01;BR-02;BR-03;BR-04,POSITIVE,QA Customer,qa.customer@example.com,081234567890,3,Website toko simulasi,Valid input accepted without unauthorized order submission,DRAFT,NOT_RUN,HIGH
+REG-ORD-006,TD-ORD-004,Empty customer name,TC-012,FR-010,BR-01;BR-08,NEGATIVE,,qa.customer@example.com,081234567890,3,Website toko simulasi,Reference validation rejects empty name,PENDING_VALIDATION,NOT_RUN,HIGH
+REG-ORD-007,TD-ORD-005,Empty email,PROPOSED,FR-010,BR-02;BR-08,NEGATIVE,QA Customer,,081234567890,3,Website toko simulasi,Reference validation rejects empty email,PENDING_KTC,NOT_RUN,MEDIUM
+REG-ORD-008,TD-ORD-006,Empty WhatsApp,PROPOSED,FR-010,BR-03;BR-08,NEGATIVE,QA Customer,qa.customer@example.com,,3,Website toko simulasi,Reference validation rejects empty WhatsApp,PENDING_KTC,NOT_RUN,MEDIUM
+REG-ORD-009,TD-ORD-007,Invalid email format,TC-013,FR-011,BR-02,NEGATIVE,QA Customer,invalid-email,081234567890,3,Website toko simulasi,Invalid email format rejected,PENDING_VALIDATION,NOT_RUN,HIGH
+REG-ORD-010,TD-ORD-008,Alphabetic WhatsApp,TC-014,FR-011,BR-03,NEGATIVE,QA Customer,qa.customer@example.com,08ABC12345,3,Website toko simulasi,Alphabetic WhatsApp rejected,PENDING_VALIDATION,NOT_RUN,HIGH
+REG-ORD-011,TD-ORD-009,WhatsApp below minimum,TC-014,FR-011,BR-03,BOUNDARY,QA Customer,qa.customer@example.com,081234567,3,Website toko simulasi,Reference model rejects number below minimum,PENDING_VALIDATION,NOT_RUN,HIGH
+REG-ORD-012,TD-ORD-010,WhatsApp above maximum,TC-014,FR-011,BR-03,BOUNDARY,QA Customer,qa.customer@example.com,08123456789012,3,Website toko simulasi,Reference model rejects number above maximum,PENDING_VALIDATION,NOT_RUN,HIGH
+REG-ORD-013,D11-TCN-008,WhatsApp minimum accepted boundary,TCN-008,FR-011,BR-03,BOUNDARY,QA Customer,qa.customer@example.com,0812345678,3,Website toko simulasi,Reference model accepts minimum boundary,PENDING_VALIDATION,NOT_RUN,HIGH
+REG-ORD-014,D11-TCN-009,WhatsApp maximum accepted boundary,TCN-009,FR-011,BR-03,BOUNDARY,QA Customer,qa.customer@example.com,0812345678901,3,Website toko simulasi,Reference model accepts maximum boundary,PENDING_VALIDATION,NOT_RUN,HIGH
+REG-ORD-015,D11-TCN-014,Short project description boundary,TCN-014,FR-009;FR-010,BR-07,POSITIVE,QA Customer,qa.customer@example.com,081234567890,3,A,Reference model accepts non-empty description,PENDING_VALIDATION,NOT_RUN,MEDIUM
+REG-ORD-016,D11-TCN-015,Long project description,TCN-015,FR-009;FR-010,BR-07,POSITIVE,QA Customer,qa.customer@example.com,081234567890,3,Saya ingin membangun platform manajemen proyek internal dengan fitur pelacakan tugas dan laporan otomatis.,Reference model accepts long description,PENDING_VALIDATION,NOT_RUN,MEDIUM

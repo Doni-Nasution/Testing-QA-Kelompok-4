@@ -1,0 +1,7 @@
+regression_id,source_data_id,scenario,related_test_ref,requirement_id,business_rule,test_type,entry,message,expected_result,readiness,execution_status,priority
+REG-CON-001,TD-CON-001,Access consultation navigation,TC-006,FR-006,BR-CON-01,POSITIVE,nav,,Consultation page displayed,DRAFT,NOT_RUN,HIGH
+REG-CON-002,TD-CON-002,Access consultation CTA,TC-006,FR-006,BR-CON-01,POSITIVE,cta,,Consultation page displayed,DRAFT,NOT_RUN,HIGH
+REG-CON-003,TD-CON-003,Valid consultation message,TC-006,FR-006,BR-CON-02,POSITIVE,nav,Saya ingin membuat website toko online,Message entered without sending,DRAFT,NOT_RUN,HIGH
+REG-CON-004,TD-CON-004,Empty consultation message,TC-007,FR-006,BR-CON-03,NEGATIVE,nav,,Candidate empty message rejection,PENDING_VALIDATION,NOT_RUN,MEDIUM
+REG-CON-005,TD-CON-005,Whitespace consultation message,TC-007,FR-006,BR-CON-04,NEGATIVE,nav," ",Candidate whitespace message rejection,PENDING_VALIDATION,NOT_RUN,MEDIUM
+REG-CON-006,TD-CON-006,Request package information,TC-008,FR-007,BR-CON-05,POSITIVE,nav,Berapa harga paket Starter,Non-empty consultation response,BLOCKED_PERMISSION,NOT_RUN,HIGH
