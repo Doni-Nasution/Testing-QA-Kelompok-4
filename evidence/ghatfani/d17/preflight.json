@@ -1,0 +1,28 @@
+{
+  "timestamp_utc": "2026-12-08T13:08:54.875786+00:00",
+  "base_url": "https://wave-projects-center-id.vercel.app",
+  "exit_code": 0,
+  "routes": [
+    {
+      "route": "/",
+      "url": "https://wave-projects-center-id.vercel.app/",
+      "status": 200,
+      "latency_ms": 2366.2,
+      "ok": true
+    },
+    {
+      "route": "/chat",
+      "url": "https://wave-projects-center-id.vercel.app/chat",
+      "status": 200,
+      "latency_ms": 1453.9,
+      "ok": true
+    },
+    {
+      "route": "/checkout",
+      "url": "https://wave-projects-center-id.vercel.app/checkout",
+      "status": 200,
+      "latency_ms": 518.4,
+      "ok": true
+    }
+  ]
+}
