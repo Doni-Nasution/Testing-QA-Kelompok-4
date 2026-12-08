@@ -1,0 +1,16 @@
+*** Test Cases ***,${case_id},${field},${value},${expected}
+D11-001 Nama kosong ditolak,TCN-001,name,,False
+D11-002 Nama spasi ditolak,TCN-002,name,"   ",False
+D11-003 Nama satu karakter diterima,TCN-003,name,A,True
+D11-004 Email format valid diterima,TCN-004,email,a@b.c,True
+D11-005 Email tanpa format valid ditolak,TCN-005,email,qa-tester-invalid,False
+D11-006 Email tanpa domain ditolak,TCN-006,email,user@,False
+D11-007 WhatsApp di bawah batas minimum ditolak,TCN-007,whatsapp,081234567,False
+D11-008 WhatsApp batas minimum diterima,TCN-008,whatsapp,0812345678,True
+D11-009 WhatsApp batas maksimum diterima,TCN-009,whatsapp,0812345678901,True
+D11-010 WhatsApp di atas batas maksimum ditolak,TCN-010,whatsapp,08123456789012,False
+D11-011 WhatsApp huruf ditolak,TCN-011,whatsapp,abc123,False
+D11-012 Deskripsi kosong ditolak,TCN-012,description,,False
+D11-013 Deskripsi spasi ditolak,TCN-013,description,"   ",False
+D11-014 Deskripsi satu karakter diterima,TCN-014,description,A,True
+D11-015 Deskripsi panjang diterima model,TCN-015,description,"Saya ingin membangun platform manajemen proyek internal dengan fitur pelacakan tugas dan laporan otomatis.",True

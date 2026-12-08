@@ -1,0 +1,9 @@
+--loglevel INFO
+--metadata Tester:Ghatfani_Muhammad_Ilham
+--metadata SUT:Wave_Projects_(produksi,_read-only)
+--metadata Standard:ISO/IEC/IEEE_29119-5:2024
+--tagdoc smoke:Pemeriksaan_cepat_fitur_inti
+--tagdoc regression:Pengujian_regresi
+--tagdoc risk-high:Fitur_berisiko_tinggi_(risk_register)
+--tagdoc ai-nondeterministic:Output_AI_tidak_deterministik,_oracle_berbasis_perilaku
+--tagdoc demo-fail:Sengaja_gagal,_untuk_demonstrasi_bukti

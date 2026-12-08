@@ -1,0 +1,585 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.5.1 (Python 3.10.6 on win32)" generated="2026-12-05T07:27:03.526138" rpa="false" schemaversion="5">
+<suite id="s1" name="Api Spike" source="C:\Users\MassBull\Documents\Testing-QA-Kelompok-4\api-tests\robot\api_spike.robot">
+<kw name="Create API Session" owner="api" type="SETUP">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-12-05T07:27:03.772585" level="INFO">${headers} = {'User-Agent': 'QA-Student-Project/Kelompok4 (api-test; read-only)', 'Accept': '*/*'}</msg>
+<var>${headers}</var>
+<arg>User-Agent=${API_USER_AGENT}</arg>
+<arg>Accept=*/*</arg>
+<doc>Creates and returns a dictionary based on the given `items`.</doc>
+<status status="PASS" start="2026-12-05T07:27:03.770969" elapsed="0.001616"/>
+</kw>
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2026-12-05T07:27:03.772585" level="INFO">Creating Session using : alias=sut, url=https://wave-projects-center-id.vercel.app, headers={'User-Agent': 'QA-Student-Project/Kelompok4 (api-test; read-only)', 'Accept': '*/*'},                     cookies={}, auth=None, timeout=None, proxies=None, verify=True,                     debug=0 </msg>
+<arg>${alias}</arg>
+<arg>${base_url}</arg>
+<arg>headers=${headers}</arg>
+<arg>verify=${True}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2026-12-05T07:27:03.772585" elapsed="0.000000"/>
+</kw>
+<doc>[Navigation] Membuat sesi HTTP bernama ke SUT dengan User-Agent teridentifikasi.
+Parameter: alias (default sut); base_url (default https://wave-projects-center-id.vercel.app).</doc>
+<status status="PASS" start="2026-12-05T07:27:03.770969" elapsed="0.001616"/>
+</kw>
+<test id="s1-t1" name="API-SPIKE-01 Home Route Responds With HTML" line="11">
+<kw name="Send GET Request" owner="api">
+<kw name="Send API Request" owner="api">
+<kw name="Convert To Upper Case" owner="String">
+<msg time="2026-12-05T07:27:03.772585" level="INFO">${http_method} = GET</msg>
+<var>${http_method}</var>
+<arg>${method}</arg>
+<doc>Converts string to upper case.</doc>
+<status status="PASS" start="2026-12-05T07:27:03.772585" elapsed="0.000000"/>
+</kw>
+<kw name="Ensure Request Is Allowed" owner="api">
+<kw name="Convert To Boolean" owner="BuiltIn">
+<msg time="2026-12-05T07:27:03.772585" level="INFO">${allow_write} = False</msg>
+<var>${allow_write}</var>
+<arg>${ALLOW_WRITE}</arg>
+<doc>Converts the given item to Boolean `True` or `False`.</doc>
+<status status="PASS" start="2026-12-05T07:27:03.772585" elapsed="0.000000"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-12-05T07:27:03.772585" level="INFO">${is_safe} = True</msg>
+<var>${is_safe}</var>
+<arg>$http_method in ('GET', 'HEAD', 'OPTIONS')</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-12-05T07:27:03.772585" elapsed="0.000000"/>
+</kw>
+<if>
+<branch type="IF" condition="not ${is_safe} and not ${allow_write}">
+<kw name="Fail" owner="BuiltIn">
+<arg>Request ${http_method} ditolak: ALLOW_WRITE tidak aktif. Method yang mengubah data dilarang pada SUT produksi tanpa izin pemilik atau staging.</arg>
+<doc>Fails the test or task with the given message and optionally alters its tags.</doc>
+<status status="NOT RUN" start="2026-12-05T07:27:03.780353" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-12-05T07:27:03.772585" elapsed="0.007768"/>
+</branch>
+<status status="PASS" start="2026-12-05T07:27:03.772585" elapsed="0.007768"/>
+</if>
+<arg>${http_method}</arg>
+<doc>[Navigation, guard, internal] Menolak method yang mengubah data bila ALLOW_WRITE tidak aktif.
+Dipanggil otomatis oleh Send API Request; tidak dipakai langsung di test case.</doc>
+<status status="PASS" start="2026-12-05T07:27:03.772585" elapsed="0.007768"/>
+</kw>
+<kw name="Run Keyword" owner="BuiltIn">
+<kw name="GET On Session" owner="RequestsLibrary">
+<msg time="2026-12-05T07:27:04.414858" level="INFO">GET Request : url=https://wave-projects-center-id.vercel.app/ 
+ path_url=/ 
+ headers={'User-Agent': 'QA-Student-Project/Kelompok4 (api-test; read-only)', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive'} 
+ body=None 
+ </msg>
+<msg time="2026-12-05T07:27:04.414858" level="INFO">GET Response : url=https://wave-projects-center-id.vercel.app/ 
+ status=200, reason=OK 
+ headers={'Access-Control-Allow-Origin': '*', 'Age': '420740', 'Cache-Control': 'public, max-age=0, must-revalidate', 'Content-Disposition': 'inline', 'Content-Encoding': 'gzip', 'Content-Type': 'text/html; charset=utf-8', 'Date': 'Sat, 05 Dec 2026 00:27:04 GMT', 'Etag': 'W/"a4a121f7212b213efc0bc673d615eb16"', 'Server': 'Vercel', 'Strict-Transport-Security': 'max-age=63072000; includeSubDomains; preload', 'Vary': 'rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch', 'X-Matched-Path': '/', 'X-Nextjs-Prerender': '1', 'X-Nextjs-Stale-Time': '300', 'X-Vercel-Cache': 'HIT', 'X-Vercel-Id': 'sin1::774md-1796430423932-82f458b8aade', 'Transfer-Encoding': 'chunked'} 
+ body=&lt;!DOCTYPE html&gt;&lt;html lang="id" class="h-full antialiased scroll-smooth"&gt;&lt;head&gt;&lt;meta charSet="utf-8"/&gt;&lt;meta name="viewport" content="width=device-width, initial-scale=1"/&gt;&lt;link rel="preload" href="/_next/static/media/0c795a286deabae8-s.p.3vm0tq4e-zz_5.woff2" as="font" crossorigin="" type="font/woff2"/&gt;&lt;link rel="preload" href="/_next/static/media/fba5a26ea33df6a3-s.p.18rizl4rsrl42.woff2" as="font" crossorigin="" type="font/woff2"/&gt;&lt;link rel="preload" as="image" imageSrcSet="/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Flogo.1pm9epmeywhg8.png&amp;amp;w=750&amp;amp;q=75 1x, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Flogo.1pm9epmeywhg8.png&amp;amp;w=1920&amp;amp;q=75 2x"/&gt;&lt;link rel="stylesheet" href="/_next/static/chunks/0r1pd0p1lp4ib.css" data-precedence="next"/&gt;&lt;link rel="preload" as="script" fetchPriority="low" href="/_next/static/chunks/2zjueh7t2vecu.js"/&gt;&lt;script src="/_next/static/chunks/1g84gfg-tkkbg.js" async=""&gt;&lt;/script&gt;&lt;script src="/_next/static/chunks/1awlls8ia0h1k.js" async=""&gt;&lt;/script&gt;&lt;script src="/_next/static/chunks/2c161zt23vmbf.js" async=""&gt;&lt;/script&gt;&lt;script src="/_next/static/chunks/1cic2vlu0tna9.js" async=""&gt;&lt;/script&gt;&lt;script src="/_next/static/chunks/turbopack-3iahxyicioxr6.js" async=""&gt;&lt;/script&gt;&lt;script src="/_next/static/chunks/05-c3ty_6dwfk.js" async=""&gt;&lt;/script&gt;&lt;script src="/_next/static/chunks/1-8s9_t85wwr4.js" async=""&gt;&lt;/script&gt;&lt;script src="/_next/static/chunks/34jc288cp41wf.js" async=""&gt;&lt;/script&gt;&lt;script src="/_next/static/chunks/0iz_2krgqj3f_.js" async=""&gt;&lt;/script&gt;&lt;link rel="preload" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;amp;display=swap" as="style"/&gt;&lt;meta name="next-size-adjust" content=""/&gt;&lt;title&gt;Jasa Pembuatan Web &amp;amp; Sistem Custom Profesional | Wave Projects&lt;/title&gt;&lt;meta name="description" content="Wave Projects: Jasa pembuatan web &amp;amp; sistem custom. Platform all-in-one untuk konsultasi AI, pemesanan, pembayaran, hingga serah terima proyek tanpa ribet."/&gt;&lt;meta name="keywords" content="jasa pembuatan web, jasa pembuatan sistem, pembuat website, software house indonesia, jasa pembuatan aplikasi custom, web development berbasis AI, konsultasi pembuatan website, wave projects"/&gt;&lt;meta name="robots" content="index, follow"/&gt;&lt;link rel="canonical" href="https://www.waveprojects.my.id/"/&gt;&lt;meta property="og:title" content="Jasa Pembuatan Web &amp;amp; Sistem Custom Profesional | Wave Projects"/&gt;&lt;meta property="og:description" content="Platform all-in-one untuk konsultasi AI, pemesanan, pembayaran, hingga serah terima proyek web &amp;amp; aplikasi. Satu ekosistem. Tanpa ribet."/&gt;&lt;meta property="og:url" content="https://www.waveprojects.my.id/"/&gt;&lt;meta property="og:image" content="https://www.waveprojects.my.id/assets/img/og-preview.png"/&gt;&lt;meta property="og:type" content="website"/&gt;&lt;meta name="twitter:card" content="summary_large_image"/&gt;&lt;meta name="twitter:title" content="Jasa Pembuatan Web &amp;amp; Sistem Custom Profesional | Wave Projects"/&gt;&lt;meta name="twitter:description" content="Platform all-in-one untuk konsultasi AI, pemesanan, pembayaran, hingga serah terima proyek web &amp;amp; aplikasi. Satu ekosistem. Tanpa ribet."/&gt;&lt;meta name="twitter:image" content="https://www.waveprojects.my.id/assets/img/og-preview.png"/&gt;&lt;link rel="icon" href="/icon.png?icon.03a8b87x-4-4h.png" sizes="677x369" type="image/png"/&gt;&lt;link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;amp;display=swap" rel="stylesheet"/&gt;&lt;script type="application/ld+json"&gt;{"@context":"https://schema.org","@type":"ProfessionalService","name":"Wave Projects","image":"https://www.waveprojects.my.id/assets/img/og-preview.png","@id":"https://www.waveprojects.my.id/#agent","url":"https://www.waveprojects.my.id/","telephone":"","priceRange":"$$","address":{"@type":"PostalAddress","addressCountry":"ID"},"geo":{"@type":"GeoCoordinates","latitude":-6.2088,"longitude":106.8456},"openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"00:00","closes":"23:59"},"sameAs":[],"description":"Platform all-in-one untuk konsultasi AI, pemesanan, pembayaran, hingga serah terima proyek web &amp; aplikasi. Satu ekosistem. Tanpa ribet.","potentialAction":{"@type":"ReserveAction","target":{"@type":"EntryPoint","urlTemplate":"https://www.waveprojects.my.id/","inLanguage":"id","actionPlatform":["http://schema.org/DesktopWebPlatform","http://schema.org/MobileWebPlatform"]},"result":{"@type":"Reservation","name":"Konsultasi Pembuatan Website &amp; Sistem"}}}&lt;/script&gt;&lt;script src="/_next/static/chunks/0cz1d0mv5g_q7.js" noModule=""&gt;&lt;/script&gt;&lt;/head&gt;&lt;body class="min-h-full flex flex-col bg-[#050505] text-on-surface syne_d60a26ab-module__Z5qWBa__variable plus_jakarta_sans_6d7175c3-module__0QGgrW__variable font-sans"&gt;&lt;div hidden=""&gt;&lt;!--$--&gt;&lt;!--/$--&gt;&lt;/div&gt;&lt;!--$?--&gt;&lt;template id="B:0"&gt;&lt;/template&gt;&lt;div class="fixed inset-0 z-[100] bg-surface flex flex-col items-center justify-center -mt-20"&gt;&lt;div class="absolute inset-0 bg-[url(&amp;#x27;data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGc+PGNpcmNsZSBjeD0iMSIgY3k9IjEiIHI9IjEiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC4wNSkiLz48L2c+PC9zdmc+&amp;#x27;)] opacity-20"&gt;&lt;/div&gt;&lt;div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-primary/10 rounded-full blur-[100px]"&gt;&lt;/div&gt;&lt;div class="relative w-40 h-40 md:w-56 md:h-56 animate-pulse-slow z-10 flex items-center justify-center mb-8"&gt;&lt;img alt="Memuat Wave Projects" width="677" height="369" decoding="async" data-nimg="1" class="object-contain w-full h-full drop-shadow-[0_0_20px_rgba(255,255,255,0.3)]" style="color:transparent" srcSet="/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Flogo.1pm9epmeywhg8.png&amp;amp;w=750&amp;amp;q=75 1x, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Flogo.1pm9epmeywhg8.png&amp;amp;w=1920&amp;amp;q=75 2x" src="/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Flogo.1pm9epmeywhg8.png&amp;amp;w=1920&amp;amp;q=75"/&gt;&lt;/div&gt;&lt;div class="flex items-center gap-3 z-10"&gt;&lt;div class="w-2.5 h-2.5 rounded-full bg-primary animate-bounce shadow-[0_0_10px_rgba(45,91,255,0.5)]"&gt;&lt;/div&gt;&lt;div class="w-2.5 h-2.5 rounded-full bg-neon-violet animate-bounce shadow-[0_0_10px_rgba(168,85,247,0.5)]" style="animation-delay:0.2s"&gt;&lt;/div&gt;&lt;div class="w-2.5 h-2.5 rounded-full bg-soft-peach animate-bounce shadow-[0_0_10px_rgba(255,178,153,0.5)]" style="animation-delay:0.4s"&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;!--/$--&gt;&lt;script&gt;requestAnimationFrame(function(){$RT=performance.now()});&lt;/script&gt;&lt;script src="/_next/static/chunks/2zjueh7t2vecu.js" id="_R_" async=""&gt;&lt;/script&gt;&lt;div hidden id="S:0"&gt;&lt;nav class="fixed top-0 left-0 w-full z-50 transition-all duration-500 bg-transparent"&gt;&lt;div class="flex justify-between items-center px-6 lg:px-10 py-4 max-w-[1440px] mx-auto"&gt;&lt;a class="flex items-center hover:opacity-80 transition-opacity" href="/"&gt;&lt;img alt="Wave Projects Logo" width="677" height="369" decoding="async" data-nimg="1" class="h-12 md:h-16 w-auto object-contain drop-shadow-[0_0_15px_rgba(255,255,255,0.2)]" style="color:transparent" srcSet="/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Flogo.1pm9epmeywhg8.png&amp;amp;w=750&amp;amp;q=75 1x, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Flogo.1pm9epmeywhg8.png&amp;amp;w=1920&amp;amp;q=75 2x" src="/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Flogo.1pm9epmeywhg8.png&amp;amp;w=1920&amp;amp;q=75"/&gt;&lt;/a&gt;&lt;div class="hidden md:flex gap-8 items-center"&gt;&lt;a class="font-label text-sm uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors duration-300" href="#portfolio"&gt;Portofolio&lt;/a&gt;&lt;a class="font-label text-sm uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors duration-300" href="#features"&gt;Layanan&lt;/a&gt;&lt;a class="font-label text-sm uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors duration-300" href="#packages"&gt;Paket&lt;/a&gt;&lt;a class="font-label text-sm uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors duration-300" href="/chat"&gt;Konsultasi AI&lt;/a&gt;&lt;a class="glow-btn-primary font-label text-sm px-6 py-2 rounded-full active:scale-95 transition-transform uppercase tracking-widest" href="/checkout"&gt;Mulai Proyek&lt;/a&gt;&lt;/div&gt;&lt;/div&gt;&lt;/nav&gt;&lt;nav class="md:hidden fixed bottom-6 left-1/2 -translate-x-1/2 w-[90%] rounded-full border border-white/10 z-50 bg-surface-container-lowest/50 backdrop-blur-2xl shadow-[0_-10px_40px_rgba(0,0,0,0.5)] flex justify-between px-2 py-2"&gt;&lt;a class="flex flex-col items-center justify-center bg-primary/20 text-primary rounded-full px-4 py-2 ring-1 ring-primary/50" href="/"&gt;&lt;span class="material-symbols-outlined text-xl mb-0.5" style="font-variation-settings:&amp;#x27;FILL&amp;#x27; 1"&gt;home&lt;/span&gt;&lt;span class="text-[10px] font-label"&gt;Beranda&lt;/span&gt;&lt;/a&gt;&lt;a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-2 hover:bg-white/5 rounded-full" href="#features"&gt;&lt;span class="material-symbols-outlined text-xl mb-0.5"&gt;auto_awesome&lt;/span&gt;&lt;span class="text-[10px] font-label"&gt;Layanan&lt;/span&gt;&lt;/a&gt;&lt;a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-2 hover:bg-white/5 rounded-full" href="/chat"&gt;&lt;span class="material-symbols-outlined text-xl mb-0.5"&gt;psychology&lt;/span&gt;&lt;span class="text-[10px] font-label"&gt;AI Chat&lt;/span&gt;&lt;/a&gt;&lt;a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-2 hover:bg-white/5 rounded-full" href="/checkout"&gt;&lt;span class="material-symbols-outlined text-xl mb-0.5"&gt;shopping_cart&lt;/span&gt;&lt;span class="text-[10px] font-label"&gt;Pesan&lt;/span&gt;&lt;/a&gt;&lt;/nav&gt;&lt;main class="flex-1 w-full flex flex-col relative z-0"&gt;&lt;section class="relative min-h-[90vh] flex flex-col items-center justify-center pt-32 pb-24 px-6 mesh-gradient overflow-hidden -mt-20"&gt;&lt;div class="absolute inset-0 bg-[url(&amp;#x27;data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGc+PGNpcmNsZSBjeD0iMSIgY3k9IjEiIHI9IjEiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC4wNSkiLz48L2c+PC9zdmc+&amp;#x27;)] [... (set the log level to DEBUG or TRACE to see the full content) 
+ </msg>
+<arg>${alias}</arg>
+<arg>${path}</arg>
+<arg>params=${params}</arg>
+<arg>json=${body}</arg>
+<arg>headers=${headers}</arg>
+<arg>expected_status=anything</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-12-05T07:27:03.780353" elapsed="0.634505"/>
+</kw>
+<msg time="2026-12-05T07:27:04.430763" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>${http_method} On Session</arg>
+<arg>${alias}</arg>
+<arg>${path}</arg>
+<arg>params=${params}</arg>
+<arg>json=${body}</arg>
+<arg>headers=${headers}</arg>
+<arg>expected_status=anything</arg>
+<doc>Executes the given keyword with the given arguments.</doc>
+<status status="PASS" start="2026-12-05T07:27:03.780353" elapsed="0.650410"/>
+</kw>
+<kw name="Set Test Variable" owner="BuiltIn">
+<msg time="2026-12-05T07:27:04.430763" level="INFO">${LAST_RESPONSE} = &lt;Response [200]&gt;</msg>
+<arg>${LAST_RESPONSE}</arg>
+<arg>${response}</arg>
+<doc>Makes the variable available everywhere within the scope of the current test.</doc>
+<status status="PASS" start="2026-12-05T07:27:04.430763" elapsed="0.000000"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-12-05T07:27:05.437819" level="INFO">Slept 1 second.</msg>
+<arg>${API_THROTTLE}</arg>
+<doc>Pauses execution for the given time.</doc>
+<status status="PASS" start="2026-12-05T07:27:04.430763" elapsed="1.007056"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-12-05T07:27:05.437819" elapsed="0.000000"/>
+</return>
+<msg time="2026-12-05T07:27:05.439845" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>GET</arg>
+<arg>${path}</arg>
+<arg>alias=${alias}</arg>
+<arg>params=${params}</arg>
+<doc>[Navigation] Mengirim request HTTP dan menyimpan respons sebagai ${LAST_RESPONSE} (lingkup test).
+Status non-2xx TIDAK menggagalkan keyword ini; penilaian dilakukan keyword Verification.
+Parameter: method (wajib); path (wajib); alias (sut); params (kosong); body (kosong, JSON); headers (kosong).</doc>
+<status status="PASS" start="2026-12-05T07:27:03.772585" elapsed="1.667260"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-12-05T07:27:05.439845" elapsed="0.000000"/>
+</return>
+<arg>/</arg>
+<doc>[Navigation] Pintasan untuk request GET (aman, hanya baca).
+Parameter: path (wajib); params (kosong); alias (sut).</doc>
+<status status="PASS" start="2026-12-05T07:27:03.772585" elapsed="1.667260"/>
+</kw>
+<kw name="Verify Response Status Is" owner="api">
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2026-12-05T07:27:05.441867" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${LAST_RESPONSE.status_code}</arg>
+<arg>${expected}</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-12-05T07:27:05.441867" elapsed="0.000000"/>
+</kw>
+<arg>200</arg>
+<doc>[Verification] Memastikan kode status respons terakhir sama dengan yang diharapkan.
+Parameter: expected (wajib).</doc>
+<status status="PASS" start="2026-12-05T07:27:05.439845" elapsed="0.002022"/>
+</kw>
+<kw name="Verify Response Header Contains" owner="api">
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-12-05T07:27:05.445900" level="INFO">${value} = text/html; charset=utf-8</msg>
+<var>${value}</var>
+<arg>$LAST_RESPONSE.headers.get($header, '')</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-12-05T07:27:05.443883" elapsed="0.002017"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${value}</arg>
+<arg>${expected}</arg>
+<arg>ignore_case=True</arg>
+<arg>msg=Header '${header}' tidak memuat '${expected}' (nilai: '${value}')</arg>
+<doc>Fails if the `container` does not contain the `item` one or more times.</doc>
+<status status="PASS" start="2026-12-05T07:27:05.445900" elapsed="0.000000"/>
+</kw>
+<arg>Content-Type</arg>
+<arg>text/html</arg>
+<doc>[Verification] Memastikan header respons memuat teks yang diharapkan (nama header tidak peka huruf besar-kecil).
+Parameter: header (wajib); expected (wajib).</doc>
+<status status="PASS" start="2026-12-05T07:27:05.443883" elapsed="0.002017"/>
+</kw>
+<kw name="Verify Response Time Is Below" owner="api">
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-12-05T07:27:05.447915" level="INFO">${elapsed} = 0.583988</msg>
+<var>${elapsed}</var>
+<arg>$LAST_RESPONSE.elapsed.total_seconds()</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-12-05T07:27:05.447915" elapsed="0.000000"/>
+</kw>
+<kw name="Should Be True" owner="BuiltIn">
+<arg>${elapsed} &lt; ${seconds}</arg>
+<arg>msg=Waktu respons ${elapsed} detik, batas ${seconds} detik</arg>
+<doc>Fails if the given condition is not true.</doc>
+<status status="PASS" start="2026-12-05T07:27:05.447915" elapsed="0.002014"/>
+</kw>
+<arg>10</arg>
+<doc>[Verification] Memastikan waktu respons terakhir (detik) di bawah batas. Hanya sanity check; uji performa resmi ada di D15.
+Parameter: seconds (wajib).</doc>
+<status status="PASS" start="2026-12-05T07:27:05.445900" elapsed="0.004029"/>
+</kw>
+<kw name="Log Failed Response" owner="api" type="TEARDOWN">
+<if>
+<branch type="IF" condition="&quot;${TEST STATUS}&quot; == &quot;FAIL&quot;">
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<var>${has_response}</var>
+<arg>Variable Should Exist</arg>
+<arg>${LAST_RESPONSE}</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="NOT RUN" start="2026-12-05T07:27:05.449929" elapsed="0.000000"/>
+</kw>
+<if>
+<branch type="IF" condition="${has_response}">
+<kw name="Log" owner="BuiltIn">
+<arg>Status: ${LAST_RESPONSE.status_code}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" start="2026-12-05T07:27:05.451941" elapsed="0.000000"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<arg>Headers: ${LAST_RESPONSE.headers}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" start="2026-12-05T07:27:05.451941" elapsed="0.000000"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<var>${snippet}</var>
+<arg>$LAST_RESPONSE.text[:500]</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="NOT RUN" start="2026-12-05T07:27:05.451941" elapsed="0.000000"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<arg>Body (500 karakter pertama): ${snippet}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" start="2026-12-05T07:27:05.451941" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-12-05T07:27:05.449929" elapsed="0.002012"/>
+</branch>
+<status status="NOT RUN" start="2026-12-05T07:27:05.449929" elapsed="0.002012"/>
+</if>
+<status status="NOT RUN" start="2026-12-05T07:27:05.449929" elapsed="0.002012"/>
+</branch>
+<status status="PASS" start="2026-12-05T07:27:05.449929" elapsed="0.002012"/>
+</if>
+<doc>[Reporting] Bila test gagal, mencatat status, header, dan 500 karakter pertama body.
+Pasang sebagai Test Teardown. Tidak membuat teardown gagal.</doc>
+<status status="PASS" start="2026-12-05T07:27:05.449929" elapsed="0.002012"/>
+</kw>
+<doc>Rute beranda menjawab 200, bertipe HTML, dan cukup cepat.</doc>
+<tag>api</tag>
+<tag>feature-home</tag>
+<tag>risk-high</tag>
+<tag>spike</tag>
+<status status="PASS" start="2026-12-05T07:27:03.772585" elapsed="1.679356"/>
+</test>
+<test id="s1-t2" name="API-SPIKE-02 Unknown Route Returns 404" line="19">
+<kw name="Send GET Request" owner="api">
+<kw name="Send API Request" owner="api">
+<kw name="Convert To Upper Case" owner="String">
+<msg time="2026-12-05T07:27:05.457642" level="INFO">${http_method} = GET</msg>
+<var>${http_method}</var>
+<arg>${method}</arg>
+<doc>Converts string to upper case.</doc>
+<status status="PASS" start="2026-12-05T07:27:05.457642" elapsed="0.001552"/>
+</kw>
+<kw name="Ensure Request Is Allowed" owner="api">
+<kw name="Convert To Boolean" owner="BuiltIn">
+<msg time="2026-12-05T07:27:05.459194" level="INFO">${allow_write} = False</msg>
+<var>${allow_write}</var>
+<arg>${ALLOW_WRITE}</arg>
+<doc>Converts the given item to Boolean `True` or `False`.</doc>
+<status status="PASS" start="2026-12-05T07:27:05.459194" elapsed="0.000000"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-12-05T07:27:05.460728" level="INFO">${is_safe} = True</msg>
+<var>${is_safe}</var>
+<arg>$http_method in ('GET', 'HEAD', 'OPTIONS')</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-12-05T07:27:05.460728" elapsed="0.000000"/>
+</kw>
+<if>
+<branch type="IF" condition="not ${is_safe} and not ${allow_write}">
+<kw name="Fail" owner="BuiltIn">
+<arg>Request ${http_method} ditolak: ALLOW_WRITE tidak aktif. Method yang mengubah data dilarang pada SUT produksi tanpa izin pemilik atau staging.</arg>
+<doc>Fails the test or task with the given message and optionally alters its tags.</doc>
+<status status="NOT RUN" start="2026-12-05T07:27:05.460728" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-12-05T07:27:05.460728" elapsed="0.000000"/>
+</branch>
+<status status="PASS" start="2026-12-05T07:27:05.460728" elapsed="0.000000"/>
+</if>
+<arg>${http_method}</arg>
+<doc>[Navigation, guard, internal] Menolak method yang mengubah data bila ALLOW_WRITE tidak aktif.
+Dipanggil otomatis oleh Send API Request; tidak dipakai langsung di test case.</doc>
+<status status="PASS" start="2026-12-05T07:27:05.459194" elapsed="0.001534"/>
+</kw>
+<kw name="Run Keyword" owner="BuiltIn">
+<kw name="GET On Session" owner="RequestsLibrary">
+<msg time="2026-12-05T07:27:05.516215" level="INFO">GET Request : url=https://wave-projects-center-id.vercel.app/halaman-tidak-ada-qa-kelompok4 
+ path_url=/halaman-tidak-ada-qa-kelompok4 
+ headers={'User-Agent': 'QA-Student-Project/Kelompok4 (api-test; read-only)', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive'} 
+ body=None 
+ </msg>
+<msg time="2026-12-05T07:27:05.516215" level="INFO">GET Response : url=https://wave-projects-center-id.vercel.app/halaman-tidak-ada-qa-kelompok4 
+ status=404, reason=Not Found 
+ headers={'Access-Control-Allow-Origin': '*', 'Age': '757587', 'Cache-Control': 'public, max-age=0, must-revalidate', 'Content-Disposition': 'inline; filename="404"', 'Content-Encoding': 'gzip', 'Content-Type': 'text/html; charset=utf-8', 'Date': 'Sat, 05 Dec 2026 00:27:05 GMT', 'Etag': 'W/"fcdf43fac061f1b57f5659f2b65e6374"', 'Last-Modified': 'Thu, 26 Nov 2026 06:00:38 GMT', 'Server': 'Vercel', 'Strict-Transport-Security': 'max-age=63072000; includeSubDomains; preload', 'X-Matched-Path': '/404', 'X-Vercel-Cache': 'HIT', 'X-Vercel-Id': 'sin1::nc7zr-1796430425467-e4500dfaabfa', 'Transfer-Encoding': 'chunked'} 
+ body=&lt;!DOCTYPE html&gt;&lt;html lang="id" class="h-full antialiased scroll-smooth"&gt;&lt;head&gt;&lt;meta charSet="utf-8"/&gt;&lt;meta name="viewport" content="width=device-width, initial-scale=1"/&gt;&lt;link rel="preload" as="image" imageSrcSet="/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Flogo.1pm9epmeywhg8.png&amp;amp;w=750&amp;amp;q=75 1x, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Flogo.1pm9epmeywhg8.png&amp;amp;w=1920&amp;amp;q=75 2x"/&gt;&lt;link rel="stylesheet" href="/_next/static/chunks/0r1pd0p1lp4ib.css" data-precedence="next"/&gt;&lt;link rel="preload" as="script" fetchPriority="low" href="/_next/static/chunks/2zjueh7t2vecu.js"/&gt;&lt;script src="/_next/static/chunks/1g84gfg-tkkbg.js" async=""&gt;&lt;/script&gt;&lt;script src="/_next/static/chunks/1awlls8ia0h1k.js" async=""&gt;&lt;/script&gt;&lt;script src="/_next/static/chunks/2c161zt23vmbf.js" async=""&gt;&lt;/script&gt;&lt;script src="/_next/static/chunks/1cic2vlu0tna9.js" async=""&gt;&lt;/script&gt;&lt;script src="/_next/static/chunks/turbopack-3iahxyicioxr6.js" async=""&gt;&lt;/script&gt;&lt;script src="/_next/static/chunks/05-c3ty_6dwfk.js" async=""&gt;&lt;/script&gt;&lt;script src="/_next/static/chunks/1-8s9_t85wwr4.js" async=""&gt;&lt;/script&gt;&lt;script src="/_next/static/chunks/34jc288cp41wf.js" async=""&gt;&lt;/script&gt;&lt;link rel="preload" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;amp;display=swap" as="style"/&gt;&lt;title&gt;404: This page could not be found.&lt;/title&gt;&lt;meta name="robots" content="noindex"/&gt;&lt;meta name="next-size-adjust" content=""/&gt;&lt;title&gt;Jasa Pembuatan Web &amp;amp; Sistem Custom Profesional | Wave Projects&lt;/title&gt;&lt;meta name="description" content="Wave Projects: Jasa pembuatan web &amp;amp; sistem custom. Platform all-in-one untuk konsultasi AI, pemesanan, pembayaran, hingga serah terima proyek tanpa ribet."/&gt;&lt;meta name="keywords" content="jasa pembuatan web, jasa pembuatan sistem, pembuat website, software house indonesia, jasa pembuatan aplikasi custom, web development berbasis AI, konsultasi pembuatan website, wave projects"/&gt;&lt;meta name="robots" content="index, follow"/&gt;&lt;link rel="canonical" href="https://www.waveprojects.my.id/"/&gt;&lt;meta property="og:title" content="Jasa Pembuatan Web &amp;amp; Sistem Custom Profesional | Wave Projects"/&gt;&lt;meta property="og:description" content="Platform all-in-one untuk konsultasi AI, pemesanan, pembayaran, hingga serah terima proyek web &amp;amp; aplikasi. Satu ekosistem. Tanpa ribet."/&gt;&lt;meta property="og:url" content="https://www.waveprojects.my.id/"/&gt;&lt;meta property="og:image" content="https://www.waveprojects.my.id/assets/img/og-preview.png"/&gt;&lt;meta property="og:type" content="website"/&gt;&lt;meta name="twitter:card" content="summary_large_image"/&gt;&lt;meta name="twitter:title" content="Jasa Pembuatan Web &amp;amp; Sistem Custom Profesional | Wave Projects"/&gt;&lt;meta name="twitter:description" content="Platform all-in-one untuk konsultasi AI, pemesanan, pembayaran, hingga serah terima proyek web &amp;amp; aplikasi. Satu ekosistem. Tanpa ribet."/&gt;&lt;meta name="twitter:image" content="https://www.waveprojects.my.id/assets/img/og-preview.png"/&gt;&lt;link rel="icon" href="/icon.png?icon.03a8b87x-4-4h.png" sizes="677x369" type="image/png"/&gt;&lt;link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;amp;display=swap" rel="stylesheet"/&gt;&lt;script type="application/ld+json"&gt;{"@context":"https://schema.org","@type":"ProfessionalService","name":"Wave Projects","image":"https://www.waveprojects.my.id/assets/img/og-preview.png","@id":"https://www.waveprojects.my.id/#agent","url":"https://www.waveprojects.my.id/","telephone":"","priceRange":"$$","address":{"@type":"PostalAddress","addressCountry":"ID"},"geo":{"@type":"GeoCoordinates","latitude":-6.2088,"longitude":106.8456},"openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"00:00","closes":"23:59"},"sameAs":[],"description":"Platform all-in-one untuk konsultasi AI, pemesanan, pembayaran, hingga serah terima proyek web &amp; aplikasi. Satu ekosistem. Tanpa ribet.","potentialAction":{"@type":"ReserveAction","target":{"@type":"EntryPoint","urlTemplate":"https://www.waveprojects.my.id/","inLanguage":"id","actionPlatform":["http://schema.org/DesktopWebPlatform","http://schema.org/MobileWebPlatform"]},"result":{"@type":"Reservation","name":"Konsultasi Pembuatan Website &amp; Sistem"}}}&lt;/script&gt;&lt;script src="/_next/static/chunks/0cz1d0mv5g_q7.js" noModule=""&gt;&lt;/script&gt;&lt;/head&gt;&lt;body class="min-h-full flex flex-col bg-[#050505] text-on-surface syne_d60a26ab-module__Z5qWBa__variable plus_jakarta_sans_6d7175c3-module__0QGgrW__variable font-sans"&gt;&lt;div hidden=""&gt;&lt;!--$--&gt;&lt;!--/$--&gt;&lt;/div&gt;&lt;!--$--&gt;&lt;div style="font-family:system-ui,&amp;quot;Segoe UI&amp;quot;,Roboto,Helvetica,Arial,sans-serif,&amp;quot;Apple Color Emoji&amp;quot;,&amp;quot;Segoe UI Emoji&amp;quot;;height:100vh;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center"&gt;&lt;div&gt;&lt;style&gt;body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}&lt;/style&gt;&lt;h1 class="next-error-h1" style="display:inline-block;margin:0 20px 0 0;padding:0 23px 0 0;font-size:24px;font-weight:500;vertical-align:top;line-height:49px"&gt;404&lt;/h1&gt;&lt;div style="display:inline-block"&gt;&lt;h2 style="font-size:14px;font-weight:400;line-height:49px;margin:0"&gt;This page could not be found.&lt;/h2&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;!--$--&gt;&lt;!--/$--&gt;&lt;!--/$--&gt;&lt;script src="/_next/static/chunks/2zjueh7t2vecu.js" id="_R_" async=""&gt;&lt;/script&gt;&lt;script&gt;(self.__next_f=self.__next_f||[]).push([0])&lt;/script&gt;&lt;script&gt;self.__next_f.push([1,"1:I[39756,[\"/_next/static/chunks/05-c3ty_6dwfk.js\",\"/_next/static/chunks/1-8s9_t85wwr4.js\"],\"LoadingBoundaryProvider\"]\n2:I[5500,[\"/_next/static/chunks/05-c3ty_6dwfk.js\",\"/_next/static/chunks/1-8s9_t85wwr4.js\",\"/_next/static/chunks/34jc288cp41wf.js\"],\"Image\"]\n3:\"$Sreact.fragment\"\na:I[68027,[\"/_next/static/chunks/05-c3ty_6dwfk.js\",\"/_next/static/chunks/1-8s9_t85wwr4.js\"],\"default\",1]\n:HL[\"/_next/static/chunks/0r1pd0p1lp4ib.css\",\"style\"]\n:HL[\"https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1\u0026display=swap\",\"style\"]\n4:T42d,{\"@context\":\"https://schema.org\",\"@type\":\"ProfessionalService\",\"name\":\"Wave Projects\",\"image\":\"https://www.waveprojects.my.id/assets/img/og-preview.png\",\"@id\":\"https://www.waveprojects.my.id/#agent\",\"url\":\"https://www.waveprojects.my.id/\",\"telephone\":\"\",\"priceRange\":\"$$\",\"address\":{\"@type\":\"PostalAddress\",\"addressCountry\":\"ID\"},\"geo\":{\"@type\":\"GeoCoordinates\",\"latitude\":-6.2088,\"longitude\":106.8456},\"openingHoursSpecification\":{\"@type\":\"OpeningHoursSpecification\",\"dayOfWeek\":[\"Monday\",\"Tuesday\",\"Wednesday\",\"Thursday\",\"Friday\",\"Saturday\",\"Sunday\"],\"opens\":\"00:00\",\"closes\":\"23:59\"},\"sameAs\":[],\"description\":\"Platform all-in-one untuk konsultasi AI, pemesanan, pembayaran, hingga serah terima proyek web \u0026 aplikasi. Satu ekosistem. Tanpa ribet.\",\"potentialAction\":{\"@type\":\"ReserveAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":\"https://www.waveprojects.my.id/\",\"inLanguage\":\"id\",\"actionPlatform\":[\"http://schema.org/DesktopWebPlatform\",\"http://schema.org/MobileWebPlatform\"]},\"result\":{\"@type\":\"Reservation\",\"name\":\"Konsultasi Pembuatan Website \u0026 Sistem\"}}}"])&lt;/script&gt;&lt;script&gt;self.__next_f.push([1,"0:{\"P\":null,\"c\":[\"\",\"_not-found\"],\"q\":\"\",\"i\":false,\"f\":[[[\"\",{\"children\":[\"/_not-found\",{\"children\":[\"__PAGE__\",{}]}]},\"$undefined\",\"$undefined\",20],[[\"$\",\"$L1\",null,{\"loading\":[[\"$\",\"div\",\"l\",{\"className\":\"fixed inset-0 z-[100] bg-surface flex flex-col items-center justify-center -mt-20\",\"children\":[[\"$\",\"div\",null,{\"className\":\"absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGc+PGNpcmNsZSBjeD0iMSIgY3k9IjEiIHI9IjEiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC4wNSkiLz48L2c+PC9zdmc+')] opacity-20\"}],[\"$\",\"div\",null,{\"className\":\"absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-primary/10 rounded-full blur-[100px]\"}],[\"$\",\"div\",null,{\"className\":\"relative w-40 h-40 md:w-56 md:h-56 animate-pulse-slow z-10 flex items-center justify-center mb-8\",\"children\":[\"$\",\"$L2\",null,{\"src\":{\"src\":\"/_next/static/media/logo.1pm9epmeywhg8.png\",\"width\":677,\"height\":369,\"blurWidth\":8,\"blurHeight\":4,\"blurDataURL\":\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAECAYAAACzzX7wAAAAYElEQVR42l2KOQ6AIBAAMeKxHKsJBhOhImJBpYWJn7HxE8bfC5XHlDNDyEMGAL0UoLMI+VNDrZc5XNsazqoq1SfmtOACW+9Gd/jJ7YxLm1PKXgMFgWg61RiJaOMwJJfaDX3CBmJ7yX6HAAAAAElFTkSuQmCC\"},\"alt\":\"Memuat Wave Projects\",\"priority\":true,\"className\":\"object-contain w-full h-full drop-shadow-[0_0_20px_rgba(255,255,255,0.3)]\"}]}],[\"$\",\"div\",null,{\"className\":\"flex items-center gap-3 z-10\",\"children\":[[\"$\",\"div\",null,{\"className\":\"w-2.5 h-2.5 rounded-full bg-primary animate-bounce shadow-[0_0_10px_rgba(45,91,255,0.5)]\"}],[\"$\",\"div\",null,{\"className\":\"w-2.5 h-2.5 rounded-full bg-neon-violet animate-bounce shadow-[0_0_10px_rgba(168,85,247,0.5)]\",\"style\":{\"animationDelay\":\"0.2s\"}}],[\"$\",\"div\",null,{\"className\":\"w-2.5 h-2.5 rounded-full bg-soft-peach animate-bounce shadow-[0_0_10px_rgba(255,178,153,0.5)]\",\"style\":{\"animationDelay\":\"0.4s\"}}]]}]]}],[],[[\"$\",\"script\",\"script-0\",{\"src\":\"/_next/static/chunks/34jc288cp41wf.js\",\"async\":true}]]],\"children\":[\"$\",\"$3\",\"c\",{\"children\":[[[\"$\",\"link\",\"0\",{\"rel\":\"stylesheet\",\"href\":\"/_next/static/chunks/0r1pd0p1lp4ib.css\",\"precedence\":\"next\",\"crossOrigin\":\"$undefined\",\"nonce\":\"$undefined\"}],[\"$\",\"script\",\"script-0\",{\"src\":\"/_next/static/chunks/05-c3ty_6dwfk.js\",\"async\":true,\"nonce\":\"$undefined\"}],[\"$\",\"scrip... (set the log level to DEBUG or TRACE to see the full content) 
+ </msg>
+<arg>${alias}</arg>
+<arg>${path}</arg>
+<arg>params=${params}</arg>
+<arg>json=${body}</arg>
+<arg>headers=${headers}</arg>
+<arg>expected_status=anything</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-12-05T07:27:05.462256" elapsed="0.053959"/>
+</kw>
+<msg time="2026-12-05T07:27:05.518229" level="INFO">${response} = &lt;Response [404]&gt;</msg>
+<var>${response}</var>
+<arg>${http_method} On Session</arg>
+<arg>${alias}</arg>
+<arg>${path}</arg>
+<arg>params=${params}</arg>
+<arg>json=${body}</arg>
+<arg>headers=${headers}</arg>
+<arg>expected_status=anything</arg>
+<doc>Executes the given keyword with the given arguments.</doc>
+<status status="PASS" start="2026-12-05T07:27:05.462256" elapsed="0.055973"/>
+</kw>
+<kw name="Set Test Variable" owner="BuiltIn">
+<msg time="2026-12-05T07:27:05.518229" level="INFO">${LAST_RESPONSE} = &lt;Response [404]&gt;</msg>
+<arg>${LAST_RESPONSE}</arg>
+<arg>${response}</arg>
+<doc>Makes the variable available everywhere within the scope of the current test.</doc>
+<status status="PASS" start="2026-12-05T07:27:05.518229" elapsed="0.000000"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-12-05T07:27:06.531065" level="INFO">Slept 1 second.</msg>
+<arg>${API_THROTTLE}</arg>
+<doc>Pauses execution for the given time.</doc>
+<status status="PASS" start="2026-12-05T07:27:05.520457" elapsed="1.010608"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-12-05T07:27:06.531065" elapsed="0.000000"/>
+</return>
+<msg time="2026-12-05T07:27:06.531065" level="INFO">${response} = &lt;Response [404]&gt;</msg>
+<var>${response}</var>
+<arg>GET</arg>
+<arg>${path}</arg>
+<arg>alias=${alias}</arg>
+<arg>params=${params}</arg>
+<doc>[Navigation] Mengirim request HTTP dan menyimpan respons sebagai ${LAST_RESPONSE} (lingkup test).
+Status non-2xx TIDAK menggagalkan keyword ini; penilaian dilakukan keyword Verification.
+Parameter: method (wajib); path (wajib); alias (sut); params (kosong); body (kosong, JSON); headers (kosong).</doc>
+<status status="PASS" start="2026-12-05T07:27:05.457642" elapsed="1.073423"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-12-05T07:27:06.531065" elapsed="0.000000"/>
+</return>
+<arg>/halaman-tidak-ada-qa-kelompok4</arg>
+<doc>[Navigation] Pintasan untuk request GET (aman, hanya baca).
+Parameter: path (wajib); params (kosong); alias (sut).</doc>
+<status status="PASS" start="2026-12-05T07:27:05.456089" elapsed="1.074976"/>
+</kw>
+<kw name="Verify Response Status Is" owner="api">
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2026-12-05T07:27:06.531065" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${LAST_RESPONSE.status_code}</arg>
+<arg>${expected}</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-12-05T07:27:06.531065" elapsed="0.000000"/>
+</kw>
+<arg>404</arg>
+<doc>[Verification] Memastikan kode status respons terakhir sama dengan yang diharapkan.
+Parameter: expected (wajib).</doc>
+<status status="PASS" start="2026-12-05T07:27:06.531065" elapsed="0.000000"/>
+</kw>
+<kw name="Log Failed Response" owner="api" type="TEARDOWN">
+<if>
+<branch type="IF" condition="&quot;${TEST STATUS}&quot; == &quot;FAIL&quot;">
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<var>${has_response}</var>
+<arg>Variable Should Exist</arg>
+<arg>${LAST_RESPONSE}</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="NOT RUN" start="2026-12-05T07:27:06.531065" elapsed="0.000000"/>
+</kw>
+<if>
+<branch type="IF" condition="${has_response}">
+<kw name="Log" owner="BuiltIn">
+<arg>Status: ${LAST_RESPONSE.status_code}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" start="2026-12-05T07:27:06.531065" elapsed="0.000000"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<arg>Headers: ${LAST_RESPONSE.headers}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" start="2026-12-05T07:27:06.531065" elapsed="0.000000"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<var>${snippet}</var>
+<arg>$LAST_RESPONSE.text[:500]</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="NOT RUN" start="2026-12-05T07:27:06.531065" elapsed="0.000000"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<arg>Body (500 karakter pertama): ${snippet}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" start="2026-12-05T07:27:06.531065" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-12-05T07:27:06.531065" elapsed="0.000000"/>
+</branch>
+<status status="NOT RUN" start="2026-12-05T07:27:06.531065" elapsed="0.000000"/>
+</if>
+<status status="NOT RUN" start="2026-12-05T07:27:06.531065" elapsed="0.000000"/>
+</branch>
+<status status="PASS" start="2026-12-05T07:27:06.531065" elapsed="0.000000"/>
+</if>
+<doc>[Reporting] Bila test gagal, mencatat status, header, dan 500 karakter pertama body.
+Pasang sebagai Test Teardown. Tidak membuat teardown gagal.</doc>
+<status status="PASS" start="2026-12-05T07:27:06.531065" elapsed="0.000000"/>
+</kw>
+<doc>Rute yang tidak ada. Bila SUT memakai halaman kustom dengan status 200, catat sebagai observasi, bukan otomatis bug.</doc>
+<tag>api</tag>
+<tag>spike</tag>
+<status status="PASS" start="2026-12-05T07:27:05.455076" elapsed="1.075989"/>
+</test>
+<test id="s1-t3" name="API-SPIKE-03 Write Method Is Blocked By Default" line="24">
+<kw name="Run Keyword And Expect Error" owner="BuiltIn">
+<kw name="Send API Request" owner="api">
+<kw name="Convert To Upper Case" owner="String">
+<msg time="2026-12-05T07:27:06.531065" level="INFO">${http_method} = POST</msg>
+<var>${http_method}</var>
+<arg>${method}</arg>
+<doc>Converts string to upper case.</doc>
+<status status="PASS" start="2026-12-05T07:27:06.531065" elapsed="0.000000"/>
+</kw>
+<kw name="Ensure Request Is Allowed" owner="api">
+<kw name="Convert To Boolean" owner="BuiltIn">
+<msg time="2026-12-05T07:27:06.546121" level="INFO">${allow_write} = False</msg>
+<var>${allow_write}</var>
+<arg>${ALLOW_WRITE}</arg>
+<doc>Converts the given item to Boolean `True` or `False`.</doc>
+<status status="PASS" start="2026-12-05T07:27:06.531065" elapsed="0.015056"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-12-05T07:27:06.550386" level="INFO">${is_safe} = False</msg>
+<var>${is_safe}</var>
+<arg>$http_method in ('GET', 'HEAD', 'OPTIONS')</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-12-05T07:27:06.547137" elapsed="0.003249"/>
+</kw>
+<if>
+<branch type="IF" condition="not ${is_safe} and not ${allow_write}">
+<kw name="Fail" owner="BuiltIn">
+<msg time="2026-12-05T07:27:06.552403" level="FAIL">Request POST ditolak: ALLOW_WRITE tidak aktif. Method yang mengubah data dilarang pada SUT produksi tanpa izin pemilik atau staging.</msg>
+<arg>Request ${http_method} ditolak: ALLOW_WRITE tidak aktif. Method yang mengubah data dilarang pada SUT produksi tanpa izin pemilik atau staging.</arg>
+<doc>Fails the test or task with the given message and optionally alters its tags.</doc>
+<status status="FAIL" start="2026-12-05T07:27:06.550386" elapsed="0.002017">Request POST ditolak: ALLOW_WRITE tidak aktif. Method yang mengubah data dilarang pada SUT produksi tanpa izin pemilik atau staging.</status>
+</kw>
+<status status="FAIL" start="2026-12-05T07:27:06.550386" elapsed="0.002017">Request POST ditolak: ALLOW_WRITE tidak aktif. Method yang mengubah data dilarang pada SUT produksi tanpa izin pemilik atau staging.</status>
+</branch>
+<status status="FAIL" start="2026-12-05T07:27:06.550386" elapsed="0.002017">Request POST ditolak: ALLOW_WRITE tidak aktif. Method yang mengubah data dilarang pada SUT produksi tanpa izin pemilik atau staging.</status>
+</if>
+<arg>${http_method}</arg>
+<doc>[Navigation, guard, internal] Menolak method yang mengubah data bila ALLOW_WRITE tidak aktif.
+Dipanggil otomatis oleh Send API Request; tidak dipakai langsung di test case.</doc>
+<status status="FAIL" start="2026-12-05T07:27:06.531065" elapsed="0.021338">Request POST ditolak: ALLOW_WRITE tidak aktif. Method yang mengubah data dilarang pada SUT produksi tanpa izin pemilik atau staging.</status>
+</kw>
+<kw name="Run Keyword" owner="BuiltIn">
+<var>${response}</var>
+<arg>${http_method} On Session</arg>
+<arg>${alias}</arg>
+<arg>${path}</arg>
+<arg>params=${params}</arg>
+<arg>json=${body}</arg>
+<arg>headers=${headers}</arg>
+<arg>expected_status=anything</arg>
+<doc>Executes the given keyword with the given arguments.</doc>
+<status status="NOT RUN" start="2026-12-05T07:27:06.552403" elapsed="0.000000"/>
+</kw>
+<kw name="Set Test Variable" owner="BuiltIn">
+<arg>${LAST_RESPONSE}</arg>
+<arg>${response}</arg>
+<doc>Makes the variable available everywhere within the scope of the current test.</doc>
+<status status="NOT RUN" start="2026-12-05T07:27:06.553988" elapsed="0.000000"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<arg>${API_THROTTLE}</arg>
+<doc>Pauses execution for the given time.</doc>
+<status status="NOT RUN" start="2026-12-05T07:27:06.553988" elapsed="0.000000"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="NOT RUN" start="2026-12-05T07:27:06.554656" elapsed="0.000000"/>
+</return>
+<arg>POST</arg>
+<arg>/apa-saja</arg>
+<doc>[Navigation] Mengirim request HTTP dan menyimpan respons sebagai ${LAST_RESPONSE} (lingkup test).
+Status non-2xx TIDAK menggagalkan keyword ini; penilaian dilakukan keyword Verification.
+Parameter: method (wajib); path (wajib); alias (sut); params (kosong); body (kosong, JSON); headers (kosong).</doc>
+<status status="FAIL" start="2026-12-05T07:27:06.531065" elapsed="0.023591">Request POST ditolak: ALLOW_WRITE tidak aktif. Method yang mengubah data dilarang pada SUT produksi tanpa izin pemilik atau staging.</status>
+</kw>
+<arg>*ALLOW_WRITE*</arg>
+<arg>Send API Request</arg>
+<arg>POST</arg>
+<arg>/apa-saja</arg>
+<doc>Runs the keyword and checks that the expected error occurred.</doc>
+<status status="PASS" start="2026-12-05T07:27:06.531065" elapsed="0.024100"/>
+</kw>
+<kw name="Log Failed Response" owner="api" type="TEARDOWN">
+<if>
+<branch type="IF" condition="&quot;${TEST STATUS}&quot; == &quot;FAIL&quot;">
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<var>${has_response}</var>
+<arg>Variable Should Exist</arg>
+<arg>${LAST_RESPONSE}</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="NOT RUN" start="2026-12-05T07:27:06.558240" elapsed="0.000000"/>
+</kw>
+<if>
+<branch type="IF" condition="${has_response}">
+<kw name="Log" owner="BuiltIn">
+<arg>Status: ${LAST_RESPONSE.status_code}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" start="2026-12-05T07:27:06.558240" elapsed="0.000000"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<arg>Headers: ${LAST_RESPONSE.headers}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" start="2026-12-05T07:27:06.558240" elapsed="0.000000"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<var>${snippet}</var>
+<arg>$LAST_RESPONSE.text[:500]</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="NOT RUN" start="2026-12-05T07:27:06.559893" elapsed="0.000000"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<arg>Body (500 karakter pertama): ${snippet}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" start="2026-12-05T07:27:06.559893" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-12-05T07:27:06.558240" elapsed="0.001653"/>
+</branch>
+<status status="NOT RUN" start="2026-12-05T07:27:06.558240" elapsed="0.001653"/>
+</if>
+<status status="NOT RUN" start="2026-12-05T07:27:06.556703" elapsed="0.003190"/>
+</branch>
+<status status="PASS" start="2026-12-05T07:27:06.556703" elapsed="0.003190"/>
+</if>
+<doc>[Reporting] Bila test gagal, mencatat status, header, dan 500 karakter pertama body.
+Pasang sebagai Test Teardown. Tidak membuat teardown gagal.</doc>
+<status status="PASS" start="2026-12-05T07:27:06.555165" elapsed="0.004728"/>
+</kw>
+<doc>Pengaman: POST ditolak sebelum request dikirim (tidak menyentuh SUT).</doc>
+<tag>api</tag>
+<tag>spike</tag>
+<status status="PASS" start="2026-12-05T07:27:06.531065" elapsed="0.028828"/>
+</test>
+<kw name="End API Session" owner="api" type="TEARDOWN">
+<kw name="Delete All Sessions" owner="RequestsLibrary">
+<msg time="2026-12-05T07:27:06.563824" level="INFO">Deleting All Sessions</msg>
+<doc>Removes all the session objects </doc>
+<status status="PASS" start="2026-12-05T07:27:06.563086" elapsed="0.000738"/>
+</kw>
+<doc>[Navigation, housekeeping] Menutup semua sesi HTTP. Dipakai di Suite Teardown.</doc>
+<status status="PASS" start="2026-12-05T07:27:06.561533" elapsed="0.002291"/>
+</kw>
+<doc>Spike keyword API (D13). Hanya GET ke rute yang diketahui; tidak ada request yang mengubah data.</doc>
+<meta name="Standard">ISO/IEC/IEEE_29119-5:2024</meta>
+<meta name="SUT">Wave_Projects_(produksi,_read-only)</meta>
+<meta name="Tester">Ghatfani_Muhammad_Ilham</meta>
+<status status="PASS" start="2026-12-05T07:27:03.528153" elapsed="3.036182"/>
+</suite>
+<statistics>
+<total>
+<stat pass="3" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+<stat pass="3" fail="0" skip="0">api</stat>
+<stat pass="1" fail="0" skip="0">feature-home</stat>
+<stat doc="Fitur_berisiko_tinggi_(risk_register)" pass="1" fail="0" skip="0">risk-high</stat>
+<stat pass="3" fail="0" skip="0">spike</stat>
+</tag>
+<suite>
+<stat name="Api Spike" id="s1" pass="3" fail="0" skip="0">Api Spike</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>

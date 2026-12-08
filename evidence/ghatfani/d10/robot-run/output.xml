@@ -1,0 +1,717 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.5.1 (Python 3.10.6 on win32)" generated="2026-12-01T22:10:58.897917" rpa="false" schemaversion="5">
+<suite id="s1" name="Smoke Wave Projects" source="C:\Users\MassBull\Documents\Testing-QA-Kelompok-4\automation\suites\smoke\smoke.robot">
+<test id="s1-t1" name="SMOKE-01 Home Page Is Displayed" line="12">
+<kw name="Open Page" owner="web">
+<kw name="Get Browser Ids" owner="Browser">
+<msg time="2026-12-01T22:11:00.545011" level="INFO">Starting Browser process C:\Users\MassBull\Documents\Testing-QA-Kelompok-4\.venv\lib\site-packages\Browser\wrapper\index.js using at 127.0.0.1:60343</msg>
+<msg time="2026-12-01T22:11:00.545011" level="INFO">${browsers} = []</msg>
+<var>${browsers}</var>
+<tag>Assertion</tag>
+<tag>BrowserControl</tag>
+<tag>Getter</tag>
+<doc>Returns a list of ids from open browsers.
+See `Browser, Context and Page` for more information about Browser and related concepts.</doc>
+<status status="PASS" start="2026-12-01T22:10:59.432265" elapsed="1.115002"/>
+</kw>
+<if>
+<branch type="IF" condition="not $browsers">
+<kw name="New Browser" owner="Browser">
+<msg time="2026-12-01T22:11:00.550653" level="INFO">{"browser": "chromium", "headless": true, "chromiumSandbox": false, "devtools": false, "handleSIGHUP": true, "handleSIGINT": true, "handleSIGTERM": true, "slowMo": 0.0, "timeout": 30000.0, "tracesDir": "C:\\Users\\MassBull\\Documents\\Testing-QA-Kelompok-4\\automation\\results\\smoke\\browser\\traces\\temp\\6c672ada-e19c-4485-a64e-5d9a90e2c53d"}</msg>
+<msg time="2026-12-01T22:11:02.384311" level="INFO">Successfully created browser with options: {"browser":"chromium","headless":true,"chromiumSandbox":false,"devtools":false,"handleSIGHUP":true,"handleSIGINT":true,"handleSIGTERM":true,"slowMo":0,"timeout":30000,"tracesDir":"C:\\Users\\MassBull\\Documents\\Testing-QA-Kelompok-4\\automation\\results\\smoke\\browser\\traces\\temp\\6c672ada-e19c-4485-a64e-5d9a90e2c53d"}</msg>
+<arg>browser=${browser}</arg>
+<arg>headless=${headless}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new playwright Browser with specified options.</doc>
+<status status="PASS" start="2026-12-01T22:11:00.550653" elapsed="1.833658"/>
+</kw>
+<status status="PASS" start="2026-12-01T22:11:00.547267" elapsed="1.837044"/>
+</branch>
+<status status="PASS" start="2026-12-01T22:11:00.547267" elapsed="1.837044"/>
+</if>
+<kw name="New Context" owner="Browser">
+<msg time="2026-12-01T22:11:02.389774" level="INFO">{
+  "acceptDownloads": true,
+  "bypassCSP": false,
+  "forcedColors": "none",
+  "ignoreHTTPSErrors": false,
+  "javaScriptEnabled": true,
+  "offline": false,
+  "reducedMotion": "no-preference",
+  "serviceWorkers": "allow",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  }
+}</msg>
+<msg time="2026-12-01T22:11:02.408864" level="INFO">Successfully created context. </msg>
+<msg time="2026-12-01T22:11:02.408864" level="INFO">{'acceptDownloads': True, 'bypassCSP': False, 'forcedColors': 'none', 'ignoreHTTPSErrors': False, 'javaScriptEnabled': True, 'offline': False, 'reducedMotion': 'no-preference', 'serviceWorkers': 'allow', 'viewport': {'width': 1280, 'height': 720}}</msg>
+<arg>viewport={'width': 1280, 'height': 720}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new BrowserContext with specified options.</doc>
+<status status="PASS" start="2026-12-01T22:11:02.384311" elapsed="0.024553"/>
+</kw>
+<kw name="Set Browser Timeout" owner="Browser">
+<arg>${TIMEOUT}</arg>
+<tag>Config</tag>
+<tag>Setter</tag>
+<doc>Sets the timeout used by most input and getter keywords.</doc>
+<status status="PASS" start="2026-12-01T22:11:02.408864" elapsed="0.003011"/>
+</kw>
+<kw name="New Page" owner="Browser">
+<msg time="2026-12-01T22:11:06.693937" level="INFO">Successfully initialized new page object and opened url: https://wave-projects-center-id.vercel.app</msg>
+<arg>${url}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Open a new Page.</doc>
+<status status="PASS" start="2026-12-01T22:11:02.411875" elapsed="4.282062"/>
+</kw>
+<doc>[Navigation] Membuka halaman pada context baru. Browser dibuat sekali lalu dipakai ulang.
+Parameter: url (default https://wave-projects-center-id.vercel.app); browser (default chromium); headless (default True).</doc>
+<status status="PASS" start="2026-12-01T22:10:59.432265" elapsed="7.261672"/>
+</kw>
+<kw name="Verify Element Is Visible" owner="web">
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-12-01T22:11:07.044325" level="INFO">Waited for Element with selector css=h1 &gt;&gt; nth=0 at state visible</msg>
+<arg>${locator}</arg>
+<arg>visible</arg>
+<arg>timeout=${timeout}</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-12-01T22:11:06.693937" elapsed="0.350388"/>
+</kw>
+<arg>${HERO_TITLE}</arg>
+<doc>[Verification] Memastikan elemen terlihat.
+Parameter: locator (wajib); timeout (default 30s).</doc>
+<status status="PASS" start="2026-12-01T22:11:06.693937" elapsed="0.350388"/>
+</kw>
+<kw name="Verify Element Text Is Not Empty" owner="web">
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-12-01T22:11:07.060160" level="INFO">Waited for Element with selector css=h1 &gt;&gt; nth=0 at state visible</msg>
+<arg>${locator}</arg>
+<arg>visible</arg>
+<arg>timeout=${timeout}</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-12-01T22:11:07.044325" elapsed="0.015835"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-12-01T22:11:07.098669" level="INFO">Text: ['Inovasi Teknologi\nMasa Depan.']</msg>
+<msg time="2026-12-01T22:11:07.098669" level="INFO">${text} = Inovasi Teknologi
+Masa Depan.</msg>
+<var>${text}</var>
+<arg>${locator}</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-12-01T22:11:07.060160" elapsed="0.038509"/>
+</kw>
+<kw name="Should Not Be Empty" owner="BuiltIn">
+<msg time="2026-12-01T22:11:07.098669" level="INFO">Length is 29.</msg>
+<arg>${text}</arg>
+<arg>msg=Teks elemen kosong: ${locator}</arg>
+<doc>Verifies that the given item is not empty.</doc>
+<status status="PASS" start="2026-12-01T22:11:07.098669" elapsed="0.000000"/>
+</kw>
+<arg>${HERO_TITLE}</arg>
+<doc>[Verification] Memastikan elemen terlihat dan teksnya tidak kosong.
+Parameter: locator (wajib); timeout (default 30s).</doc>
+<status status="PASS" start="2026-12-01T22:11:07.044325" elapsed="0.054344"/>
+</kw>
+<kw name="Close Page Context" owner="web" type="TEARDOWN">
+<kw name="Run Keyword And Ignore Error" owner="BuiltIn">
+<kw name="Close Context" owner="Browser">
+<msg time="2026-12-01T22:11:07.098669" level="INFO">Switching browser to CURRENT</msg>
+<msg time="2026-12-01T22:11:07.107169" level="INFO">Returned active browser id. CURRENT</msg>
+<msg time="2026-12-01T22:11:07.107169" level="INFO">Switching context to CURRENT in CURRENT</msg>
+<msg time="2026-12-01T22:11:07.118376" level="INFO">Returned active context id: CURRENT</msg>
+<msg time="2026-12-01T22:11:07.118376" level="INFO">Switching context to context=6deac5fe-8a2d-4982-b218-6ca22ab5c42b in CURRENT</msg>
+<msg time="2026-12-01T22:11:07.123790" level="INFO">Successfully changed active context: context=6deac5fe-8a2d-4982-b218-6ca22ab5c42b</msg>
+<msg time="2026-12-01T22:11:07.139686" level="INFO">Successfully closed Context</msg>
+<arg>CURRENT</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Closes a Context.</doc>
+<status status="PASS" start="2026-12-01T22:11:07.098669" elapsed="0.041017"/>
+</kw>
+<arg>Close Context</arg>
+<arg>CURRENT</arg>
+<doc>Runs the given keyword with the given arguments and ignores possible errorw.</doc>
+<status status="PASS" start="2026-12-01T22:11:07.098669" elapsed="0.041017"/>
+</kw>
+<doc>[Navigation, housekeeping] Menutup context aktif agar test berikutnya terisolasi.
+Tidak gagal bila tidak ada context.</doc>
+<status status="PASS" start="2026-12-01T22:11:07.098669" elapsed="0.041017"/>
+</kw>
+<doc>Beranda dapat dibuka dan judul utama tampil.</doc>
+<tag>smoke</tag>
+<status status="PASS" start="2026-12-01T22:10:59.432265" elapsed="7.707421"/>
+</test>
+<test id="s1-t2" name="SMOKE-02 Consultation Chat Page Is Reachable From Navigation" line="18">
+<kw name="Open Page" owner="web">
+<kw name="Get Browser Ids" owner="Browser">
+<msg time="2026-12-01T22:11:07.155670" level="INFO">${browsers} = ['browser=35dac50a-d10f-4dc4-8b9e-999c4e19d36d']</msg>
+<var>${browsers}</var>
+<tag>Assertion</tag>
+<tag>BrowserControl</tag>
+<tag>Getter</tag>
+<doc>Returns a list of ids from open browsers.
+See `Browser, Context and Page` for more information about Browser and related concepts.</doc>
+<status status="PASS" start="2026-12-01T22:11:07.152455" elapsed="0.003215"/>
+</kw>
+<if>
+<branch type="IF" condition="not $browsers">
+<kw name="New Browser" owner="Browser">
+<arg>browser=${browser}</arg>
+<arg>headless=${headless}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new playwright Browser with specified options.</doc>
+<status status="NOT RUN" start="2026-12-01T22:11:07.157448" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-12-01T22:11:07.155670" elapsed="0.001778"/>
+</branch>
+<status status="PASS" start="2026-12-01T22:11:07.155670" elapsed="0.001778"/>
+</if>
+<kw name="New Context" owner="Browser">
+<msg time="2026-12-01T22:11:07.159987" level="INFO">{
+  "acceptDownloads": true,
+  "bypassCSP": false,
+  "forcedColors": "none",
+  "ignoreHTTPSErrors": false,
+  "javaScriptEnabled": true,
+  "offline": false,
+  "reducedMotion": "no-preference",
+  "serviceWorkers": "allow",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  }
+}</msg>
+<msg time="2026-12-01T22:11:07.167059" level="INFO">Successfully created context. </msg>
+<msg time="2026-12-01T22:11:07.167059" level="INFO">{'acceptDownloads': True, 'bypassCSP': False, 'forcedColors': 'none', 'ignoreHTTPSErrors': False, 'javaScriptEnabled': True, 'offline': False, 'reducedMotion': 'no-preference', 'serviceWorkers': 'allow', 'viewport': {'width': 1280, 'height': 720}}</msg>
+<arg>viewport={'width': 1280, 'height': 720}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new BrowserContext with specified options.</doc>
+<status status="PASS" start="2026-12-01T22:11:07.157448" elapsed="0.010630"/>
+</kw>
+<kw name="Set Browser Timeout" owner="Browser">
+<arg>${TIMEOUT}</arg>
+<tag>Config</tag>
+<tag>Setter</tag>
+<doc>Sets the timeout used by most input and getter keywords.</doc>
+<status status="PASS" start="2026-12-01T22:11:07.168078" elapsed="0.000399"/>
+</kw>
+<kw name="New Page" owner="Browser">
+<msg time="2026-12-01T22:11:10.729446" level="INFO">Successfully initialized new page object and opened url: https://wave-projects-center-id.vercel.app</msg>
+<arg>${url}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Open a new Page.</doc>
+<status status="PASS" start="2026-12-01T22:11:07.168477" elapsed="3.560969"/>
+</kw>
+<doc>[Navigation] Membuka halaman pada context baru. Browser dibuat sekali lalu dipakai ulang.
+Parameter: url (default https://wave-projects-center-id.vercel.app); browser (default chromium); headless (default True).</doc>
+<status status="PASS" start="2026-12-01T22:11:07.150946" elapsed="3.578500"/>
+</kw>
+<kw name="Click Element" owner="web">
+<kw name="Click" owner="Browser">
+<msg time="2026-12-01T22:11:10.729446" level="INFO">Clicks the element 'css=a[href$="/chat"] &gt;&gt; nth=0'.</msg>
+<arg>${locator}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-12-01T22:11:10.729446" elapsed="0.133779"/>
+</kw>
+<arg>${NAV_CHAT}</arg>
+<doc>[Navigation] Mengklik sebuah elemen.
+Parameter: locator (wajib), selector Browser.</doc>
+<status status="PASS" start="2026-12-01T22:11:10.729446" elapsed="0.133779"/>
+</kw>
+<kw name="Verify URL Contains" owner="web">
+<kw name="Get Url" owner="Browser">
+<arg>*=</arg>
+<arg>${expected}</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns the current URL.</doc>
+<status status="PASS" start="2026-12-01T22:11:10.869251" elapsed="0.002029"/>
+</kw>
+<arg>/chat</arg>
+<doc>[Verification] Memastikan URL saat ini memuat teks yang diharapkan.
+Parameter: expected (wajib).</doc>
+<status status="PASS" start="2026-12-01T22:11:10.863225" elapsed="0.008055"/>
+</kw>
+<kw name="Verify Element Is Visible" owner="web">
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-12-01T22:11:10.927392" level="INFO">Waited for Element with selector css=input[placeholder="Ceritakan proyek impian Anda..."] at state visible</msg>
+<arg>${locator}</arg>
+<arg>visible</arg>
+<arg>timeout=${timeout}</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-12-01T22:11:10.871280" elapsed="0.056112"/>
+</kw>
+<arg>${CHAT_INPUT}</arg>
+<doc>[Verification] Memastikan elemen terlihat.
+Parameter: locator (wajib); timeout (default 30s).</doc>
+<status status="PASS" start="2026-12-01T22:11:10.871280" elapsed="0.056112"/>
+</kw>
+<kw name="Close Page Context" owner="web" type="TEARDOWN">
+<kw name="Run Keyword And Ignore Error" owner="BuiltIn">
+<kw name="Close Context" owner="Browser">
+<msg time="2026-12-01T22:11:10.935377" level="INFO">Switching browser to CURRENT</msg>
+<msg time="2026-12-01T22:11:10.943503" level="INFO">Returned active browser id. CURRENT</msg>
+<msg time="2026-12-01T22:11:10.943503" level="INFO">Switching context to CURRENT in CURRENT</msg>
+<msg time="2026-12-01T22:11:10.951592" level="INFO">Returned active context id: CURRENT</msg>
+<msg time="2026-12-01T22:11:10.951592" level="INFO">Switching context to context=8bbd5136-8c34-422a-a8ff-e127e5e439f7 in CURRENT</msg>
+<msg time="2026-12-01T22:11:10.961184" level="INFO">Successfully changed active context: context=8bbd5136-8c34-422a-a8ff-e127e5e439f7</msg>
+<msg time="2026-12-01T22:11:10.968724" level="INFO">Successfully closed Context</msg>
+<arg>CURRENT</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Closes a Context.</doc>
+<status status="PASS" start="2026-12-01T22:11:10.933864" elapsed="0.034860"/>
+</kw>
+<arg>Close Context</arg>
+<arg>CURRENT</arg>
+<doc>Runs the given keyword with the given arguments and ignores possible errorw.</doc>
+<status status="PASS" start="2026-12-01T22:11:10.927392" elapsed="0.041332"/>
+</kw>
+<doc>[Navigation, housekeeping] Menutup context aktif agar test berikutnya terisolasi.
+Tidak gagal bila tidak ada context.</doc>
+<status status="PASS" start="2026-12-01T22:11:10.927392" elapsed="0.041332"/>
+</kw>
+<doc>Menu AI Chat membuka halaman chat dan kolom input tampil.</doc>
+<tag>smoke</tag>
+<status status="PASS" start="2026-12-01T22:11:07.143558" elapsed="3.825166"/>
+</test>
+<test id="s1-t3" name="SMOKE-03 Order Page Is Reachable From Navigation" line="25">
+<kw name="Open Page" owner="web">
+<kw name="Get Browser Ids" owner="Browser">
+<msg time="2026-12-01T22:11:10.987389" level="INFO">${browsers} = ['browser=35dac50a-d10f-4dc4-8b9e-999c4e19d36d']</msg>
+<var>${browsers}</var>
+<tag>Assertion</tag>
+<tag>BrowserControl</tag>
+<tag>Getter</tag>
+<doc>Returns a list of ids from open browsers.
+See `Browser, Context and Page` for more information about Browser and related concepts.</doc>
+<status status="PASS" start="2026-12-01T22:11:10.983555" elapsed="0.003834"/>
+</kw>
+<if>
+<branch type="IF" condition="not $browsers">
+<kw name="New Browser" owner="Browser">
+<arg>browser=${browser}</arg>
+<arg>headless=${headless}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new playwright Browser with specified options.</doc>
+<status status="NOT RUN" start="2026-12-01T22:11:10.987389" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-12-01T22:11:10.987389" elapsed="0.000000"/>
+</branch>
+<status status="PASS" start="2026-12-01T22:11:10.987389" elapsed="0.000000"/>
+</if>
+<kw name="New Context" owner="Browser">
+<msg time="2026-12-01T22:11:10.993245" level="INFO">{
+  "acceptDownloads": true,
+  "bypassCSP": false,
+  "forcedColors": "none",
+  "ignoreHTTPSErrors": false,
+  "javaScriptEnabled": true,
+  "offline": false,
+  "reducedMotion": "no-preference",
+  "serviceWorkers": "allow",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  }
+}</msg>
+<msg time="2026-12-01T22:11:11.000897" level="INFO">Successfully created context. </msg>
+<msg time="2026-12-01T22:11:11.000897" level="INFO">{'acceptDownloads': True, 'bypassCSP': False, 'forcedColors': 'none', 'ignoreHTTPSErrors': False, 'javaScriptEnabled': True, 'offline': False, 'reducedMotion': 'no-preference', 'serviceWorkers': 'allow', 'viewport': {'width': 1280, 'height': 720}}</msg>
+<arg>viewport={'width': 1280, 'height': 720}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new BrowserContext with specified options.</doc>
+<status status="PASS" start="2026-12-01T22:11:10.987389" elapsed="0.013508"/>
+</kw>
+<kw name="Set Browser Timeout" owner="Browser">
+<arg>${TIMEOUT}</arg>
+<tag>Config</tag>
+<tag>Setter</tag>
+<doc>Sets the timeout used by most input and getter keywords.</doc>
+<status status="PASS" start="2026-12-01T22:11:11.000897" elapsed="0.000000"/>
+</kw>
+<kw name="New Page" owner="Browser">
+<msg time="2026-12-01T22:11:11.848000" level="INFO">Successfully initialized new page object and opened url: https://wave-projects-center-id.vercel.app</msg>
+<arg>${url}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Open a new Page.</doc>
+<status status="PASS" start="2026-12-01T22:11:11.000897" elapsed="0.847103"/>
+</kw>
+<doc>[Navigation] Membuka halaman pada context baru. Browser dibuat sekali lalu dipakai ulang.
+Parameter: url (default https://wave-projects-center-id.vercel.app); browser (default chromium); headless (default True).</doc>
+<status status="PASS" start="2026-12-01T22:11:10.980240" elapsed="0.867760"/>
+</kw>
+<kw name="Click Element" owner="web">
+<kw name="Click" owner="Browser">
+<msg time="2026-12-01T22:11:11.848000" level="INFO">Clicks the element 'css=a[href$="/checkout"] &gt;&gt; nth=0'.</msg>
+<arg>${locator}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-12-01T22:11:11.848000" elapsed="0.334502"/>
+</kw>
+<arg>${NAV_ORDER}</arg>
+<doc>[Navigation] Mengklik sebuah elemen.
+Parameter: locator (wajib), selector Browser.</doc>
+<status status="PASS" start="2026-12-01T22:11:11.848000" elapsed="0.334502"/>
+</kw>
+<kw name="Verify URL Contains" owner="web">
+<kw name="Get Url" owner="Browser">
+<arg>*=</arg>
+<arg>${expected}</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns the current URL.</doc>
+<status status="PASS" start="2026-12-01T22:11:12.182502" elapsed="0.734711"/>
+</kw>
+<arg>/checkout</arg>
+<doc>[Verification] Memastikan URL saat ini memuat teks yang diharapkan.
+Parameter: expected (wajib).</doc>
+<status status="PASS" start="2026-12-01T22:11:12.182502" elapsed="0.734711"/>
+</kw>
+<kw name="Close Page Context" owner="web" type="TEARDOWN">
+<kw name="Run Keyword And Ignore Error" owner="BuiltIn">
+<kw name="Close Context" owner="Browser">
+<msg time="2026-12-01T22:11:12.925320" level="INFO">Switching browser to CURRENT</msg>
+<msg time="2026-12-01T22:11:12.925320" level="INFO">Returned active browser id. CURRENT</msg>
+<msg time="2026-12-01T22:11:12.925320" level="INFO">Switching context to CURRENT in CURRENT</msg>
+<msg time="2026-12-01T22:11:12.933435" level="INFO">Returned active context id: CURRENT</msg>
+<msg time="2026-12-01T22:11:12.933435" level="INFO">Switching context to context=2c474ac1-b822-475f-b4a8-d33067aa908d in CURRENT</msg>
+<msg time="2026-12-01T22:11:12.933435" level="INFO">Successfully changed active context: context=2c474ac1-b822-475f-b4a8-d33067aa908d</msg>
+<msg time="2026-12-01T22:11:12.949488" level="INFO">Successfully closed Context</msg>
+<arg>CURRENT</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Closes a Context.</doc>
+<status status="PASS" start="2026-12-01T22:11:12.917213" elapsed="0.032275"/>
+</kw>
+<arg>Close Context</arg>
+<arg>CURRENT</arg>
+<doc>Runs the given keyword with the given arguments and ignores possible errorw.</doc>
+<status status="PASS" start="2026-12-01T22:11:12.917213" elapsed="0.032275"/>
+</kw>
+<doc>[Navigation, housekeeping] Menutup context aktif agar test berikutnya terisolasi.
+Tidak gagal bila tidak ada context.</doc>
+<status status="PASS" start="2026-12-01T22:11:12.917213" elapsed="0.032275"/>
+</kw>
+<doc>Menu Pesan membuka halaman pemesanan. Form tidak diisi dan tidak dikirim.</doc>
+<tag>smoke</tag>
+<status status="PASS" start="2026-12-01T22:11:10.976623" elapsed="1.972865"/>
+</test>
+<test id="s1-t4" name="SMOKE-04 Service Packages Section Is Reachable" line="31">
+<kw name="Open Page" owner="web">
+<kw name="Get Browser Ids" owner="Browser">
+<msg time="2026-12-01T22:11:12.972263" level="INFO">${browsers} = ['browser=35dac50a-d10f-4dc4-8b9e-999c4e19d36d']</msg>
+<var>${browsers}</var>
+<tag>Assertion</tag>
+<tag>BrowserControl</tag>
+<tag>Getter</tag>
+<doc>Returns a list of ids from open browsers.
+See `Browser, Context and Page` for more information about Browser and related concepts.</doc>
+<status status="PASS" start="2026-12-01T22:11:12.969072" elapsed="0.003191"/>
+</kw>
+<if>
+<branch type="IF" condition="not $browsers">
+<kw name="New Browser" owner="Browser">
+<arg>browser=${browser}</arg>
+<arg>headless=${headless}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new playwright Browser with specified options.</doc>
+<status status="NOT RUN" start="2026-12-01T22:11:12.972263" elapsed="0.001813"/>
+</kw>
+<status status="NOT RUN" start="2026-12-01T22:11:12.972263" elapsed="0.001813"/>
+</branch>
+<status status="PASS" start="2026-12-01T22:11:12.972263" elapsed="0.001813"/>
+</if>
+<kw name="New Context" owner="Browser">
+<msg time="2026-12-01T22:11:12.975979" level="INFO">{
+  "acceptDownloads": true,
+  "bypassCSP": false,
+  "forcedColors": "none",
+  "ignoreHTTPSErrors": false,
+  "javaScriptEnabled": true,
+  "offline": false,
+  "reducedMotion": "no-preference",
+  "serviceWorkers": "allow",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  }
+}</msg>
+<msg time="2026-12-01T22:11:12.980630" level="INFO">Successfully created context. </msg>
+<msg time="2026-12-01T22:11:12.980630" level="INFO">{'acceptDownloads': True, 'bypassCSP': False, 'forcedColors': 'none', 'ignoreHTTPSErrors': False, 'javaScriptEnabled': True, 'offline': False, 'reducedMotion': 'no-preference', 'serviceWorkers': 'allow', 'viewport': {'width': 1280, 'height': 720}}</msg>
+<arg>viewport={'width': 1280, 'height': 720}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new BrowserContext with specified options.</doc>
+<status status="PASS" start="2026-12-01T22:11:12.974076" elapsed="0.006554"/>
+</kw>
+<kw name="Set Browser Timeout" owner="Browser">
+<arg>${TIMEOUT}</arg>
+<tag>Config</tag>
+<tag>Setter</tag>
+<doc>Sets the timeout used by most input and getter keywords.</doc>
+<status status="PASS" start="2026-12-01T22:11:12.980630" elapsed="0.002477"/>
+</kw>
+<kw name="New Page" owner="Browser">
+<msg time="2026-12-01T22:11:13.847578" level="INFO">Successfully initialized new page object and opened url: https://wave-projects-center-id.vercel.app</msg>
+<arg>${url}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Open a new Page.</doc>
+<status status="PASS" start="2026-12-01T22:11:12.983107" elapsed="0.864471"/>
+</kw>
+<doc>[Navigation] Membuka halaman pada context baru. Browser dibuat sekali lalu dipakai ulang.
+Parameter: url (default https://wave-projects-center-id.vercel.app); browser (default chromium); headless (default True).</doc>
+<status status="PASS" start="2026-12-01T22:11:12.966219" elapsed="0.881359"/>
+</kw>
+<kw name="Click Element" owner="web">
+<kw name="Click" owner="Browser">
+<msg time="2026-12-01T22:11:13.852822" level="INFO">Clicks the element 'css=a[href="#features"] &gt;&gt; nth=0'.</msg>
+<arg>${locator}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-12-01T22:11:13.852822" elapsed="0.135620"/>
+</kw>
+<arg>${BTN_VIEW_SERVICES}</arg>
+<doc>[Navigation] Mengklik sebuah elemen.
+Parameter: locator (wajib), selector Browser.</doc>
+<status status="PASS" start="2026-12-01T22:11:13.847578" elapsed="0.140864"/>
+</kw>
+<kw name="Verify URL Contains" owner="web">
+<kw name="Get Url" owner="Browser">
+<arg>*=</arg>
+<arg>${expected}</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns the current URL.</doc>
+<status status="PASS" start="2026-12-01T22:11:13.988442" elapsed="0.026739"/>
+</kw>
+<arg>\#features</arg>
+<doc>[Verification] Memastikan URL saat ini memuat teks yang diharapkan.
+Parameter: expected (wajib).</doc>
+<status status="PASS" start="2026-12-01T22:11:13.988442" elapsed="0.026739"/>
+</kw>
+<kw name="Close Page Context" owner="web" type="TEARDOWN">
+<kw name="Run Keyword And Ignore Error" owner="BuiltIn">
+<kw name="Close Context" owner="Browser">
+<msg time="2026-12-01T22:11:14.027031" level="INFO">Switching browser to CURRENT</msg>
+<msg time="2026-12-01T22:11:14.038914" level="INFO">Returned active browser id. CURRENT</msg>
+<msg time="2026-12-01T22:11:14.047930" level="INFO">Switching context to CURRENT in CURRENT</msg>
+<msg time="2026-12-01T22:11:14.060792" level="INFO">Returned active context id: CURRENT</msg>
+<msg time="2026-12-01T22:11:14.060792" level="INFO">Switching context to context=6f9b3828-9999-406a-8421-3d0a67c8a9d2 in CURRENT</msg>
+<msg time="2026-12-01T22:11:14.068890" level="INFO">Successfully changed active context: context=6f9b3828-9999-406a-8421-3d0a67c8a9d2</msg>
+<msg time="2026-12-01T22:11:14.076470" level="INFO">Successfully closed Context</msg>
+<arg>CURRENT</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Closes a Context.</doc>
+<status status="PASS" start="2026-12-01T22:11:14.018749" elapsed="0.057721"/>
+</kw>
+<arg>Close Context</arg>
+<arg>CURRENT</arg>
+<doc>Runs the given keyword with the given arguments and ignores possible errorw.</doc>
+<status status="PASS" start="2026-12-01T22:11:14.018749" elapsed="0.057721"/>
+</kw>
+<doc>[Navigation, housekeeping] Menutup context aktif agar test berikutnya terisolasi.
+Tidak gagal bila tidak ada context.</doc>
+<status status="PASS" start="2026-12-01T22:11:14.017737" elapsed="0.059979"/>
+</kw>
+<doc>Tombol Lihat Layanan menuju bagian layanan/fitur (#features sesuai walkthrough D07).</doc>
+<tag>smoke</tag>
+<status status="PASS" start="2026-12-01T22:11:12.959309" elapsed="1.118407"/>
+</test>
+<test id="s1-t5" name="SMOKE-05 Consultation Input Accepts Text Without Sending" line="37">
+<kw name="Open Page" owner="web">
+<kw name="Get Browser Ids" owner="Browser">
+<msg time="2026-12-01T22:11:14.094487" level="INFO">${browsers} = ['browser=35dac50a-d10f-4dc4-8b9e-999c4e19d36d']</msg>
+<var>${browsers}</var>
+<tag>Assertion</tag>
+<tag>BrowserControl</tag>
+<tag>Getter</tag>
+<doc>Returns a list of ids from open browsers.
+See `Browser, Context and Page` for more information about Browser and related concepts.</doc>
+<status status="PASS" start="2026-12-01T22:11:14.086957" elapsed="0.007530"/>
+</kw>
+<if>
+<branch type="IF" condition="not $browsers">
+<kw name="New Browser" owner="Browser">
+<arg>browser=${browser}</arg>
+<arg>headless=${headless}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new playwright Browser with specified options.</doc>
+<status status="NOT RUN" start="2026-12-01T22:11:14.094487" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-12-01T22:11:14.094487" elapsed="0.000000"/>
+</branch>
+<status status="PASS" start="2026-12-01T22:11:14.094487" elapsed="0.000000"/>
+</if>
+<kw name="New Context" owner="Browser">
+<msg time="2026-12-01T22:11:14.098034" level="INFO">{
+  "acceptDownloads": true,
+  "bypassCSP": false,
+  "forcedColors": "none",
+  "ignoreHTTPSErrors": false,
+  "javaScriptEnabled": true,
+  "offline": false,
+  "reducedMotion": "no-preference",
+  "serviceWorkers": "allow",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  }
+}</msg>
+<msg time="2026-12-01T22:11:14.104480" level="INFO">Successfully created context. </msg>
+<msg time="2026-12-01T22:11:14.104480" level="INFO">{'acceptDownloads': True, 'bypassCSP': False, 'forcedColors': 'none', 'ignoreHTTPSErrors': False, 'javaScriptEnabled': True, 'offline': False, 'reducedMotion': 'no-preference', 'serviceWorkers': 'allow', 'viewport': {'width': 1280, 'height': 720}}</msg>
+<arg>viewport={'width': 1280, 'height': 720}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new BrowserContext with specified options.</doc>
+<status status="PASS" start="2026-12-01T22:11:14.094487" elapsed="0.009993"/>
+</kw>
+<kw name="Set Browser Timeout" owner="Browser">
+<arg>${TIMEOUT}</arg>
+<tag>Config</tag>
+<tag>Setter</tag>
+<doc>Sets the timeout used by most input and getter keywords.</doc>
+<status status="PASS" start="2026-12-01T22:11:14.104480" elapsed="0.003505"/>
+</kw>
+<kw name="New Page" owner="Browser">
+<msg time="2026-12-01T22:11:14.878064" level="INFO">Successfully initialized new page object and opened url: https://wave-projects-center-id.vercel.app/chat</msg>
+<arg>${url}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Open a new Page.</doc>
+<status status="PASS" start="2026-12-01T22:11:14.107985" elapsed="0.770079"/>
+</kw>
+<arg>${BASE_URL}/chat</arg>
+<doc>[Navigation] Membuka halaman pada context baru. Browser dibuat sekali lalu dipakai ulang.
+Parameter: url (default https://wave-projects-center-id.vercel.app); browser (default chromium); headless (default True).</doc>
+<status status="PASS" start="2026-12-01T22:11:14.086957" elapsed="0.791107"/>
+</kw>
+<kw name="Input Text Into Field" owner="web">
+<kw name="Fill Text" owner="Browser">
+<msg time="2026-12-01T22:11:14.880185" level="INFO">Fills the text 'Halo, ini uji otomatis QA (tidak dikirim)' in the given field.</msg>
+<arg>${locator}</arg>
+<arg>${text}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-12-01T22:11:14.880185" elapsed="0.048388"/>
+</kw>
+<arg>${CHAT_INPUT}</arg>
+<arg>Halo, ini uji otomatis QA (tidak dikirim)</arg>
+<doc>[Navigation] Mengosongkan lalu mengisi sebuah field. TIDAK mengirim/submit.
+Parameter: locator (wajib); text (wajib).</doc>
+<status status="PASS" start="2026-12-01T22:11:14.878064" elapsed="0.050509"/>
+</kw>
+<kw name="Verify Field Has Value" owner="web">
+<kw name="Get Property" owner="Browser">
+<msg time="2026-12-01T22:11:14.961396" level="INFO">Property: 'Halo, ini uji otomatis QA (tidak dikirim)'</msg>
+<arg>${locator}</arg>
+<arg>value</arg>
+<arg>==</arg>
+<arg>${expected}</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns the ``property`` of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-12-01T22:11:14.930581" elapsed="0.030815"/>
+</kw>
+<arg>${CHAT_INPUT}</arg>
+<arg>Halo, ini uji otomatis QA (tidak dikirim)</arg>
+<doc>[Verification] Memastikan nilai field sama dengan yang diharapkan.
+Parameter: locator (wajib); expected (wajib).</doc>
+<status status="PASS" start="2026-12-01T22:11:14.928573" elapsed="0.032823"/>
+</kw>
+<kw name="Close Page Context" owner="web" type="TEARDOWN">
+<kw name="Run Keyword And Ignore Error" owner="BuiltIn">
+<kw name="Close Context" owner="Browser">
+<msg time="2026-12-01T22:11:14.963670" level="INFO">Switching browser to CURRENT</msg>
+<msg time="2026-12-01T22:11:14.969610" level="INFO">Returned active browser id. CURRENT</msg>
+<msg time="2026-12-01T22:11:14.969610" level="INFO">Switching context to CURRENT in CURRENT</msg>
+<msg time="2026-12-01T22:11:14.977753" level="INFO">Returned active context id: CURRENT</msg>
+<msg time="2026-12-01T22:11:14.979147" level="INFO">Switching context to context=c949ab69-4b40-4f0d-8aaa-0775a0c3428f in CURRENT</msg>
+<msg time="2026-12-01T22:11:14.980169" level="INFO">Successfully changed active context: context=c949ab69-4b40-4f0d-8aaa-0775a0c3428f</msg>
+<msg time="2026-12-01T22:11:14.990290" level="INFO">Successfully closed Context</msg>
+<arg>CURRENT</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Closes a Context.</doc>
+<status status="PASS" start="2026-12-01T22:11:14.963670" elapsed="0.026620"/>
+</kw>
+<arg>Close Context</arg>
+<arg>CURRENT</arg>
+<doc>Runs the given keyword with the given arguments and ignores possible errorw.</doc>
+<status status="PASS" start="2026-12-01T22:11:14.963670" elapsed="0.026620"/>
+</kw>
+<doc>[Navigation, housekeeping] Menutup context aktif agar test berikutnya terisolasi.
+Tidak gagal bila tidak ada context.</doc>
+<status status="PASS" start="2026-12-01T22:11:14.963670" elapsed="0.026620"/>
+</kw>
+<doc>Teks dapat diketik di kolom chat. TIDAK dikirim (kuota AI milik pemilik).</doc>
+<tag>smoke</tag>
+<status status="PASS" start="2026-12-01T22:11:14.082954" elapsed="0.907336"/>
+</test>
+<kw name="End Test Session" owner="web" type="TEARDOWN">
+<kw name="Run Keyword And Ignore Error" owner="BuiltIn">
+<kw name="Close Browser" owner="Browser">
+<msg time="2026-12-01T22:11:15.756432" level="INFO">Closed all browsers</msg>
+<arg>ALL</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-12-01T22:11:14.997052" elapsed="0.759380"/>
+</kw>
+<arg>Close Browser</arg>
+<arg>ALL</arg>
+<doc>Runs the given keyword with the given arguments and ignores possible errorw.</doc>
+<status status="PASS" start="2026-12-01T22:11:14.997052" elapsed="0.759380"/>
+</kw>
+<doc>[Navigation, housekeeping] Menutup semua browser. Dipakai di Suite Teardown.</doc>
+<status status="PASS" start="2026-12-01T22:11:14.996496" elapsed="0.759936"/>
+</kw>
+<doc>Smoke suite SUT Wave Projects (D10, P10). Hanya baca: tidak ada chat terkirim, tidak ada order.
+Setiap test independen (context baru per test).</doc>
+<status status="PASS" start="2026-12-01T22:10:58.897917" elapsed="16.858515"/>
+</suite>
+<statistics>
+<total>
+<stat pass="5" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+<stat pass="5" fail="0" skip="0">smoke</stat>
+</tag>
+<suite>
+<stat name="Smoke Wave Projects" id="s1" pass="5" fail="0" skip="0">Smoke Wave Projects</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>

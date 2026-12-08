@@ -1,4 +1,4 @@
-﻿# Klaim Tailored Conformance (Draf D03)
+# Klaim Tailored Conformance (Draf D03)
 
 | Item | Nilai |
 |---|---|
@@ -45,12 +45,12 @@ Status: **Dipakai** / **Disesuaikan** / **Dihilangkan**.
 | 2 | Domain Layer (composite/high-level keyword) | 7.2.8 / `<..>` | Dipakai | `keyword-library/domain/`, `automation/resources/domain/` | Menjaga test case terbaca oleh Domain Expert |
 | 3 | Test Interface Layer (simple/low-level keyword): Web | 7.3.2 | Dipakai | `keyword-library/interface/web.md`, Robot Browser/Selenium | UI web adalah antarmuka utama SUT |
 | 4 | Test Interface Layer: API | 7.3.2 | Disesuaikan | `interface/api.md`, RequestsLibrary | Endpoint dipetakan lewat observasi DevTools & inspeksi rute (`/api/v1/*`); tidak ada dokumen OpenAPI resmi |
-| 5 | Pemisahan Navigation (input) vs Verification (output) | `<..>` | Dipakai | Tiap keyword diberi tipe | Memudahkan penggunaan ulang dan analisis kegagalan |
+| 5 | Pemisahan Navigation (input) vs Verification (output) | `<..>` | Dipakai | Tiap keyword diberi tipe | Memudahkan penggunaan ulang dan analisis kegagalan; pengecualian disengaja pada keyword template data-driven (`Verify Route Contract` / `Verify JSON Endpoint Contract`) yang menggabungkan kirim dan verifikasi per baris data |
 | 6 | Konvensi nama keyword (kata kerja imperatif) | Annex A | Dipakai | `keyword-library/README.md` | Konsistensi dan keterbacaan |
 | 7 | Dokumentasi keyword (nama, parameter, default, deskripsi) | Tabel F.1 | Dipakai | `keyword-library/*.md` | Syarat dosen dan keterlacakan |
 | 8 | Keyword Test Cases (TD3) | 6.6.4 | Dipakai | `test-cases/keyword-test-cases/` | Menurunkan uji dari requirement |
 | 9 | Test Procedures (TD4) | 6.6.5, Tabel F.4 | Dipakai | `test-cases/test-procedures/` | Pemisahan prosedur dan data |
-| 10 | Data-Driven Testing | 5.4, 6.4 | Dipakai | `test-data/*.csv` + DataDriver | Kombinasi data tanpa duplikasi prosedur |
+| 10 | Data-Driven Testing | 5.4, 6.4 | Dipakai | `test-data/*.csv` + DataDriver | Kombinasi data tanpa duplikasi prosedur (`api_routes.csv` dan `api_json_endpoints.csv`) |
 | 11 | Execution engine & adapter | `<..>` | Disesuaikan | Robot Framework (off-the-shelf) | Tidak membangun engine sendiri: skala kecil, 21 hari; Robot native keyword-driven |
 | 12 | Status hasil eksekusi | 5.3.4 | Dipakai | `execution-logs/*.csv` | PASS / FAIL / BLOCKED |
 | 13 | Format pertukaran keyword (JSON) | Annex G | Dipakai | `keyword-library/keywords.*.json`, divalidasi vs `kwd_schema.json` | Interoperabilitas; divalidasi D19 |
@@ -84,3 +84,4 @@ Status: **Dipakai** / **Disesuaikan** / **Dihilangkan**.
 | Versi | Tanggal | Perubahan | Oleh |
 |---|---|---|---|
 | 0.1 | 2026-11-24 | Draf awal | ghatfani |
+| 0.2 | 2026-12-05 | Catat pengecualian keyword template komposit data-driven (D14) | ghatfani |

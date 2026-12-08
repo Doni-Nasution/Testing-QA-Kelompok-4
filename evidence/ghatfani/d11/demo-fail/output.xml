@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.5.1 (Python 3.10.6 on win32)" generated="2026-12-02T20:27:19.350606" rpa="false" schemaversion="5">
+<suite id="s1" name="Demo Failure" source="C:\Users\MassBull\Documents\Testing-QA-Kelompok-4\automation\suites\demo\demo_failure.robot">
+<test id="s1-t1" name="DEMO-01 Intentional Failure Captures Screenshot" line="12">
+<kw name="Open Page" owner="web">
+<kw name="Get Browser Ids" owner="Browser">
+<msg time="2026-12-02T20:27:21.028944" level="INFO">Starting Browser process C:\Users\MassBull\Documents\Testing-QA-Kelompok-4\.venv\lib\site-packages\Browser\wrapper\index.js using at 127.0.0.1:62030</msg>
+<msg time="2026-12-02T20:27:21.029867" level="INFO">${browsers} = []</msg>
+<var>${browsers}</var>
+<tag>Assertion</tag>
+<tag>BrowserControl</tag>
+<tag>Getter</tag>
+<doc>Returns a list of ids from open browsers.
+See `Browser, Context and Page` for more information about Browser and related concepts.</doc>
+<status status="PASS" start="2026-12-02T20:27:19.925040" elapsed="1.104827"/>
+</kw>
+<if>
+<branch type="IF" condition="not $browsers">
+<kw name="New Browser" owner="Browser">
+<msg time="2026-12-02T20:27:21.036520" level="INFO">{"browser": "chromium", "headless": true, "chromiumSandbox": false, "devtools": false, "handleSIGHUP": true, "handleSIGINT": true, "handleSIGTERM": true, "slowMo": 0.0, "timeout": 30000.0, "tracesDir": "C:\\Users\\MassBull\\Documents\\Testing-QA-Kelompok-4\\automation\\results\\demo\\browser\\traces\\temp\\336b890a-3c84-4e0c-bc0c-e4bad6a344f0"}</msg>
+<msg time="2026-12-02T20:27:21.277253" level="INFO">Successfully created browser with options: {"browser":"chromium","headless":true,"chromiumSandbox":false,"devtools":false,"handleSIGHUP":true,"handleSIGINT":true,"handleSIGTERM":true,"slowMo":0,"timeout":30000,"tracesDir":"C:\\Users\\MassBull\\Documents\\Testing-QA-Kelompok-4\\automation\\results\\demo\\browser\\traces\\temp\\336b890a-3c84-4e0c-bc0c-e4bad6a344f0"}</msg>
+<arg>browser=${browser}</arg>
+<arg>headless=${headless}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new playwright Browser with specified options.</doc>
+<status status="PASS" start="2026-12-02T20:27:21.034733" elapsed="0.242520"/>
+</kw>
+<status status="PASS" start="2026-12-02T20:27:21.029867" elapsed="0.247386"/>
+</branch>
+<status status="PASS" start="2026-12-02T20:27:21.029867" elapsed="0.247386"/>
+</if>
+<kw name="New Context" owner="Browser">
+<msg time="2026-12-02T20:27:21.279324" level="INFO">{
+  "acceptDownloads": true,
+  "bypassCSP": false,
+  "forcedColors": "none",
+  "ignoreHTTPSErrors": false,
+  "javaScriptEnabled": true,
+  "offline": false,
+  "reducedMotion": "no-preference",
+  "serviceWorkers": "allow",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  }
+}</msg>
+<msg time="2026-12-02T20:27:21.295443" level="INFO">Successfully created context. </msg>
+<msg time="2026-12-02T20:27:21.295443" level="INFO">{'acceptDownloads': True, 'bypassCSP': False, 'forcedColors': 'none', 'ignoreHTTPSErrors': False, 'javaScriptEnabled': True, 'offline': False, 'reducedMotion': 'no-preference', 'serviceWorkers': 'allow', 'viewport': {'width': 1280, 'height': 720}}</msg>
+<arg>viewport={'width': 1280, 'height': 720}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new BrowserContext with specified options.</doc>
+<status status="PASS" start="2026-12-02T20:27:21.277253" elapsed="0.018190"/>
+</kw>
+<kw name="Set Browser Timeout" owner="Browser">
+<arg>${TIMEOUT}</arg>
+<tag>Config</tag>
+<tag>Setter</tag>
+<doc>Sets the timeout used by most input and getter keywords.</doc>
+<status status="PASS" start="2026-12-02T20:27:21.295443" elapsed="0.005204"/>
+</kw>
+<kw name="New Page" owner="Browser">
+<msg time="2026-12-02T20:27:32.993180" level="INFO">Successfully initialized new page object and opened url: https://wave-projects-center-id.vercel.app</msg>
+<arg>${url}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Open a new Page.</doc>
+<status status="PASS" start="2026-12-02T20:27:21.300647" elapsed="11.692533"/>
+</kw>
+<doc>[Navigation] Membuka halaman pada context baru. Browser dibuat sekali lalu dipakai ulang.
+Parameter: url (default https://wave-projects-center-id.vercel.app); browser (default chromium); headless (default True).</doc>
+<status status="PASS" start="2026-12-02T20:27:19.922840" elapsed="13.070340"/>
+</kw>
+<kw name="Verify Element Is Visible" owner="web">
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-12-02T20:27:36.334766" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="browser/screenshot/fail-screenshot-1.png" target="_blank"&gt;&lt;img src="browser/screenshot/fail-screenshot-1.png" style="max-width:800px;max-height:800px;"/&gt;&lt;/a&gt;</msg>
+<msg time="2026-12-02T20:27:36.334766" level="INFO">See also file:///C:/Users/MassBull/Documents/Testing-QA-Kelompok-4/automation/results/demo/playwright-log.txt for additional details.</msg>
+<msg time="2026-12-02T20:27:36.334766" level="FAIL">TimeoutError: locator.waitFor: Timeout 3000ms exceeded.
+Call log:
+  - waiting for locator('#elemen-yang-sengaja-tidak-ada') to be visible
+</msg>
+<arg>${locator}</arg>
+<arg>visible</arg>
+<arg>timeout=${timeout}</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="FAIL" start="2026-12-02T20:27:32.994938" elapsed="3.503515">TimeoutError: locator.waitFor: Timeout 3000ms exceeded.
+Call log:
+  - waiting for locator('#elemen-yang-sengaja-tidak-ada') to be visible
+</status>
+</kw>
+<arg>css=\#elemen-yang-sengaja-tidak-ada</arg>
+<arg>timeout=3s</arg>
+<doc>[Verification] Memastikan elemen terlihat.
+Parameter: locator (wajib); timeout (default 30s).</doc>
+<status status="FAIL" start="2026-12-02T20:27:32.993180" elapsed="3.505273">TimeoutError: locator.waitFor: Timeout 3000ms exceeded.
+Call log:
+  - waiting for locator('#elemen-yang-sengaja-tidak-ada') to be visible
+</status>
+</kw>
+<kw name="Finish Test With Evidence" owner="reporting" type="TEARDOWN">
+<if>
+<branch type="IF" condition="&quot;${TEST STATUS}&quot; == &quot;FAIL&quot;">
+<kw name="Capture Failure Evidence" owner="reporting">
+<kw name="Replace String Using Regexp" owner="String">
+<msg time="2026-12-02T20:27:36.498453" level="INFO">${safe_name} = DEMO-01_Intentional_Failure_Captures_Screenshot</msg>
+<var>${safe_name}</var>
+<arg>${TEST NAME}</arg>
+<arg>[^A-Za-z0-9_-]+</arg>
+<arg>_</arg>
+<doc>Replaces `pattern` in the given `string` with `replace_with`.</doc>
+<status status="PASS" start="2026-12-02T20:27:36.498453" elapsed="0.000000"/>
+</kw>
+<kw name="Run Keyword And Ignore Error" owner="BuiltIn">
+<kw name="Take Screenshot" owner="Browser">
+<msg time="2026-12-02T20:27:37.435186" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="browser/screenshot/fail-DEMO-01_Intentional_Failure_Captures_Screenshot.png" target="_blank"&gt;&lt;img src="browser/screenshot/fail-DEMO-01_Intentional_Failure_Captures_Screenshot.png" style="max-width:800px;max-height:800px;"/&gt;&lt;/a&gt;</msg>
+<arg>filename=${SCREENSHOT_PREFIX}-${safe_name}</arg>
+<arg>fullPage=True</arg>
+<tag>PageContent</tag>
+<doc>Takes a screenshot of the current window or element and saves it to disk.</doc>
+<status status="PASS" start="2026-12-02T20:27:36.498453" elapsed="0.936733"/>
+</kw>
+<arg>Take Screenshot</arg>
+<arg>filename=${SCREENSHOT_PREFIX}-${safe_name}</arg>
+<arg>fullPage=True</arg>
+<doc>Runs the given keyword with the given arguments and ignores possible errorw.</doc>
+<status status="PASS" start="2026-12-02T20:27:36.498453" elapsed="0.936733"/>
+</kw>
+<kw name="Run Keyword And Ignore Error" owner="BuiltIn">
+<kw name="Get Url" owner="Browser">
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns the current URL.</doc>
+<status status="PASS" start="2026-12-02T20:27:37.435186" elapsed="0.000000"/>
+</kw>
+<msg time="2026-12-02T20:27:37.435186" level="INFO">${status} = PASS</msg>
+<msg time="2026-12-02T20:27:37.443729" level="INFO">${url} = https://wave-projects-center-id.vercel.app/</msg>
+<var>${status}</var>
+<var>${url}</var>
+<arg>Get Url</arg>
+<doc>Runs the given keyword with the given arguments and ignores possible errorw.</doc>
+<status status="PASS" start="2026-12-02T20:27:37.435186" elapsed="0.008543"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-12-02T20:27:37.443729" level="INFO">Test gagal: DEMO-01 Intentional Failure Captures Screenshot</msg>
+<arg>Test gagal: ${TEST NAME}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-12-02T20:27:37.443729" elapsed="0.000000"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-12-02T20:27:37.443729" level="INFO">URL saat gagal: https://wave-projects-center-id.vercel.app/</msg>
+<arg>URL saat gagal: ${url}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-12-02T20:27:37.443729" elapsed="0.000000"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-12-02T20:27:37.443729" level="INFO">Pesan: TimeoutError: locator.waitFor: Timeout 3000ms exceeded.
+Call log:
+  - waiting for locator('#elemen-yang-sengaja-tidak-ada') to be visible
+</msg>
+<arg>Pesan: ${TEST MESSAGE}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-12-02T20:27:37.443729" elapsed="0.000000"/>
+</kw>
+<doc>[Reporting] Mengambil screenshot halaman penuh dan mencatat URL serta pesan kegagalan.
+Tidak pernah membuat teardown gagal (semua langkah dibungkus Run Keyword And Ignore Error).</doc>
+<status status="PASS" start="2026-12-02T20:27:36.498453" elapsed="0.945276"/>
+</kw>
+<status status="PASS" start="2026-12-02T20:27:36.498453" elapsed="0.945276"/>
+</branch>
+<status status="PASS" start="2026-12-02T20:27:36.498453" elapsed="0.945276"/>
+</if>
+<kw name="Close Page Context" owner="web">
+<kw name="Run Keyword And Ignore Error" owner="BuiltIn">
+<kw name="Close Context" owner="Browser">
+<msg time="2026-12-02T20:27:37.443729" level="INFO">Switching browser to CURRENT</msg>
+<msg time="2026-12-02T20:27:37.451958" level="INFO">Returned active browser id. CURRENT</msg>
+<msg time="2026-12-02T20:27:37.451958" level="INFO">Switching context to CURRENT in CURRENT</msg>
+<msg time="2026-12-02T20:27:37.451958" level="INFO">Returned active context id: CURRENT</msg>
+<msg time="2026-12-02T20:27:37.451958" level="INFO">Switching context to context=b359c122-eba7-449a-b496-14f41d6a7e7e in CURRENT</msg>
+<msg time="2026-12-02T20:27:37.461759" level="INFO">Successfully changed active context: context=b359c122-eba7-449a-b496-14f41d6a7e7e</msg>
+<msg time="2026-12-02T20:27:37.468900" level="INFO">Successfully closed Context</msg>
+<arg>CURRENT</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Closes a Context.</doc>
+<status status="PASS" start="2026-12-02T20:27:37.443729" elapsed="0.025171"/>
+</kw>
+<arg>Close Context</arg>
+<arg>CURRENT</arg>
+<doc>Runs the given keyword with the given arguments and ignores possible errorw.</doc>
+<status status="PASS" start="2026-12-02T20:27:37.443729" elapsed="0.025171"/>
+</kw>
+<doc>[Navigation, housekeeping] Menutup context aktif agar test berikutnya terisolasi.
+Tidak gagal bila tidak ada context.</doc>
+<status status="PASS" start="2026-12-02T20:27:37.443729" elapsed="0.025171"/>
+</kw>
+<doc>[Reporting] Teardown standar: ambil bukti bila test gagal, lalu tutup context.
+Pasang sebagai Test Teardown di setiap suite.</doc>
+<status status="PASS" start="2026-12-02T20:27:36.498453" elapsed="0.972477"/>
+</kw>
+<doc>Elemen yang tidak ada, supaya test gagal dan screenshot terambil.</doc>
+<tag>demo-fail</tag>
+<status status="FAIL" start="2026-12-02T20:27:19.922840" elapsed="17.548090">TimeoutError: locator.waitFor: Timeout 3000ms exceeded.
+Call log:
+  - waiting for locator('#elemen-yang-sengaja-tidak-ada') to be visible
+</status>
+</test>
+<kw name="End Test Session" owner="web" type="TEARDOWN">
+<kw name="Run Keyword And Ignore Error" owner="BuiltIn">
+<kw name="Close Browser" owner="Browser">
+<msg time="2026-12-02T20:27:39.326970" level="INFO">Closed all browsers</msg>
+<arg>ALL</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-12-02T20:27:37.473357" elapsed="1.853613"/>
+</kw>
+<arg>Close Browser</arg>
+<arg>ALL</arg>
+<doc>Runs the given keyword with the given arguments and ignores possible errorw.</doc>
+<status status="PASS" start="2026-12-02T20:27:37.473357" elapsed="1.853613"/>
+</kw>
+<doc>[Navigation, housekeeping] Menutup semua browser. Dipakai di Suite Teardown.</doc>
+<status status="PASS" start="2026-12-02T20:27:37.473357" elapsed="1.853613"/>
+</kw>
+<doc>Demonstrasi mekanisme bukti saat gagal (D11). SENGAJA gagal. BUKAN bagian smoke/regresi.</doc>
+<meta name="Standard">ISO/IEC/IEEE_29119-5:2024</meta>
+<meta name="SUT">Wave_Projects_(produksi,_read-only)</meta>
+<meta name="Tester">Ghatfani_Muhammad_Ilham</meta>
+<status status="FAIL" start="2026-12-02T20:27:19.351261" elapsed="19.975709"/>
+</suite>
+<statistics>
+<total>
+<stat pass="0" fail="1" skip="0">All Tests</stat>
+</total>
+<tag>
+<stat doc="Sengaja_gagal,_untuk_demonstrasi_bukti" pass="0" fail="1" skip="0">demo-fail</stat>
+</tag>
+<suite>
+<stat name="Demo Failure" id="s1" pass="0" fail="1" skip="0">Demo Failure</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>

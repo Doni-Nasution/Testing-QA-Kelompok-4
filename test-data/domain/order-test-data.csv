@@ -1,0 +1,11 @@
+﻿data_id,scenario,ktc_id,parent_ktc,requirement_id,business_rule,type,name,email,whatsapp,package_id,description,expected_result,readiness,execution_status
+TD-ORD-001,Access service section,KTC-ORD-01,KTC-003,FR-003,N/A,POSITIVE,,,,,,Service section displayed,DRAFT,NOT_RUN
+TD-ORD-002,Access order page,KTC-ORD-02,KTC-009,FR-008,N/A,POSITIVE,,,,,,Order form displayed,DRAFT,NOT_RUN
+TD-ORD-003,Valid customer data,KTC-ORD-03,KTC-011,FR-009;FR-010,BR-01;BR-02;BR-03;BR-04,POSITIVE,QA Customer,qa.customer@example.com,081234567890,3,Website toko simulasi,Data entered without submission,DRAFT,NOT_RUN
+TD-ORD-004,Empty customer name,KTC-ORD-04,KTC-012,FR-010,BR-01;BR-08,NEGATIVE,,qa.customer@example.com,081234567890,3,Website toko simulasi,Reference validation rejects,PENDING_VALIDATION,NOT_RUN
+TD-ORD-005,Empty email,PROPOSED,TBD,FR-010,BR-02;BR-08,NEGATIVE,QA Customer,,081234567890,3,Website toko simulasi,Reference validation rejects,PENDING_KTC,NOT_RUN
+TD-ORD-006,Empty WhatsApp,PROPOSED,TBD,FR-010,BR-03;BR-08,NEGATIVE,QA Customer,qa.customer@example.com,,3,Website toko simulasi,Reference validation rejects,PENDING_KTC,NOT_RUN
+TD-ORD-007,Invalid email format,KTC-ORD-05,KTC-013,FR-011,BR-02,NEGATIVE,QA Customer,invalid-email,081234567890,3,Website toko simulasi,Reference validation rejects,PENDING_VALIDATION,NOT_RUN
+TD-ORD-008,Alphabetic WhatsApp,KTC-ORD-06,KTC-014,FR-011,BR-03,NEGATIVE,QA Customer,qa.customer@example.com,08ABC12345,3,Website toko simulasi,Reference validation rejects,PENDING_VALIDATION,NOT_RUN
+TD-ORD-009,WhatsApp below minimum,KTC-ORD-06,KTC-014,FR-011,BR-03,BOUNDARY,QA Customer,qa.customer@example.com,081234567,3,Website toko simulasi,Reference validation rejects,PENDING_VALIDATION,NOT_RUN
+TD-ORD-010,WhatsApp above maximum,KTC-ORD-06,KTC-014,FR-011,BR-03,BOUNDARY,QA Customer,qa.customer@example.com,08123456789012,3,Website toko simulasi,Reference validation rejects,PENDING_VALIDATION,NOT_RUN

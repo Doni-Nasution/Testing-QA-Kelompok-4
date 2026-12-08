@@ -1,0 +1,42 @@
+newman
+
+Testing QA Kelompok 4 - API D13
+
+→ API-001 GET Portfolios
+  GET https://wave-projects-center-id.vercel.app/api/v1/portfolios [200 OK, 2.67kB, 1770ms]
+  ✓  Status code is 200
+  ✓  Content-Type is application/json
+  ✓  Response is valid JSON
+
+→ API-002 GET Settings
+  GET https://wave-projects-center-id.vercel.app/api/v1/settings [200 OK, 4.23kB, 620ms]
+  ✓  Status code is 200
+  ✓  Content-Type is application/json
+  ✓  Response is valid JSON
+
+→ API-003 GET Packages - JSON Schema
+  GET https://wave-projects-center-id.vercel.app/api/v1/packages [200 OK, 4.23kB, 512ms]
+  ✓  Status code is 200
+  ✓  Content-Type is application/json
+  ✓  Packages response matches JSON Schema
+  ✓  Packages data contains at least one item
+
+┌─────────────────────────┬─────────────────────┬─────────────────────┐
+│                         │            executed │              failed │
+├─────────────────────────┼─────────────────────┼─────────────────────┤
+│              iterations │                   1 │                   0 │
+├─────────────────────────┼─────────────────────┼─────────────────────┤
+│                requests │                   3 │                   0 │
+├─────────────────────────┼─────────────────────┼─────────────────────┤
+│            test-scripts │                   3 │                   0 │
+├─────────────────────────┼─────────────────────┼─────────────────────┤
+│      prerequest-scripts │                   0 │                   0 │
+├─────────────────────────┼─────────────────────┼─────────────────────┤
+│              assertions │                  10 │                   0 │
+├─────────────────────────┴─────────────────────┴─────────────────────┤
+│ total run duration: 3s                                              │
+├─────────────────────────────────────────────────────────────────────┤
+│ total data received: 9.93kB (approx)                                │
+├─────────────────────────────────────────────────────────────────────┤
+│ average response time: 967ms [min: 512ms, max: 1770ms, s.d.: 569ms] │
+└─────────────────────────────────────────────────────────────────────┘

@@ -1,0 +1,143 @@
+name: Regression
+
+# Aturan keselamatan (SUT = situs produksi milik pihak lain):
+# - Eksekusi ke SUT HANYA lewat workflow_dispatch manual + konfirmasi izin pemilik.
+# - Tidak ada schedule (cron) dan tidak ada eksekusi ke SUT pada pull_request.
+# - Pada pull_request hanya dry-run (validasi sintaks), tanpa menyentuh SUT.
+on:
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: Suite yang dijalankan
+        type: choice
+        options:
+          - smoke
+          - regression
+        default: smoke
+      base_url:
+        description: URL SUT (pakai staging bila ada)
+        type: string
+        default: https://wave-projects-center-id.vercel.app
+      izin_pemilik:
+        description: Saya konfirmasi pemilik SUT mengizinkan pengujian ini
+        type: boolean
+        default: false
+  pull_request:
+    branches: [develop, main]
+    paths:
+      - "automation/**"
+      - ".github/workflows/regression.yml"
+      - "api-tests/**"
+      - "test-data/**"
+
+permissions:
+  contents: read
+
+jobs:
+  robot:
+    name: Robot Framework
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # Satu eksekusi ke SUT pada satu waktu; dry-run PR tidak saling membatalkan.
+    concurrency:
+      group: ${{ github.event_name == 'workflow_dispatch' && 'sut-production' || format('dryrun-{0}', github.ref) }}
+      cancel-in-progress: false
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: automation/requirements.txt
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r automation/requirements.txt
+          rfbrowser init chromium --with-deps
+
+      - name: Dry-run (validasi sintaks, tidak menyentuh SUT)
+        run: |
+          mkdir -p automation/results
+          suites=()
+          for d in automation/suites/smoke automation/suites/regression api-tests/robot; do
+            [ -d "$d" ] && suites+=("$d")
+          done
+          if [ ${#suites[@]} -eq 0 ]; then
+            echo "::error::Tidak ada folder suite untuk divalidasi"
+            exit 1
+          fi
+          argfile=()
+          [ -f automation/config/report.args ] && argfile=(--argumentfile automation/config/report.args)
+          robot --dryrun "${argfile[@]}" \
+            --outputdir automation/results/dryrun "${suites[@]}"
+
+      - name: Gate izin pemilik SUT
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          IZIN: ${{ inputs.izin_pemilik }}
+          BASE_URL: ${{ inputs.base_url }}
+        run: |
+          if [ "$IZIN" != "true" ]; then
+            echo "::error::Eksekusi ke SUT dibatalkan: centang konfirmasi izin pemilik."
+            exit 1
+          fi
+          case "$BASE_URL" in
+            https://*) ;;
+            *) echo "::error::base_url harus diawali https://"; exit 1 ;;
+          esac
+
+      - name: Run suite terhadap SUT (read-only)
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          SUITE: ${{ inputs.suite }}
+          BASE_URL: ${{ inputs.base_url }}
+        run: |
+          args=()
+          case "$SUITE" in
+            smoke)      path=automation/suites/smoke ;;
+            regression) path=automation/suites/regression; args+=(--include regression) ;;
+            *) echo "::error::Suite tidak dikenal: $SUITE"; exit 1 ;;
+          esac
+          if [ ! -d "$path" ]; then
+            echo "::error::Folder $path tidak ada di branch ini"
+            exit 1
+          fi
+          argfile=()
+          [ -f automation/config/report.args ] && argfile=(--argumentfile automation/config/report.args)
+          robot "${argfile[@]}" \
+            --outputdir automation/results/run \
+            --variable "BASE_URL:$BASE_URL" --variable HEADLESS:True \
+            "${args[@]}" "$path" 2>&1 | tee automation/results/console.txt
+          exit "${PIPESTATUS[0]}"
+
+      - name: Ringkasan hasil
+        if: always() && github.event_name == 'workflow_dispatch'
+        env:
+          SUITE: ${{ inputs.suite }}
+          BASE_URL: ${{ inputs.base_url }}
+        run: |
+          {
+            echo "### Hasil Robot Framework"
+            echo "- Suite: \`$SUITE\` | SUT: $BASE_URL | Run: #${GITHUB_RUN_NUMBER}"
+            echo '```'
+            tail -n 15 automation/results/console.txt 2>/dev/null || echo "(tidak ada output)"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload hasil
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: robot-results-${{ github.run_number }}
+          path: automation/results/
+          if-no-files-found: ignore
+          retention-days: 30
