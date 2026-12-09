@@ -13,6 +13,7 @@ on:
         options:
           - smoke
           - regression
+          - full
         default: smoke
       base_url:
         description: URL SUT (pakai staging bila ada)
@@ -103,20 +104,23 @@ jobs:
         run: |
           args=()
           case "$SUITE" in
-            smoke)      path=automation/suites/smoke ;;
-            regression) path=automation/suites/regression; args+=(--include regression) ;;
+            smoke)      paths=(automation/suites/smoke) ;;
+            regression) paths=(automation/suites/regression); args+=(--include regression) ;;
+            full)       paths=(automation/suites api-tests/robot); args+=(--exclude demo-fail --exclude write) ;;
             *) echo "::error::Suite tidak dikenal: $SUITE"; exit 1 ;;
           esac
-          if [ ! -d "$path" ]; then
-            echo "::error::Folder $path tidak ada di branch ini"
-            exit 1
-          fi
+          for p in "${paths[@]}"; do
+            if [ ! -d "$p" ]; then
+              echo "::error::Folder $p tidak ada di branch ini"
+              exit 1
+            fi
+          done
           argfile=()
           [ -f automation/config/report.args ] && argfile=(--argumentfile automation/config/report.args)
           robot "${argfile[@]}" \
             --outputdir automation/results/run \
             --variable "BASE_URL:$BASE_URL" --variable HEADLESS:True \
-            "${args[@]}" "$path" 2>&1 | tee automation/results/console.txt
+            "${args[@]}" "${paths[@]}" 2>&1 | tee automation/results/console.txt
           exit "${PIPESTATUS[0]}"
 
       - name: Ringkasan hasil

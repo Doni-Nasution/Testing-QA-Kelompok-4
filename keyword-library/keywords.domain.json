@@ -1,0 +1,289 @@
+[
+  {
+    "id": "DK-CON-01",
+    "name": "Open Consultation Chat",
+    "layer": "domain",
+    "type": "navigation",
+    "type_note": "",
+    "parameters": [
+      {
+        "name": "entry",
+        "required": false,
+        "default": "nav; opsi nav / cta"
+      }
+    ],
+    "description": "Membuka halaman AI chat dari beranda melalui menu navigasi (`nav`) atau tombol \"Konsultasi Gratis\" (`cta`)",
+    "source": "domain/consultation.md"
+  },
+  {
+    "id": "DK-CON-02",
+    "name": "Enter Consultation Message",
+    "layer": "domain",
+    "type": "navigation",
+    "type_note": "",
+    "parameters": [
+      {
+        "name": "message",
+        "required": true,
+        "default": null
+      }
+    ],
+    "description": "Mengetik pesan pada kolom chat tanpa mengirim",
+    "source": "domain/consultation.md"
+  },
+  {
+    "id": "DK-CON-03",
+    "name": "Send Consultation Message",
+    "layer": "domain",
+    "type": "navigation",
+    "type_note": "",
+    "parameters": [
+      {
+        "name": "message",
+        "required": true,
+        "default": null
+      }
+    ],
+    "description": "Mengetik dan mengirim pesan. **Menggunakan kuota AI pemilik: nonaktif di produksi** (butuh izin/staging, `ALLOW_WRITE=1`)",
+    "source": "domain/consultation.md"
+  },
+  {
+    "id": "DK-CON-04",
+    "name": "Verify Consultation Page Is Displayed",
+    "layer": "domain",
+    "type": "verification",
+    "type_note": "",
+    "parameters": [
+      {
+        "name": "timeout",
+        "required": false,
+        "default": "30s"
+      }
+    ],
+    "description": "Memastikan halaman chat tampil: URL memuat `/chat` dan kolom input terlihat",
+    "source": "domain/consultation.md"
+  },
+  {
+    "id": "DK-CON-05",
+    "name": "Verify Consultation Message Is Entered",
+    "layer": "domain",
+    "type": "verification",
+    "type_note": "",
+    "parameters": [
+      {
+        "name": "expected_message",
+        "required": true,
+        "default": null
+      }
+    ],
+    "description": "Memastikan kolom chat berisi teks yang diketik",
+    "source": "domain/consultation.md"
+  },
+  {
+    "id": "DK-CON-06",
+    "name": "Verify Consultation Response Is Displayed",
+    "layer": "domain",
+    "type": "verification",
+    "type_note": "",
+    "parameters": [
+      {
+        "name": "timeout",
+        "required": false,
+        "default": "30s"
+      },
+      {
+        "name": "min_length",
+        "required": false,
+        "default": "1"
+      }
+    ],
+    "description": "Memastikan area respons AI berisi teks (panjang >= `min_length`). **Tidak** membandingkan isi persis karena respons AI nondeterministik",
+    "source": "domain/consultation.md"
+  },
+  {
+    "id": "DK-ORD-01",
+    "name": "Open Service Packages Section",
+    "layer": "domain",
+    "type": "navigation",
+    "type_note": "",
+    "parameters": [],
+    "description": "Menuju bagian layanan lewat tombol/tautan layanan di beranda (hasil walkthrough D07 mengarah ke `#features`)",
+    "source": "domain/order.md"
+  },
+  {
+    "id": "DK-ORD-02",
+    "name": "Open Order Page",
+    "layer": "domain",
+    "type": "navigation",
+    "type_note": "",
+    "parameters": [],
+    "description": "Menuju halaman pemesanan lewat menu \"Pesan\" (`/checkout`)",
+    "source": "domain/order.md"
+  },
+  {
+    "id": "DK-ORD-03",
+    "name": "Fill Order Form",
+    "layer": "domain",
+    "type": "navigation",
+    "type_note": "",
+    "parameters": [
+      {
+        "name": "nama",
+        "required": true,
+        "default": null
+      },
+      {
+        "name": "email",
+        "required": true,
+        "default": null
+      },
+      {
+        "name": "whatsapp",
+        "required": true,
+        "default": null
+      },
+      {
+        "name": "paket",
+        "required": false,
+        "default": "Starter / Landing Page"
+      }
+    ],
+    "description": "Mengisi field form pemesanan pada `/checkout` sesuai hasil inspeksi walkthrough D07",
+    "source": "domain/order.md"
+  },
+  {
+    "id": "DK-ORD-04",
+    "name": "Submit Order",
+    "layer": "domain",
+    "type": "navigation",
+    "type_note": "",
+    "parameters": [],
+    "description": "Mengirim pemesanan. **Nonaktif di produksi**: dapat memicu transaksi/pembayaran (Midtrans). Hanya untuk staging/sandbox dengan izin",
+    "source": "domain/order.md"
+  },
+  {
+    "id": "DK-ORD-05",
+    "name": "Verify Service Packages Section Is Displayed",
+    "layer": "domain",
+    "type": "verification",
+    "type_note": "",
+    "parameters": [],
+    "description": "Memastikan URL memuat anchor layanan (`#features`) dan bagian layanan terlihat",
+    "source": "domain/order.md"
+  },
+  {
+    "id": "DK-ORD-06",
+    "name": "Verify Order Page Is Displayed",
+    "layer": "domain",
+    "type": "verification",
+    "type_note": "",
+    "parameters": [
+      {
+        "name": "timeout",
+        "required": false,
+        "default": "30s"
+      }
+    ],
+    "description": "Memastikan URL memuat `/checkout` dan form pemesanan terlihat",
+    "source": "domain/order.md"
+  },
+  {
+    "id": "DK-ORD-07",
+    "name": "Verify Order Field Has Value",
+    "layer": "domain",
+    "type": "verification",
+    "type_note": "",
+    "parameters": [
+      {
+        "name": "field",
+        "required": true,
+        "default": null
+      },
+      {
+        "name": "expected",
+        "required": true,
+        "default": null
+      }
+    ],
+    "description": "Memastikan field form (`nama`, `email`, atau `whatsapp`) berisi nilai yang diketik",
+    "source": "domain/order.md"
+  },
+  {
+    "id": "DK-ORD-08",
+    "name": "Verify Order Validation Message Is Displayed",
+    "layer": "domain",
+    "type": "verification",
+    "type_note": "",
+    "parameters": [
+      {
+        "name": "expected_message",
+        "required": true,
+        "default": null
+      }
+    ],
+    "description": "Memastikan validasi sisi klien aktif untuk input tidak valid. Form memakai validasi HTML5 native (`required` & `pattern` WA) tanpa pesan teks DOM terpisah saat blur",
+    "source": "domain/order.md"
+  },
+  {
+    "id": "DK-RTC-01",
+    "name": "Verify Route Contract",
+    "layer": "domain",
+    "type": "composite",
+    "type_note": "kirim + verifikasi",
+    "parameters": [
+      {
+        "name": "method",
+        "required": true,
+        "default": null
+      },
+      {
+        "name": "path",
+        "required": true,
+        "default": null
+      },
+      {
+        "name": "expected_status",
+        "required": true,
+        "default": null
+      },
+      {
+        "name": "content_type",
+        "required": false,
+        "default": "kosong = tidak dicek"
+      },
+      {
+        "name": "max_seconds",
+        "required": true,
+        "default": null
+      }
+    ],
+    "description": "Mengirim request ke rute, memeriksa status, tipe konten, dan waktu respons",
+    "source": "domain/route-contract.md"
+  },
+  {
+    "id": "DK-RTC-02",
+    "name": "Verify JSON Endpoint Contract",
+    "layer": "domain",
+    "type": "composite",
+    "type_note": "kirim + verifikasi",
+    "parameters": [
+      {
+        "name": "path",
+        "required": true,
+        "default": null
+      },
+      {
+        "name": "expected_status",
+        "required": true,
+        "default": null
+      },
+      {
+        "name": "required_key",
+        "required": false,
+        "default": "kosong = tidak dicek"
+      }
+    ],
+    "description": "GET ke endpoint JSON, memeriksa status, tipe JSON, dan kunci wajib",
+    "source": "domain/route-contract.md"
+  }
+]

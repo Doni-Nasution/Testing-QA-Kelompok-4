@@ -1,0 +1,20 @@
+{
+  "_comment": "Kiri = field internal skrip; kanan = nama properti pada kwd_schema.json (Annex G). null = field tidak dipakai. root_key null = akar berupa array.",
+  "root_key": null,
+  "field_map": {
+    "id": "id",
+    "name": "name",
+    "layer": "layer",
+    "type": "type",
+    "type_note": "type_note",
+    "parameters": "parameters",
+    "description": "description",
+    "source": "source"
+  },
+  "parameter_field_map": {
+    "name": "name",
+    "required": "required",
+    "default": "default"
+  },
+  "static_fields": {}
+}
