@@ -10,8 +10,8 @@
 
 | ID | Keyword | Tipe | Parameter (default) | Deskripsi |
 |---|---|---|---|---|
-| DK-RTC-01 | Verify Route Contract | Composite (kirim + verifikasi) | `method`, `path`, `expected_status`, `content_type` (kosong = tidak dicek), `max_seconds` (semua wajib) | Mengirim request ke rute, memeriksa status, tipe konten, dan waktu respons |
-| DK-RTC-02 | Verify JSON Endpoint Contract | Composite (kirim + verifikasi) | `path`, `expected_status`, `required_key` (kosong = tidak dicek) (semua wajib) | GET ke endpoint JSON, memeriksa status, tipe JSON, dan kunci wajib |
+| DK-RTC-01 | Verify Route Contract | Composite (kirim + verifikasi) | `method` (wajib), `path` (wajib), `expected_status` (wajib), `content_type` (kosong = tidak dicek), `max_seconds` (wajib) | Mengirim request ke rute, memeriksa status, tipe konten, dan waktu respons |
+| DK-RTC-02 | Verify JSON Endpoint Contract | Composite (kirim + verifikasi) | `path` (wajib), `expected_status` (wajib), `required_key` (kosong = tidak dicek) | GET ke endpoint JSON, memeriksa status, tipe JSON, dan kunci wajib |
 
 ## Komposisi
 | Keyword | Disusun dari (Interface) |
