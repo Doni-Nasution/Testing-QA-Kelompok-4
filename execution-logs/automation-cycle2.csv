@@ -1,0 +1,32 @@
+cycle,suite,test_id,test_name,tags,status,rerun_status,suggested_class,message,duration_s
+2,Suites & Robot.Suites.Functional.Negative Dd,,D11-001 Nama kosong ditolak,boundary;data-driven;negative,PASS,,,,0.01
+2,Suites & Robot.Suites.Functional.Negative Dd,,D11-002 Nama spasi ditolak,boundary;data-driven;negative,PASS,,,,0.0
+2,Suites & Robot.Suites.Functional.Negative Dd,,D11-003 Nama satu karakter diterima,boundary;data-driven;negative,PASS,,,,0.0
+2,Suites & Robot.Suites.Functional.Negative Dd,,D11-004 Email format valid diterima,boundary;data-driven;negative,PASS,,,,0.0
+2,Suites & Robot.Suites.Functional.Negative Dd,,D11-005 Email tanpa format valid ditolak,boundary;data-driven;negative,PASS,,,,0.01
+2,Suites & Robot.Suites.Functional.Negative Dd,,D11-006 Email tanpa domain ditolak,boundary;data-driven;negative,PASS,,,,0.0
+2,Suites & Robot.Suites.Functional.Negative Dd,,D11-007 WhatsApp di bawah batas minimum ditolak,boundary;data-driven;negative,PASS,,,,0.0
+2,Suites & Robot.Suites.Functional.Negative Dd,,D11-008 WhatsApp batas minimum diterima,boundary;data-driven;negative,PASS,,,,0.0
+2,Suites & Robot.Suites.Functional.Negative Dd,,D11-009 WhatsApp batas maksimum diterima,boundary;data-driven;negative,PASS,,,,0.0
+2,Suites & Robot.Suites.Functional.Negative Dd,,D11-010 WhatsApp di atas batas maksimum ditolak,boundary;data-driven;negative,PASS,,,,0.0
+2,Suites & Robot.Suites.Functional.Negative Dd,,D11-011 WhatsApp huruf ditolak,boundary;data-driven;negative,PASS,,,,0.0
+2,Suites & Robot.Suites.Functional.Negative Dd,,D11-012 Deskripsi kosong ditolak,boundary;data-driven;negative,PASS,,,,0.0
+2,Suites & Robot.Suites.Functional.Negative Dd,,D11-013 Deskripsi spasi ditolak,boundary;data-driven;negative,PASS,,,,0.0
+2,Suites & Robot.Suites.Functional.Negative Dd,,D11-014 Deskripsi satu karakter diterima,boundary;data-driven;negative,PASS,,,,0.0
+2,Suites & Robot.Suites.Functional.Negative Dd,,D11-015 Deskripsi panjang diterima model,boundary;data-driven;negative,PASS,,,,0.0
+2,Suites & Robot.Suites.Smoke.Smoke,SMOKE-01,SMOKE-01 Home Page Is Displayed,feature-home;risk-high;smoke,PASS,,,,8.91
+2,Suites & Robot.Suites.Smoke.Smoke,SMOKE-02,SMOKE-02 Consultation Chat Page Is Reachable From Navigation,feature-consultation;risk-high;smoke,PASS,,,,3.52
+2,Suites & Robot.Suites.Smoke.Smoke,SMOKE-03,SMOKE-03 Order Page Is Reachable From Navigation,feature-order;risk-high;smoke,PASS,,,,3.61
+2,Suites & Robot.Suites.Smoke.Smoke,SMOKE-04,SMOKE-04 Service Packages Section Is Reachable,feature-home;risk-medium;smoke,PASS,,,,8.63
+2,Suites & Robot.Suites.Smoke.Smoke,SMOKE-05,SMOKE-05 Consultation Input Accepts Text Without Sending,feature-consultation;risk-medium;smoke,PASS,,,,1.63
+2,Suites & Robot.Robot.Api Dd,API-DD-01,API-DD-01 GET home route returns 200 HTML,api;data-driven;feature-home;risk-high,PASS,,,,1.2
+2,Suites & Robot.Robot.Api Dd,API-DD-02,API-DD-02 GET chat route returns 200 HTML,api;data-driven;feature-consultation;risk-high,PASS,,,,1.09
+2,Suites & Robot.Robot.Api Dd,API-DD-03,API-DD-03 GET checkout route returns 200 HTML,api;data-driven;feature-order;risk-high,PASS,,,,1.19
+2,Suites & Robot.Robot.Api Dd,API-DD-04,API-DD-04 HEAD home route returns 200,api;data-driven;feature-home;risk-medium,PASS,,,,1.06
+2,Suites & Robot.Robot.Api Dd,API-DD-05,API-DD-05 GET unknown route returns 404,api;data-driven;feature-home;risk-medium,PASS,,,,1.22
+2,Suites & Robot.Robot.Api Json Dd,API-JSON-01,API-JSON-01 GET portfolios endpoint returns 200 JSON,api;data-driven;feature-home;json;risk-medium,PASS,,,,1.91
+2,Suites & Robot.Robot.Api Json Dd,API-JSON-02,API-JSON-02 GET settings endpoint returns 200 JSON,api;data-driven;feature-home;json;risk-medium,PASS,,,,1.65
+2,Suites & Robot.Robot.Api Json Dd,API-JSON-03,API-JSON-03 GET packages endpoint returns 200 JSON,api;data-driven;feature-order;json;risk-high,PASS,,,,1.52
+2,Suites & Robot.Robot.Api Spike,API-SPIKE-01,API-SPIKE-01 Home Route Responds With HTML,api;feature-home;risk-high;spike,PASS,,,,1.51
+2,Suites & Robot.Robot.Api Spike,API-SPIKE-02,API-SPIKE-02 Unknown Route Returns 404,api;spike,PASS,,,,1.08
+2,Suites & Robot.Robot.Api Spike,API-SPIKE-03,API-SPIKE-03 Write Method Is Blocked By Default,api;spike,PASS,,,,0.01
