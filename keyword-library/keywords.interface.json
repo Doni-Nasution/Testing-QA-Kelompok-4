@@ -1,0 +1,424 @@
+[
+  {
+    "id": "IK-API-01",
+    "name": "Create API Session",
+    "layer": "interface",
+    "type": "navigation",
+    "type_note": "",
+    "parameters": [
+      {
+        "name": "alias",
+        "required": false,
+        "default": "sut"
+      },
+      {
+        "name": "base_url",
+        "required": false,
+        "default": "${BASE_URL}"
+      }
+    ],
+    "description": "Membuat sesi HTTP bernama dengan User-Agent teridentifikasi",
+    "source": "interface/api.md"
+  },
+  {
+    "id": "IK-API-02",
+    "name": "Send API Request",
+    "layer": "interface",
+    "type": "navigation",
+    "type_note": "",
+    "parameters": [
+      {
+        "name": "method",
+        "required": true,
+        "default": null
+      },
+      {
+        "name": "path",
+        "required": true,
+        "default": null
+      },
+      {
+        "name": "alias",
+        "required": false,
+        "default": "sut"
+      },
+      {
+        "name": "params",
+        "required": false,
+        "default": "kosong"
+      },
+      {
+        "name": "body",
+        "required": false,
+        "default": "kosong, JSON"
+      },
+      {
+        "name": "headers",
+        "required": false,
+        "default": "kosong"
+      }
+    ],
+    "description": "Mengirim request dan menyimpan respons. Method selain GET/HEAD/OPTIONS ditolak bila `ALLOW_WRITE` tidak aktif",
+    "source": "interface/api.md"
+  },
+  {
+    "id": "IK-API-03",
+    "name": "Send GET Request",
+    "layer": "interface",
+    "type": "navigation",
+    "type_note": "",
+    "parameters": [
+      {
+        "name": "path",
+        "required": true,
+        "default": null
+      },
+      {
+        "name": "params",
+        "required": false,
+        "default": "kosong"
+      },
+      {
+        "name": "alias",
+        "required": false,
+        "default": "sut"
+      }
+    ],
+    "description": "Pintasan request GET",
+    "source": "interface/api.md"
+  },
+  {
+    "id": "IK-API-04",
+    "name": "End API Session",
+    "layer": "interface",
+    "type": "navigation",
+    "type_note": "housekeeping",
+    "parameters": [],
+    "description": "Menutup semua sesi HTTP",
+    "source": "interface/api.md"
+  },
+  {
+    "id": "IK-API-05",
+    "name": "Verify Response Status Is",
+    "layer": "interface",
+    "type": "verification",
+    "type_note": "",
+    "parameters": [
+      {
+        "name": "expected",
+        "required": true,
+        "default": null
+      }
+    ],
+    "description": "Memastikan kode status sama dengan yang diharapkan",
+    "source": "interface/api.md"
+  },
+  {
+    "id": "IK-API-06",
+    "name": "Verify Response Header Contains",
+    "layer": "interface",
+    "type": "verification",
+    "type_note": "",
+    "parameters": [
+      {
+        "name": "header",
+        "required": true,
+        "default": null
+      },
+      {
+        "name": "expected",
+        "required": true,
+        "default": null
+      }
+    ],
+    "description": "Memastikan header memuat teks yang diharapkan (nama header tak peka huruf besar-kecil)",
+    "source": "interface/api.md"
+  },
+  {
+    "id": "IK-API-07",
+    "name": "Verify Response Body Contains",
+    "layer": "interface",
+    "type": "verification",
+    "type_note": "",
+    "parameters": [
+      {
+        "name": "expected",
+        "required": true,
+        "default": null
+      }
+    ],
+    "description": "Memastikan body memuat teks yang diharapkan",
+    "source": "interface/api.md"
+  },
+  {
+    "id": "IK-API-08",
+    "name": "Verify Response JSON Has Key",
+    "layer": "interface",
+    "type": "verification",
+    "type_note": "",
+    "parameters": [
+      {
+        "name": "key",
+        "required": true,
+        "default": null
+      }
+    ],
+    "description": "Memastikan body JSON memuat kunci level atas (elemen pertama bila list)",
+    "source": "interface/api.md"
+  },
+  {
+    "id": "IK-API-09",
+    "name": "Verify Response Time Is Below",
+    "layer": "interface",
+    "type": "verification",
+    "type_note": "",
+    "parameters": [
+      {
+        "name": "seconds",
+        "required": true,
+        "default": null
+      }
+    ],
+    "description": "Memastikan waktu respons di bawah batas. Sanity check; performa resmi di D15",
+    "source": "interface/api.md"
+  },
+  {
+    "id": "IK-API-10",
+    "name": "Log Failed Response",
+    "layer": "interface",
+    "type": "reporting",
+    "type_note": "",
+    "parameters": [],
+    "description": "Mencatat status, header, dan 500 karakter pertama body saat test gagal",
+    "source": "interface/api.md"
+  },
+  {
+    "id": "IK-RPT-01",
+    "name": "Capture Failure Evidence",
+    "layer": "interface",
+    "type": "navigation",
+    "type_note": "housekeeping",
+    "parameters": [],
+    "description": "Mengambil screenshot halaman penuh, mencatat URL dan pesan kegagalan. Tidak pernah membuat teardown gagal",
+    "source": "interface/reporting.md"
+  },
+  {
+    "id": "IK-RPT-02",
+    "name": "Finish Test With Evidence",
+    "layer": "interface",
+    "type": "navigation",
+    "type_note": "housekeeping",
+    "parameters": [],
+    "description": "Teardown standar: bukti bila FAIL, lalu menutup context",
+    "source": "interface/reporting.md"
+  },
+  {
+    "id": "IK-WEB-01",
+    "name": "Open Page",
+    "layer": "interface",
+    "type": "navigation",
+    "type_note": "",
+    "parameters": [
+      {
+        "name": "url",
+        "required": false,
+        "default": "${BASE_URL}"
+      },
+      {
+        "name": "browser",
+        "required": false,
+        "default": "chromium"
+      },
+      {
+        "name": "headless",
+        "required": false,
+        "default": "${HEADLESS} = True"
+      }
+    ],
+    "description": "Membuka halaman pada context baru (viewport 1280x720). Browser dibuat sekali lalu dipakai ulang antar pemanggilan",
+    "source": "interface/web.md"
+  },
+  {
+    "id": "IK-WEB-02",
+    "name": "Input Text Into Field",
+    "layer": "interface",
+    "type": "navigation",
+    "type_note": "",
+    "parameters": [
+      {
+        "name": "locator",
+        "required": true,
+        "default": null
+      },
+      {
+        "name": "text",
+        "required": true,
+        "default": null
+      }
+    ],
+    "description": "Mengosongkan lalu mengisi field. **Tidak mengirim/submit**",
+    "source": "interface/web.md"
+  },
+  {
+    "id": "IK-WEB-03",
+    "name": "Click Element",
+    "layer": "interface",
+    "type": "navigation",
+    "type_note": "",
+    "parameters": [
+      {
+        "name": "locator",
+        "required": true,
+        "default": null
+      }
+    ],
+    "description": "Mengklik elemen",
+    "source": "interface/web.md"
+  },
+  {
+    "id": "IK-WEB-04",
+    "name": "Wait For Element",
+    "layer": "interface",
+    "type": "navigation",
+    "type_note": "sinkronisasi",
+    "parameters": [
+      {
+        "name": "locator",
+        "required": true,
+        "default": null
+      },
+      {
+        "name": "state",
+        "required": false,
+        "default": "visible; opsi attached/visible/hidden/detached"
+      },
+      {
+        "name": "timeout",
+        "required": false,
+        "default": "${TIMEOUT} = 30s"
+      }
+    ],
+    "description": "Menunggu elemen mencapai state tertentu. Tidak menilai hasil bisnis",
+    "source": "interface/web.md"
+  },
+  {
+    "id": "IK-WEB-05",
+    "name": "Verify URL Contains",
+    "layer": "interface",
+    "type": "verification",
+    "type_note": "",
+    "parameters": [
+      {
+        "name": "expected",
+        "required": true,
+        "default": null
+      }
+    ],
+    "description": "Memastikan URL saat ini memuat teks yang diharapkan",
+    "source": "interface/web.md"
+  },
+  {
+    "id": "IK-WEB-06",
+    "name": "Verify Field Has Value",
+    "layer": "interface",
+    "type": "verification",
+    "type_note": "",
+    "parameters": [
+      {
+        "name": "locator",
+        "required": true,
+        "default": null
+      },
+      {
+        "name": "expected",
+        "required": true,
+        "default": null
+      }
+    ],
+    "description": "Memastikan nilai field sama persis dengan yang diharapkan",
+    "source": "interface/web.md"
+  },
+  {
+    "id": "IK-WEB-07",
+    "name": "Verify Element Is Visible",
+    "layer": "interface",
+    "type": "verification",
+    "type_note": "",
+    "parameters": [
+      {
+        "name": "locator",
+        "required": true,
+        "default": null
+      },
+      {
+        "name": "timeout",
+        "required": false,
+        "default": "${TIMEOUT}"
+      }
+    ],
+    "description": "Memastikan elemen terlihat",
+    "source": "interface/web.md"
+  },
+  {
+    "id": "IK-WEB-08",
+    "name": "Verify Element Text Contains",
+    "layer": "interface",
+    "type": "verification",
+    "type_note": "",
+    "parameters": [
+      {
+        "name": "locator",
+        "required": true,
+        "default": null
+      },
+      {
+        "name": "expected",
+        "required": true,
+        "default": null
+      }
+    ],
+    "description": "Memastikan teks elemen memuat potongan teks yang diharapkan",
+    "source": "interface/web.md"
+  },
+  {
+    "id": "IK-WEB-09",
+    "name": "Verify Element Text Is Not Empty",
+    "layer": "interface",
+    "type": "verification",
+    "type_note": "",
+    "parameters": [
+      {
+        "name": "locator",
+        "required": true,
+        "default": null
+      },
+      {
+        "name": "timeout",
+        "required": false,
+        "default": "${TIMEOUT}"
+      }
+    ],
+    "description": "Memastikan elemen terlihat dan teksnya tidak kosong",
+    "source": "interface/web.md"
+  },
+  {
+    "id": "IK-WEB-10",
+    "name": "Close Page Context",
+    "layer": "interface",
+    "type": "navigation",
+    "type_note": "housekeeping",
+    "parameters": [],
+    "description": "Menutup context aktif agar test berikutnya terisolasi. Tidak gagal bila tidak ada context",
+    "source": "interface/web.md"
+  },
+  {
+    "id": "IK-WEB-11",
+    "name": "End Test Session",
+    "layer": "interface",
+    "type": "navigation",
+    "type_note": "housekeeping",
+    "parameters": [],
+    "description": "Menutup semua browser; dipakai di Suite Teardown",
+    "source": "interface/web.md"
+  }
+]
