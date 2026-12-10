@@ -11,3 +11,11 @@ playwright-log.txt
 automation/results/*
 !automation/results/summary-*.md
 node_modules/
+htmlcov/
+!automation/results/README.md
+browser/
+output.xml
+log.html
+report.html
+*.log
+.vscode/
