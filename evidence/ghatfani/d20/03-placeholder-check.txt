@@ -1,0 +1,2 @@
+bab-08.md:12 Arsitektur mengikuti dua lapis sebagaimana dirujuk dari ISO/IEC/IEEE 29119-5:2024 (Cl.7.2.8/`<..>` Domain Layer, Cl.7.3.2 Test Interface Layer; nomor subklausul Domain Layer masih menunggu verifikasi dari salinan resmi):
+bab-08.md:62 Perintah baku: `robot --exclude demo-fail --exclude write --metadata Cycle:<n> ...` (lihat `automation/run.ps1` dan `automation/results/summary-cycle1.md`). Hasil dikonversi ke CSV oleh `automation/scripts/robot_to_log.py` dengan pemetaan `PASS -> PASS`, `FAIL -> FAIL`, `SKIP/NOT RUN -> BLOCKED` (Cl.5.3.4).
