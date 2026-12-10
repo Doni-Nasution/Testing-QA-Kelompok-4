@@ -1,0 +1,53 @@
+=== 1) BERKAS BESAR (> 1 MB) ===
+01-fail-screenshot.png (2.29 MB) -> C:\Users\MassBull\Documents\Testing-QA-Kelompok-4\evidence\ghatfani\d11\01-fail-screenshot.png
+fail-DEMO-01_Intentional_Failure_Captures_Screenshot.png (1.91 MB) -> C:\Users\MassBull\Documents\Testing-QA-Kelompok-4\evidence\ghatfani\d11\demo-fail\browser\screenshot\fail-DEMO-01_Intentional_Failure_Captures_Screenshot.png
+01-dryrun-tests-generated.jpg (2.08 MB) -> C:\Users\MassBull\Documents\Testing-QA-Kelompok-4\evidence\ghatfani\d14\01-dryrun-tests-generated.jpg
+02-run-result.jpg (1.42 MB) -> C:\Users\MassBull\Documents\Testing-QA-Kelompok-4\evidence\ghatfani\d14\02-run-result.jpg
+
+=== 2) BERKAS HASIL TER-TRACK (DI LUAR evidence/) ===
+api-tests/results/newman-report.html
+automation/results/summary-cycle-comparison.md
+automation/results/summary-cycle1.md
+automation/results/summary-cycle2.md
+security-tests/zap/zap-baseline-report.html
+
+=== 3) PENCARIAN RAHASIA / KREDENSIAL ===
+C:\Users\MassBull\Documents\Testing-QA-Kelompok-4\automation\docker-compose.sut.yml:10 MYSQL_ROOT_PASSWORD: rootpass
+C:\Users\MassBull\Documents\Testing-QA-Kelompok-4\automation\docker-compose.sut.yml:39 DB_PASSWORD: rootpass
+C:\Users\MassBull\Documents\Testing-QA-Kelompok-4\automation\docker-compose.sut.yml:42 JWT_SECRET: local_qa_testing_jwt_secret_key_2026
+C:\Users\MassBull\Documents\Testing-QA-Kelompok-4\automation\docker-compose.sut.yml:44 TURNSTILE_SECRET: 1x0000000000000000000000000000000AA
+C:\Users\MassBull\Documents\Testing-QA-Kelompok-4\automation\docker-compose.sut.yml:45 GEMINI_API_KEY: dummy_local_testing_key
+C:\Users\MassBull\Documents\Testing-QA-Kelompok-4\automation\scripts\build_kwd_json.py:48 token = token.replace("`", "").strip()
+C:\Users\MassBull\Documents\Testing-QA-Kelompok-4\evidence\ghatfani\d04\robot-run\log.html:946 !function(e,t){"use strict";"object"==typeof module&&"object"==typeof module.exp
+C:\Users\MassBull\Documents\Testing-QA-Kelompok-4\evidence\ghatfani\d04\robot-run\report.html:773 !function(e,t){"use strict";"object"==typeof module&&"object"==typeof module.exp
+C:\Users\MassBull\Documents\Testing-QA-Kelompok-4\evidence\ghatfani\d08\robot-run\log.html:946 !function(e,t){"use strict";"object"==typeof module&&"object"==typeof module.exp
+C:\Users\MassBull\Documents\Testing-QA-Kelompok-4\evidence\ghatfani\d08\robot-run\report.html:773 !function(e,t){"use strict";"object"==typeof module&&"object"==typeof module.exp
+C:\Users\MassBull\Documents\Testing-QA-Kelompok-4\evidence\ghatfani\d10\robot-run\log.html:946 !function(e,t){"use strict";"object"==typeof module&&"object"==typeof module.exp
+C:\Users\MassBull\Documents\Testing-QA-Kelompok-4\evidence\ghatfani\d10\robot-run\report.html:773 !function(e,t){"use strict";"object"==typeof module&&"object"==typeof module.exp
+C:\Users\MassBull\Documents\Testing-QA-Kelompok-4\evidence\ghatfani\d11\demo-fail\log.html:946 !function(e,t){"use strict";"object"==typeof module&&"object"==typeof module.exp
+C:\Users\MassBull\Documents\Testing-QA-Kelompok-4\evidence\ghatfani\d11\demo-fail\report.html:773 !function(e,t){"use strict";"object"==typeof module&&"object"==typeof module.exp
+C:\Users\MassBull\Documents\Testing-QA-Kelompok-4\evidence\ghatfani\d11\smoke-report\log.html:946 !function(e,t){"use strict";"object"==typeof module&&"object"==typeof module.exp
+C:\Users\MassBull\Documents\Testing-QA-Kelompok-4\evidence\ghatfani\d11\smoke-report\report.html:773 !function(e,t){"use strict";"object"==typeof module&&"object"==typeof module.exp
+C:\Users\MassBull\Documents\Testing-QA-Kelompok-4\evidence\ghatfani\d13\robot-run\log.html:946 !function(e,t){"use strict";"object"==typeof module&&"object"==typeof module.exp
+C:\Users\MassBull\Documents\Testing-QA-Kelompok-4\evidence\ghatfani\d13\robot-run\report.html:773 !function(e,t){"use strict";"object"==typeof module&&"object"==typeof module.exp
+C:\Users\MassBull\Documents\Testing-QA-Kelompok-4\evidence\ghatfani\d14\robot-json-run\log.html:946 !function(e,t){"use strict";"object"==typeof module&&"object"==typeof module.exp
+C:\Users\MassBull\Documents\Testing-QA-Kelompok-4\evidence\ghatfani\d14\robot-json-run\report.html:773 !function(e,t){"use strict";"object"==typeof module&&"object"==typeof module.exp
+C:\Users\MassBull\Documents\Testing-QA-Kelompok-4\evidence\ghatfani\d14\robot-run\log.html:946 !function(e,t){"use strict";"object"==typeof module&&"object"==typeof module.exp
+C:\Users\MassBull\Documents\Testing-QA-Kelompok-4\evidence\ghatfani\d14\robot-run\report.html:773 !function(e,t){"use strict";"object"==typeof module&&"object"==typeof module.exp
+C:\Users\MassBull\Documents\Testing-QA-Kelompok-4\evidence\ghatfani\d17\robot-cycle1\log.html:946 !function(e,t){"use strict";"object"==typeof module&&"object"==typeof module.exp
+C:\Users\MassBull\Documents\Testing-QA-Kelompok-4\evidence\ghatfani\d17\robot-cycle1\report.html:773 !function(e,t){"use strict";"object"==typeof module&&"object"==typeof module.exp
+C:\Users\MassBull\Documents\Testing-QA-Kelompok-4\evidence\ghatfani\d18\robot-cycle2\log.html:946 !function(e,t){"use strict";"object"==typeof module&&"object"==typeof module.exp
+C:\Users\MassBull\Documents\Testing-QA-Kelompok-4\evidence\ghatfani\d18\robot-cycle2\report.html:773 !function(e,t){"use strict";"object"==typeof module&&"object"==typeof module.exp
+C:\Users\MassBull\Documents\Testing-QA-Kelompok-4\security-tests\pip-audit-report.json:1 {"dependencies": [{"name": "attrs", "version": "26.1.0", "vulns": []}, {"name": 
+
+=== 4) PLACEHOLDER TERTINGGAL DI .md ===
+C:\Users\MassBull\Documents\Testing-QA-Kelompok-4\docs\01-planning\tailored-conformance.md:45 | 2 | Domain Layer (composite/high-level keyword) | 7.2.8 / `<..>` | Dipakai | `
+C:\Users\MassBull\Documents\Testing-QA-Kelompok-4\docs\01-planning\tailored-conformance.md:48 | 5 | Pemisahan Navigation (input) vs Verification (output) | `<..>` | Dipakai |
+C:\Users\MassBull\Documents\Testing-QA-Kelompok-4\docs\01-planning\tailored-conformance.md:54 | 11 | Execution engine & adapter | `<..>` | Disesuaikan | Robot Framework (off-
+C:\Users\MassBull\Documents\Testing-QA-Kelompok-4\docs\01-planning\tailored-conformance.md:57 | 14 | Pengelolaan keyword (repositori/versi) | `<..>` | Disesuaikan | Git + PR 
+C:\Users\MassBull\Documents\Testing-QA-Kelompok-4\docs\01-planning\tailored-conformance.md:58 | 15 | Tool manajemen uji khusus | `<..>` | Dihilangkan | GitHub Issues + Markdo
+C:\Users\MassBull\Documents\Testing-QA-Kelompok-4\docs\01-planning\tailored-conformance.md:80 | 3 | Isi kolom `<..>` dari standar resmi ISO/IEC/IEEE 29119-5:2024 | Ghatfani (
+C:\Users\MassBull\Documents\Testing-QA-Kelompok-4\docs\03-test-design\keyword-implementation-review.md:47 ## 4. Metodologi Review
+C:\Users\MassBull\Documents\Testing-QA-Kelompok-4\docs\03-test-design\keyword-implementation-review.md:121 | SMOKE-01 | Homepage ditampilkan | Menggunakan Interface Keyword; tag KTC/REQ m
+C:\Users\MassBull\Documents\Testing-QA-Kelompok-4\logs\daily\ghatfani\d03.md:15 - Nomor klausul sub-komponen Clause 7 belum dicocokkan langsung dengan salinan s
+C:\Users\MassBull\Documents\Testing-QA-Kelompok-4\logs\daily\ghatfani\d15.md:5 - Memeriksa artefak rekan di `develop`: `workload-model.md` (Fiyado) dan `perfor
