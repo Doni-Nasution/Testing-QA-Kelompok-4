@@ -1,0 +1,4 @@
+?? docs/03-report/bab-05.md
+?? docs/03-report/bab-06.md
+?? evidence/fitrah/d20/
+?? logs/daily/fitrah/d20.md
