@@ -1,0 +1,5 @@
+cycle,test_id,feature,requirement,endpoint,method,expected_result,actual_result,status,tester,date,evidence
+2,ART-API-01,Article/Portofolio,FR-002,/api/v1/portfolios,GET,HTTP 200,HTTP 200,PASS,Fitrah,2026-12-11,evidence/fitrah/d18/article-api-regression.txt
+2,ART-API-02,Article/Portofolio,FR-002,/api/v1/portfolios,GET,Content-Type application/json,Content-Type application/json,PASS,Fitrah,2026-12-11,evidence/fitrah/d18/article-api-regression.txt
+2,ART-API-03,Article/Portofolio,FR-002,/api/v1/portfolios,GET,JSON response valid,JSON structure valid and success true,PASS,Fitrah,2026-12-11,evidence/fitrah/d18/article-api-regression.txt
+2,ART-API-04,Article/Portofolio,FR-002,/api/v1/portfolios,GET,Required fields and data types valid,All required fields and data types valid for 4 records,PASS,Fitrah,2026-12-11,evidence/fitrah/d18/article-api-regression.txt
