@@ -1,0 +1,20 @@
+D17 - P15 - Article/API Cycle 1
+Tester: Fitrah
+SUT: Wave Projects Center.ID
+Feature Mapping: Article -> Portofolio (FT-002)
+Requirement: FR-002
+Acceptance Criteria: AC-002
+Endpoint: GET /api/v1/portfolios
+
+Test Results:
+ART-API-01 HTTP Status 200: PASS
+ART-API-02 Content-Type application/json: PASS
+ART-API-03 JSON structure valid: PASS
+ART-API-04 Required fields and data types: PASS
+
+Total portfolio records: 4
+Failed checks: 0
+Blocked checks: 0
+
+Execution type: Read-only API testing
+No data was created, modified, or deleted.
