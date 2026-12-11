@@ -1,0 +1,13 @@
+=== TRACEABILITY MATRIX VALIDATION D21 ===
+Total requirement: 24
+Functional Requirement: 16
+Non-Functional Requirement: 8
+Jumlah kolom: 8
+ID duplikat: 0
+Kolom kosong: 0
+Requirement IDs: FR-001, FR-002, FR-003, FR-004, FR-005, FR-006, FR-007, FR-008, FR-009, FR-010, FR-011, FR-012, FR-013, FR-014, FR-015, FR-016, NFR-001, NFR-002, NFR-003, NFR-004, NFR-005, NFR-006, NFR-007, NFR-008
+
+=== TEST STATUS DISTRIBUTION ===
+Not Executed: 17
+Blocked: 7
+Pass: 0
