@@ -1,0 +1,741 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.5.1 (Python 3.14.4 on darwin)" generated="2026-12-11T14:07:52.163691" rpa="false" schemaversion="5">
+<suite id="s1" name="Api Json Dd" source="/Users/fitrah/Documents/Testing-QA-Kelompok-4/api-tests/robot/api_json_dd.robot">
+<kw name="Create API Session" owner="api" type="SETUP">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-12-11T14:07:52.703365" level="INFO">${headers} = {'User-Agent': 'QA-Student-Project/Kelompok4 (api-test; read-only)', 'Accept': '*/*'}</msg>
+<var>${headers}</var>
+<arg>User-Agent=${API_USER_AGENT}</arg>
+<arg>Accept=*/*</arg>
+<doc>Creates and returns a dictionary based on the given `items`.</doc>
+<status status="PASS" start="2026-12-11T14:07:52.703008" elapsed="0.000388"/>
+</kw>
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2026-12-11T14:07:52.703659" level="INFO">Creating Session using : alias=sut, url=https://wave-projects-center-id.vercel.app, headers={'User-Agent': 'QA-Student-Project/Kelompok4 (api-test; read-only)', 'Accept': '*/*'},                     cookies={}, auth=None, timeout=None, proxies=None, verify=True,                     debug=0 </msg>
+<arg>${alias}</arg>
+<arg>${base_url}</arg>
+<arg>headers=${headers}</arg>
+<arg>verify=${True}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2026-12-11T14:07:52.703512" elapsed="0.000292"/>
+</kw>
+<doc>[Navigation] Membuat sesi HTTP bernama ke SUT dengan User-Agent teridentifikasi.
+Parameter: alias (default sut); base_url (default https://wave-projects-center-id.vercel.app).</doc>
+<status status="PASS" start="2026-12-11T14:07:52.702503" elapsed="0.001345"/>
+</kw>
+<test id="s1-t1" name="API-JSON-01 GET portfolios endpoint returns 200 JSON" line="14">
+<kw name="Verify JSON Endpoint Contract Template">
+<kw name="Verify JSON Endpoint Contract" owner="route_contract">
+<kw name="Send GET Request" owner="api">
+<kw name="Send API Request" owner="api">
+<kw name="Convert To Upper Case" owner="String">
+<msg time="2026-12-11T14:07:52.705560" level="INFO">${http_method} = GET</msg>
+<var>${http_method}</var>
+<arg>${method}</arg>
+<doc>Converts string to upper case.</doc>
+<status status="PASS" start="2026-12-11T14:07:52.705462" elapsed="0.000116"/>
+</kw>
+<kw name="Ensure Request Is Allowed" owner="api">
+<kw name="Convert To Boolean" owner="BuiltIn">
+<msg time="2026-12-11T14:07:52.705963" level="INFO">${allow_write} = False</msg>
+<var>${allow_write}</var>
+<arg>${ALLOW_WRITE}</arg>
+<doc>Converts the given item to Boolean `True` or `False`.</doc>
+<status status="PASS" start="2026-12-11T14:07:52.705797" elapsed="0.000180"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-12-11T14:07:52.706315" level="INFO">${is_safe} = True</msg>
+<var>${is_safe}</var>
+<arg>$http_method in ('GET', 'HEAD', 'OPTIONS')</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-12-11T14:07:52.706051" elapsed="0.000279"/>
+</kw>
+<if>
+<branch type="IF" condition="not ${is_safe} and not ${allow_write}">
+<kw name="Fail" owner="BuiltIn">
+<arg>Request ${http_method} ditolak: ALLOW_WRITE tidak aktif. Method yang mengubah data dilarang pada SUT produksi tanpa izin pemilik atau staging.</arg>
+<doc>Fails the test or task with the given message and optionally alters its tags.</doc>
+<status status="NOT RUN" start="2026-12-11T14:07:52.706556" elapsed="0.000014"/>
+</kw>
+<status status="NOT RUN" start="2026-12-11T14:07:52.706385" elapsed="0.000206"/>
+</branch>
+<status status="PASS" start="2026-12-11T14:07:52.706366" elapsed="0.000243"/>
+</if>
+<arg>${http_method}</arg>
+<doc>[Navigation, guard, internal] Menolak method yang mengubah data bila ALLOW_WRITE tidak aktif.
+Dipanggil otomatis oleh Send API Request; tidak dipakai langsung di test case.</doc>
+<status status="PASS" start="2026-12-11T14:07:52.705670" elapsed="0.000981"/>
+</kw>
+<kw name="Run Keyword" owner="BuiltIn">
+<kw name="GET On Session" owner="RequestsLibrary">
+<msg time="2026-12-11T14:07:57.593518" level="INFO">GET Request : url=https://wave-projects-center-id.vercel.app/api/v1/portfolios 
+ path_url=/api/v1/portfolios 
+ headers={'User-Agent': 'QA-Student-Project/Kelompok4 (api-test; read-only)', 'Accept-Encoding': 'gzip, deflate, zstd', 'Accept': '*/*', 'Connection': 'keep-alive'} 
+ body=None 
+ </msg>
+<msg time="2026-12-11T14:07:57.594935" level="INFO">GET Response : url=https://wave-projects-center-id.vercel.app/api/v1/portfolios 
+ status=200, reason=OK 
+ headers={'Age': '0', 'Cache-Control': 'public, max-age=0, must-revalidate', 'Content-Encoding': 'gzip', 'Content-Type': 'application/json', 'Date': 'Fri, 11 Dec 2026 07:07:57 GMT', 'Server': 'Vercel', 'Strict-Transport-Security': 'max-age=63072000; includeSubDomains; preload', 'X-Matched-Path': '/api/v1/portfolios', 'X-Vercel-Cache': 'MISS', 'X-Vercel-Id': 'sin1::iad1::bw5h9-1796972873310-05e4f4c0253d', 'Transfer-Encoding': 'chunked'} 
+ body={"success":true,"data":[{"id":4440833,"title":"Web Profile Dan PPDB Online","description":"Sebuah website profile sebuah pondok pesantren yang sekaligus di integrasikan dengasan ke sistem PPDB online pondok pesantren tersebut.","image_url":"https://res.cloudinary.com/drhlep6sx/image/upload/v1793122033/wave_portfolios/vlyw0khhg3tuxdylrfsg.png","live_link":"https://pondokpesantrendarelazhar.com/","created_at":"2026-10-27T17:27:13.000Z","updated_at":"2026-10-27T17:27:13.000Z"},{"id":2440834,"title":"Website E-Commerce","description":"Website E-Commerce ini adalah sebuah poroject daai salah satu custome kami untuk sebuah jasa digital printing yang di punya dan memiliki pelanggan yang memiliki mobilitas tinggi, di harapakan dengan adanya Website E-Commerce ini pelanggan akan memesan dan pembaya melalu perangkat masing - masing dan hanya akan datang ke outlet saat mengambil pesanan yang tela di pesan di nyatakan sudah jadi.","image_url":"https://res.cloudinary.com/drhlep6sx/image/upload/v1784563007/wave_portfolios/sepbjcajvxc4jpztmiai.jpg","live_link":"https://scout-iq-amber.vercel.app/","created_at":"2026-07-20T15:56:47.000Z","updated_at":"2026-07-20T15:56:47.000Z"},{"id":410833,"title":"Kelas HUB","description":"Sebuah sistem menejemen Kelas baik tingkat SMP, SMA dan Univesitas. Bisa di gunakan selama masa sekolah ataupun kampus, merekap absensi, merekap uang kas kelas, media sher tugas baik individu ataupun kelompok, media modul pemebelajaran dan juga jadwal kegiatan belajar mengajar.","image_url":"https://res.cloudinary.com/drhlep6sx/image/upload/v1784561511/wave_portfolios/idsx0qhszuehadahaouh.png","live_link":"https://klas-hub.vercel.app/login","created_at":"2026-07-20T15:31:52.000Z","updated_at":"2026-07-20T15:31:52.000Z"},{"id":380833,"title":"Absence Verified","description":"Sebuah Program absesnsi berbasis website yang mengabungkan dua sistem anti kecurangan absesensi yaitu GPS trecking dan juga verifikasi wajah dengan Ai dan juga pehitungan gajih yang detail dan akurat.","image_url":"https://res.cloudinary.com/drhlep6sx/image/upload/v1784480571/wave_portfolios/kifvj6gie5uaokg3emr0.png","live_link":"https://absenv-final-clean.vercel.app/","created_at":"2026-07-19T17:02:54.000Z","updated_at":"2026-07-19T17:02:54.000Z"}]} 
+ </msg>
+<arg>${alias}</arg>
+<arg>${path}</arg>
+<arg>params=${params}</arg>
+<arg>json=${body}</arg>
+<arg>headers=${headers}</arg>
+<arg>expected_status=anything</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-12-11T14:07:52.706960" elapsed="4.888587"/>
+</kw>
+<msg time="2026-12-11T14:07:57.596738" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>${http_method} On Session</arg>
+<arg>${alias}</arg>
+<arg>${path}</arg>
+<arg>params=${params}</arg>
+<arg>json=${body}</arg>
+<arg>headers=${headers}</arg>
+<arg>expected_status=anything</arg>
+<doc>Executes the given keyword with the given arguments.</doc>
+<status status="PASS" start="2026-12-11T14:07:52.706724" elapsed="4.890094"/>
+</kw>
+<kw name="Set Test Variable" owner="BuiltIn">
+<msg time="2026-12-11T14:07:57.599552" level="INFO">${LAST_RESPONSE} = &lt;Response [200]&gt;</msg>
+<arg>${LAST_RESPONSE}</arg>
+<arg>${response}</arg>
+<doc>Makes the variable available everywhere within the scope of the current test.</doc>
+<status status="PASS" start="2026-12-11T14:07:57.597735" elapsed="0.001879"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-12-11T14:07:58.602954" level="INFO">Slept 1 second.</msg>
+<arg>${API_THROTTLE}</arg>
+<doc>Pauses execution for the given time.</doc>
+<status status="PASS" start="2026-12-11T14:07:57.599802" elapsed="1.003718"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-12-11T14:07:58.603905" elapsed="0.000355"/>
+</return>
+<msg time="2026-12-11T14:07:58.604912" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>GET</arg>
+<arg>${path}</arg>
+<arg>alias=${alias}</arg>
+<arg>params=${params}</arg>
+<doc>[Navigation] Mengirim request HTTP dan menyimpan respons sebagai ${LAST_RESPONSE} (lingkup test).
+Status non-2xx TIDAK menggagalkan keyword ini; penilaian dilakukan keyword Verification.
+Parameter: method (wajib); path (wajib); alias (sut); params (kosong); body (kosong, JSON); headers (kosong).</doc>
+<status status="PASS" start="2026-12-11T14:07:52.705234" elapsed="5.899733"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-12-11T14:07:58.605090" elapsed="0.000061"/>
+</return>
+<arg>${path}</arg>
+<doc>[Navigation] Pintasan untuk request GET (aman, hanya baca).
+Parameter: path (wajib); params (kosong); alias (sut).</doc>
+<status status="PASS" start="2026-12-11T14:07:52.704944" elapsed="5.900345"/>
+</kw>
+<kw name="Verify Response Status Is" owner="api">
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2026-12-11T14:07:58.609595" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${LAST_RESPONSE.status_code}</arg>
+<arg>${expected}</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-12-11T14:07:58.608629" elapsed="0.001156"/>
+</kw>
+<arg>${expected_status}</arg>
+<doc>[Verification] Memastikan kode status respons terakhir sama dengan yang diharapkan.
+Parameter: expected (wajib).</doc>
+<status status="PASS" start="2026-12-11T14:07:58.606063" elapsed="0.003835"/>
+</kw>
+<kw name="Verify Response Header Contains" owner="api">
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-12-11T14:07:58.612095" level="INFO">${value} = application/json</msg>
+<var>${value}</var>
+<arg>$LAST_RESPONSE.headers.get($header, '')</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-12-11T14:07:58.610935" elapsed="0.001227"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${value}</arg>
+<arg>${expected}</arg>
+<arg>ignore_case=True</arg>
+<arg>msg=Header '${header}' tidak memuat '${expected}' (nilai: '${value}')</arg>
+<doc>Fails if the `container` does not contain the `item` one or more times.</doc>
+<status status="PASS" start="2026-12-11T14:07:58.612444" elapsed="0.001173"/>
+</kw>
+<arg>Content-Type</arg>
+<arg>application/json</arg>
+<doc>[Verification] Memastikan header respons memuat teks yang diharapkan (nama header tidak peka huruf besar-kecil).
+Parameter: header (wajib); expected (wajib).</doc>
+<status status="PASS" start="2026-12-11T14:07:58.610151" elapsed="0.003568"/>
+</kw>
+<if>
+<branch type="IF" condition="&quot;${required_key}&quot; != &quot;&quot;">
+<kw name="Verify Response JSON Has Key" owner="api">
+<arg>${required_key}</arg>
+<doc>[Verification] Memastikan body JSON memuat kunci level atas. Bila body berupa list, elemen pertama yang diperiksa.
+Parameter: key (wajib).</doc>
+<status status="NOT RUN" start="2026-12-11T14:07:58.614286" elapsed="0.000036"/>
+</kw>
+<status status="NOT RUN" start="2026-12-11T14:07:58.613876" elapsed="0.000493"/>
+</branch>
+<status status="PASS" start="2026-12-11T14:07:58.613828" elapsed="0.000583"/>
+</if>
+<arg>${path}</arg>
+<arg>${expected_status}</arg>
+<arg>${required_key}</arg>
+<doc>[Composite] GET ke endpoint JSON lalu memeriksa status, tipe konten JSON, dan kunci wajib (bila diisi).
+Parameter (semua wajib): path; expected_status; required_key (kosong = tidak dicek).</doc>
+<status status="PASS" start="2026-12-11T14:07:52.704766" elapsed="5.909710"/>
+</kw>
+<arg>path=/api/v1/portfolios</arg>
+<arg>expected_status=200</arg>
+<arg>required_key=</arg>
+<doc>Wrapper lokal untuk DataDriver yang meneruskan ke Domain Layer Verify JSON Endpoint Contract.</doc>
+<status status="PASS" start="2026-12-11T14:07:52.704500" elapsed="5.910065"/>
+</kw>
+<kw name="Log Failed Response" owner="api" type="TEARDOWN">
+<if>
+<branch type="IF" condition="&quot;${TEST STATUS}&quot; == &quot;FAIL&quot;">
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<var>${has_response}</var>
+<arg>Variable Should Exist</arg>
+<arg>${LAST_RESPONSE}</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="NOT RUN" start="2026-12-11T14:07:58.615853" elapsed="0.000029"/>
+</kw>
+<if>
+<branch type="IF" condition="${has_response}">
+<kw name="Log" owner="BuiltIn">
+<arg>Status: ${LAST_RESPONSE.status_code}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" start="2026-12-11T14:07:58.616201" elapsed="0.000023"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<arg>Headers: ${LAST_RESPONSE.headers}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" start="2026-12-11T14:07:58.616441" elapsed="0.000020"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<var>${snippet}</var>
+<arg>$LAST_RESPONSE.text[:500]</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="NOT RUN" start="2026-12-11T14:07:58.616627" elapsed="0.000022"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<arg>Body (500 karakter pertama): ${snippet}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" start="2026-12-11T14:07:58.616864" elapsed="0.000019"/>
+</kw>
+<status status="NOT RUN" start="2026-12-11T14:07:58.615974" elapsed="0.000941"/>
+</branch>
+<status status="NOT RUN" start="2026-12-11T14:07:58.615952" elapsed="0.001005"/>
+</if>
+<status status="NOT RUN" start="2026-12-11T14:07:58.615599" elapsed="0.001387"/>
+</branch>
+<status status="PASS" start="2026-12-11T14:07:58.615572" elapsed="0.001440"/>
+</if>
+<doc>[Reporting] Bila test gagal, mencatat status, header, dan 500 karakter pertama body.
+Pasang sebagai Test Teardown. Tidak membuat teardown gagal.</doc>
+<status status="PASS" start="2026-12-11T14:07:58.615264" elapsed="0.001803"/>
+</kw>
+<doc>Daftar portfolio di beranda (D03/D06 API-001)</doc>
+<tag>api</tag>
+<tag>data-driven</tag>
+<tag>feature-home</tag>
+<tag>json</tag>
+<tag>risk-medium</tag>
+<status status="PASS" start="2026-12-11T14:07:52.703899" elapsed="5.913271"/>
+</test>
+<test id="s1-t2" name="API-JSON-02 GET settings endpoint returns 200 JSON" line="14">
+<kw name="Verify JSON Endpoint Contract Template">
+<kw name="Verify JSON Endpoint Contract" owner="route_contract">
+<kw name="Send GET Request" owner="api">
+<kw name="Send API Request" owner="api">
+<kw name="Convert To Upper Case" owner="String">
+<msg time="2026-12-11T14:07:58.621309" level="INFO">${http_method} = GET</msg>
+<var>${http_method}</var>
+<arg>${method}</arg>
+<doc>Converts string to upper case.</doc>
+<status status="PASS" start="2026-12-11T14:07:58.621078" elapsed="0.000270"/>
+</kw>
+<kw name="Ensure Request Is Allowed" owner="api">
+<kw name="Convert To Boolean" owner="BuiltIn">
+<msg time="2026-12-11T14:07:58.622296" level="INFO">${allow_write} = False</msg>
+<var>${allow_write}</var>
+<arg>${ALLOW_WRITE}</arg>
+<doc>Converts the given item to Boolean `True` or `False`.</doc>
+<status status="PASS" start="2026-12-11T14:07:58.621900" elapsed="0.000431"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-12-11T14:07:58.622895" level="INFO">${is_safe} = True</msg>
+<var>${is_safe}</var>
+<arg>$http_method in ('GET', 'HEAD', 'OPTIONS')</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-12-11T14:07:58.622489" elapsed="0.000434"/>
+</kw>
+<if>
+<branch type="IF" condition="not ${is_safe} and not ${allow_write}">
+<kw name="Fail" owner="BuiltIn">
+<arg>Request ${http_method} ditolak: ALLOW_WRITE tidak aktif. Method yang mengubah data dilarang pada SUT produksi tanpa izin pemilik atau staging.</arg>
+<doc>Fails the test or task with the given message and optionally alters its tags.</doc>
+<status status="NOT RUN" start="2026-12-11T14:07:58.623211" elapsed="0.000020"/>
+</kw>
+<status status="NOT RUN" start="2026-12-11T14:07:58.623000" elapsed="0.000300"/>
+</branch>
+<status status="PASS" start="2026-12-11T14:07:58.622977" elapsed="0.000352"/>
+</if>
+<arg>${http_method}</arg>
+<doc>[Navigation, guard, internal] Menolak method yang mengubah data bila ALLOW_WRITE tidak aktif.
+Dipanggil otomatis oleh Send API Request; tidak dipakai langsung di test case.</doc>
+<status status="PASS" start="2026-12-11T14:07:58.621557" elapsed="0.001821"/>
+</kw>
+<kw name="Run Keyword" owner="BuiltIn">
+<kw name="GET On Session" owner="RequestsLibrary">
+<msg time="2026-12-11T14:07:59.204964" level="INFO">GET Request : url=https://wave-projects-center-id.vercel.app/api/v1/settings 
+ path_url=/api/v1/settings 
+ headers={'User-Agent': 'QA-Student-Project/Kelompok4 (api-test; read-only)', 'Accept-Encoding': 'gzip, deflate, zstd', 'Accept': '*/*', 'Connection': 'keep-alive'} 
+ body=None 
+ </msg>
+<msg time="2026-12-11T14:07:59.205300" level="INFO">GET Response : url=https://wave-projects-center-id.vercel.app/api/v1/settings 
+ status=200, reason=OK 
+ headers={'Age': '0', 'Cache-Control': 'public, max-age=0, must-revalidate', 'Content-Encoding': 'gzip', 'Content-Type': 'application/json', 'Date': 'Fri, 11 Dec 2026 07:07:59 GMT', 'Server': 'Vercel', 'Strict-Transport-Security': 'max-age=63072000; includeSubDomains; preload', 'X-Matched-Path': '/api/v1/settings', 'X-Vercel-Cache': 'MISS', 'X-Vercel-Id': 'sin1::iad1::ss5mb-1796972878651-f8947a2fc3b6', 'Transfer-Encoding': 'chunked'} 
+ body={"success":true,"data":{"contact_info":{"address":"","email":"a.pramadhan.id@gmail.com","whatsapp":"085156618435"},"social_media":{"facebook":"","instagram":"","linkedin":""},"prd_template":[{"desc":"Nama proyek, versi dokumen, tanggal, info klien, overview singkat tujuan proyek.","no":1,"title":"Pendahuluan &amp; Ringkasan"},{"desc":"Tabel Objective → Key Result → Target Terukur. Minimal 3-5 goals.","no":2,"title":"Goals &amp; Metrik Terukur (OKR)"},{"desc":"Tabel FR-01 s/d FR-XX: fitur wajib yang harus diimplementasikan, PIC, dan prioritas.","no":3,"title":"Functional Requirements"},{"desc":"Performance (PageSpeed ≥80), Keamanan (XSS/SQLi protection), Skalabilitas, Aksesibilitas.","no":4,"title":"Non-Functional Requirements"},{"desc":"Format: 'Sebagai [Role], saya ingin [aksi], sehingga [manfaat]'. Minimal 5-8 user stories.","no":5,"title":"User Stories"},{"desc":"Daftar tegas apa yang TERMASUK dan TIDAK TERMASUK dalam proyek ini.","no":6,"title":"Scope &amp; Batasan (In-Scope / Out-of-Scope)"},{"desc":"Diagram arsitektur: Frontend → API → Database. Tech stack yang digunakan.","no":7,"title":"Arsitektur Sistem &amp; Data Flow"},{"desc":"Tabel-tabel utama, kolom, tipe data, relasi, index. Gambarkan ERD jika memungkinkan.","no":8,"title":"Schema Database"},{"desc":"Daftar endpoint: Method, Path, Body, Response, Auth. Grouped by modul.","no":9,"title":"API Specification"},{"desc":"Color palette, tipografi, layout utama, responsivitas target (Mobile-first).","no":10,"title":"UI/UX Wireframe &amp; Design Guidelines"},{"desc":"Matriks akses: Role × Fitur → CRUD permissions.","no":11,"title":"Pemetaan Akses per Role"},{"desc":"Daftar integrasi: Payment Gateway, Email (Brevo), Storage (Cloudinary), AI (Gemini), dll.","no":12,"title":"Integrasi Pihak Ketiga"},{"desc":"Meta tags, Open Graph, sitemap, lazy loading, image optimization.","no":13,"title":"SEO &amp; Performance Optimization"},{"desc":"Unit test, integration test, UAT, browser testing matrix.","no":14,"title":"Testing Strategy"},{"desc":"Environment (dev/staging/prod), CI/CD pipeline, domain config.","no":15,"title":"Deployment Strategy"},{"desc":"Logging, error tracking (Sentry), uptime monitoring, alerting.","no":16,"title":"DevOps &amp; Monitoring"},{"desc":"HTTPS, CORS, rate limiting, input sanitization, JWT/session management.","no":17,"title":"Security Checklist"},{"desc":"Breakdown biaya per modul/fase, metode pembayaran (DP 30% / Full), jadwal pelunasan.","no":18,"title":"Estimasi Biaya &amp; Rincian Pembayaran"},{"desc":"Tools kolaborasi, frekuensi update, PIC per role, channel komunikasi.","no":19,"title":"Komunikasi &amp; Kolaborasi"},{"desc":"Gantt chart / milestone, identifikasi risiko, mitigasi, plan B.","no":20,"title":"Timeline &amp; Manajemen Risiko"},{"desc":"Tabel tanda tangan: Super Admin, Admin, Developer, Customer — dengan tanggal persetujuan.","no":21,"title":"Persetujuan &amp; Lembar Pengesahan (Sign-Off)"},{"desc":"Metrik: Page Views, Conversion Rate, Bounce Rate, Funnel Drop-Off. Tool: GA4/Vercel Analytics.","no":22,"title":"Analytics &amp; Conversion Tracking"},{"desc":"7 item kepatuhan: Consent, Data Minimization, Hak Hapus, Enkripsi, Privacy Policy, Retention, Third-Party.","no":23,"title":"Kepatuhan Data Pribadi (UU PDP)"},{"desc":"Tabel RTO/RPO per komponen (DB, File, Code). Prosedur DR 5 langkah.","no":24,"title":"Backup &amp; Disaster Recovery"},{"desc":"9 kriteria: Functional, Responsive, Cross-Browser, Performance ≥80, Security, Code Review, UAT.","no":25,"title":"Acceptance Criteria / Definition of Done"},{"desc":"4 tier dukungan: Bug Fix (30 hari), Minor Revision (14 hari), Tech Support, Training/Onboarding.","no":26,"title":"SLA Dukungan Pasca Go-Live"},{"desc":"15+ istilah teknis: PRD, MVP, SLA, RTO, RPO, UU PDP, Go-Live, Handover, CI/CD, API, Webhook, dll.","no":27,"title":"Glossary / Daftar Istilah"}]}} 
+ </msg>
+<arg>${alias}</arg>
+<arg>${path}</arg>
+<arg>params=${params}</arg>
+<arg>json=${body}</arg>
+<arg>headers=${headers}</arg>
+<arg>expected_status=anything</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-12-11T14:07:58.623912" elapsed="0.581640"/>
+</kw>
+<msg time="2026-12-11T14:07:59.205834" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>${http_method} On Session</arg>
+<arg>${alias}</arg>
+<arg>${path}</arg>
+<arg>params=${params}</arg>
+<arg>json=${body}</arg>
+<arg>headers=${headers}</arg>
+<arg>expected_status=anything</arg>
+<doc>Executes the given keyword with the given arguments.</doc>
+<status status="PASS" start="2026-12-11T14:07:58.623507" elapsed="0.582367"/>
+</kw>
+<kw name="Set Test Variable" owner="BuiltIn">
+<msg time="2026-12-11T14:07:59.207566" level="INFO">${LAST_RESPONSE} = &lt;Response [200]&gt;</msg>
+<arg>${LAST_RESPONSE}</arg>
+<arg>${response}</arg>
+<doc>Makes the variable available everywhere within the scope of the current test.</doc>
+<status status="PASS" start="2026-12-11T14:07:59.206286" elapsed="0.001411"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-12-11T14:08:00.209165" level="INFO">Slept 1 second.</msg>
+<arg>${API_THROTTLE}</arg>
+<doc>Pauses execution for the given time.</doc>
+<status status="PASS" start="2026-12-11T14:07:59.207917" elapsed="1.001487"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-12-11T14:08:00.209556" elapsed="0.000124"/>
+</return>
+<msg time="2026-12-11T14:08:00.209973" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>GET</arg>
+<arg>${path}</arg>
+<arg>alias=${alias}</arg>
+<arg>params=${params}</arg>
+<doc>[Navigation] Mengirim request HTTP dan menyimpan respons sebagai ${LAST_RESPONSE} (lingkup test).
+Status non-2xx TIDAK menggagalkan keyword ini; penilaian dilakukan keyword Verification.
+Parameter: method (wajib); path (wajib); alias (sut); params (kosong); body (kosong, JSON); headers (kosong).</doc>
+<status status="PASS" start="2026-12-11T14:07:58.620522" elapsed="1.589496"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-12-11T14:08:00.210108" elapsed="0.000042"/>
+</return>
+<arg>${path}</arg>
+<doc>[Navigation] Pintasan untuk request GET (aman, hanya baca).
+Parameter: path (wajib); params (kosong); alias (sut).</doc>
+<status status="PASS" start="2026-12-11T14:07:58.619786" elapsed="1.590473"/>
+</kw>
+<kw name="Verify Response Status Is" owner="api">
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2026-12-11T14:08:00.211901" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${LAST_RESPONSE.status_code}</arg>
+<arg>${expected}</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-12-11T14:08:00.211195" elapsed="0.000839"/>
+</kw>
+<arg>${expected_status}</arg>
+<doc>[Verification] Memastikan kode status respons terakhir sama dengan yang diharapkan.
+Parameter: expected (wajib).</doc>
+<status status="PASS" start="2026-12-11T14:08:00.210587" elapsed="0.001540"/>
+</kw>
+<kw name="Verify Response Header Contains" owner="api">
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-12-11T14:08:00.213599" level="INFO">${value} = application/json</msg>
+<var>${value}</var>
+<arg>$LAST_RESPONSE.headers.get($header, '')</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-12-11T14:08:00.212862" elapsed="0.000786"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${value}</arg>
+<arg>${expected}</arg>
+<arg>ignore_case=True</arg>
+<arg>msg=Header '${header}' tidak memuat '${expected}' (nilai: '${value}')</arg>
+<doc>Fails if the `container` does not contain the `item` one or more times.</doc>
+<status status="PASS" start="2026-12-11T14:08:00.213865" elapsed="0.000748"/>
+</kw>
+<arg>Content-Type</arg>
+<arg>application/json</arg>
+<doc>[Verification] Memastikan header respons memuat teks yang diharapkan (nama header tidak peka huruf besar-kecil).
+Parameter: header (wajib); expected (wajib).</doc>
+<status status="PASS" start="2026-12-11T14:08:00.212348" elapsed="0.002381"/>
+</kw>
+<if>
+<branch type="IF" condition="&quot;${required_key}&quot; != &quot;&quot;">
+<kw name="Verify Response JSON Has Key" owner="api">
+<arg>${required_key}</arg>
+<doc>[Verification] Memastikan body JSON memuat kunci level atas. Bila body berupa list, elemen pertama yang diperiksa.
+Parameter: key (wajib).</doc>
+<status status="NOT RUN" start="2026-12-11T14:08:00.215387" elapsed="0.000041"/>
+</kw>
+<status status="NOT RUN" start="2026-12-11T14:08:00.214904" elapsed="0.000576"/>
+</branch>
+<status status="PASS" start="2026-12-11T14:08:00.214848" elapsed="0.000676"/>
+</if>
+<arg>${path}</arg>
+<arg>${expected_status}</arg>
+<arg>${required_key}</arg>
+<doc>[Composite] GET ke endpoint JSON lalu memeriksa status, tipe konten JSON, dan kunci wajib (bila diisi).
+Parameter (semua wajib): path; expected_status; required_key (kosong = tidak dicek).</doc>
+<status status="PASS" start="2026-12-11T14:07:58.619321" elapsed="1.596285"/>
+</kw>
+<arg>path=/api/v1/settings</arg>
+<arg>expected_status=200</arg>
+<arg>required_key=</arg>
+<doc>Wrapper lokal untuk DataDriver yang meneruskan ke Domain Layer Verify JSON Endpoint Contract.</doc>
+<status status="PASS" start="2026-12-11T14:07:58.618876" elapsed="1.596820"/>
+</kw>
+<kw name="Log Failed Response" owner="api" type="TEARDOWN">
+<if>
+<branch type="IF" condition="&quot;${TEST STATUS}&quot; == &quot;FAIL&quot;">
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<var>${has_response}</var>
+<arg>Variable Should Exist</arg>
+<arg>${LAST_RESPONSE}</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="NOT RUN" start="2026-12-11T14:08:00.217229" elapsed="0.000080"/>
+</kw>
+<if>
+<branch type="IF" condition="${has_response}">
+<kw name="Log" owner="BuiltIn">
+<arg>Status: ${LAST_RESPONSE.status_code}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" start="2026-12-11T14:08:00.217798" elapsed="0.000032"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<arg>Headers: ${LAST_RESPONSE.headers}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" start="2026-12-11T14:08:00.218117" elapsed="0.000027"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<var>${snippet}</var>
+<arg>$LAST_RESPONSE.text[:500]</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="NOT RUN" start="2026-12-11T14:08:00.218357" elapsed="0.000030"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<arg>Body (500 karakter pertama): ${snippet}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" start="2026-12-11T14:08:00.218664" elapsed="0.000025"/>
+</kw>
+<status status="NOT RUN" start="2026-12-11T14:08:00.217481" elapsed="0.001250"/>
+</branch>
+<status status="NOT RUN" start="2026-12-11T14:08:00.217439" elapsed="0.001349"/>
+</if>
+<status status="NOT RUN" start="2026-12-11T14:08:00.216761" elapsed="0.002070"/>
+</branch>
+<status status="PASS" start="2026-12-11T14:08:00.216732" elapsed="0.002131"/>
+</if>
+<doc>[Reporting] Bila test gagal, mencatat status, header, dan 500 karakter pertama body.
+Pasang sebagai Test Teardown. Tidak membuat teardown gagal.</doc>
+<status status="PASS" start="2026-12-11T14:08:00.216363" elapsed="0.002584"/>
+</kw>
+<doc>Konfigurasi publik situs (D03/D06 API-002)</doc>
+<tag>api</tag>
+<tag>data-driven</tag>
+<tag>feature-home</tag>
+<tag>json</tag>
+<tag>risk-medium</tag>
+<status status="PASS" start="2026-12-11T14:07:58.617615" elapsed="1.601479"/>
+</test>
+<test id="s1-t3" name="API-JSON-03 GET packages endpoint returns 200 JSON" line="14">
+<kw name="Verify JSON Endpoint Contract Template">
+<kw name="Verify JSON Endpoint Contract" owner="route_contract">
+<kw name="Send GET Request" owner="api">
+<kw name="Send API Request" owner="api">
+<kw name="Convert To Upper Case" owner="String">
+<msg time="2026-12-11T14:08:00.223058" level="INFO">${http_method} = GET</msg>
+<var>${http_method}</var>
+<arg>${method}</arg>
+<doc>Converts string to upper case.</doc>
+<status status="PASS" start="2026-12-11T14:08:00.222822" elapsed="0.000277"/>
+</kw>
+<kw name="Ensure Request Is Allowed" owner="api">
+<kw name="Convert To Boolean" owner="BuiltIn">
+<msg time="2026-12-11T14:08:00.224108" level="INFO">${allow_write} = False</msg>
+<var>${allow_write}</var>
+<arg>${ALLOW_WRITE}</arg>
+<doc>Converts the given item to Boolean `True` or `False`.</doc>
+<status status="PASS" start="2026-12-11T14:08:00.223674" elapsed="0.000473"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-12-11T14:08:00.224847" level="INFO">${is_safe} = True</msg>
+<var>${is_safe}</var>
+<arg>$http_method in ('GET', 'HEAD', 'OPTIONS')</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-12-11T14:08:00.224337" elapsed="0.000547"/>
+</kw>
+<if>
+<branch type="IF" condition="not ${is_safe} and not ${allow_write}">
+<kw name="Fail" owner="BuiltIn">
+<arg>Request ${http_method} ditolak: ALLOW_WRITE tidak aktif. Method yang mengubah data dilarang pada SUT produksi tanpa izin pemilik atau staging.</arg>
+<doc>Fails the test or task with the given message and optionally alters its tags.</doc>
+<status status="NOT RUN" start="2026-12-11T14:08:00.225243" elapsed="0.000027"/>
+</kw>
+<status status="NOT RUN" start="2026-12-11T14:08:00.224979" elapsed="0.000334"/>
+</branch>
+<status status="PASS" start="2026-12-11T14:08:00.224950" elapsed="0.000398"/>
+</if>
+<arg>${http_method}</arg>
+<doc>[Navigation, guard, internal] Menolak method yang mengubah data bila ALLOW_WRITE tidak aktif.
+Dipanggil otomatis oleh Send API Request; tidak dipakai langsung di test case.</doc>
+<status status="PASS" start="2026-12-11T14:08:00.223329" elapsed="0.002078"/>
+</kw>
+<kw name="Run Keyword" owner="BuiltIn">
+<kw name="GET On Session" owner="RequestsLibrary">
+<msg time="2026-12-11T14:08:00.780195" level="INFO">GET Request : url=https://wave-projects-center-id.vercel.app/api/v1/packages 
+ path_url=/api/v1/packages 
+ headers={'User-Agent': 'QA-Student-Project/Kelompok4 (api-test; read-only)', 'Accept-Encoding': 'gzip, deflate, zstd', 'Accept': '*/*', 'Connection': 'keep-alive'} 
+ body=None 
+ </msg>
+<msg time="2026-12-11T14:08:00.780498" level="INFO">GET Response : url=https://wave-projects-center-id.vercel.app/api/v1/packages 
+ status=200, reason=OK 
+ headers={'Age': '0', 'Cache-Control': 'public, max-age=0, must-revalidate', 'Content-Encoding': 'gzip', 'Content-Type': 'application/json', 'Date': 'Fri, 11 Dec 2026 07:08:00 GMT', 'Server': 'Vercel', 'Strict-Transport-Security': 'max-age=63072000; includeSubDomains; preload', 'X-Matched-Path': '/api/v1/packages', 'X-Vercel-Cache': 'MISS', 'X-Vercel-Id': 'sin1::iad1::vvnbb-1796972880255-83de8b445f7b', 'Transfer-Encoding': 'chunked'} 
+ body={"success":true,"data":[{"id":3,"name":"Starter / Landing Page (Web Profile Basic)","price":750000,"is_active":1,"code":["1 Halaman Landing Page Responsif","Integrasi Tombol WhatsApp / Form Kontak","SEO Basic &amp; Bebas Biaya Maintenance Awal","Revisi Maksimal 2 Kali","Setup Domain &amp; Hosting selama satu tahun awal.","❌ Tanpa Dashboard Admin / Sistem Login"],"created_at":"2026-06-30T15:56:14.000Z","updated_at":"2026-10-27T17:22:44.000Z","tag":"UMKM, F&amp;B &amp; Portofolio","desc":"Landing page 1 halaman modern &amp; responsif. Cocok untuk promosikan produk/jasa, link bio, dan langsung terhubung ke WhatsApp.","popular":0,"estimated_days":7,"features":["1 Halaman Landing Page Responsif","Integrasi Tombol WhatsApp / Form Kontak","SEO Basic &amp; Bebas Biaya Maintenance Awal","Revisi Maksimal 2 Kali","Setup Domain &amp; Hosting selama satu tahun awal.","❌ Tanpa Dashboard Admin / Sistem Login"]},{"id":2,"name":"Professional Web","price":2500000,"is_active":1,"code":["Multi-Halaman (Home, Profil, Layanan, Berita, Kontak)","Dashboard Admin (Kelola Berita/Konten Sendiri)","Modul Form Pendaftaran / PPDB Online Dasar","Gratis Domain &amp; Hosting pada satu tahun awal","Revisi Maksimal 3 Kali","❌ Tanpa Payment Gateway Otomatis / Custom App Kompleks"],"created_at":"2026-06-30T15:56:14.000Z","updated_at":"2026-10-27T17:02:06.000Z","tag":"Sekolah, Pesantren &amp; Business","desc":"Website multi-halaman lengkap dengan Panel Admin. Solusi tepat untuk profil sekolah, PPDB online dasar, atau profil perusahaan.","popular":0,"estimated_days":14,"features":["Multi-Halaman (Home, Profil, Layanan, Berita, Kontak)","Dashboard Admin (Kelola Berita/Konten Sendiri)","Modul Form Pendaftaran / PPDB Online Dasar","Gratis Domain &amp; Hosting pada satu tahun awal","Revisi Maksimal 3 Kali","❌ Tanpa Payment Gateway Otomatis / Custom App Kompleks"]},{"id":4,"name":"E-Commerce / Toko Online (F&amp;B / Retail)","price":3500000,"is_active":1,"code":["Katalog Produk &amp; Kategori (Bisa tambah/edit produk sendiri).","Keranjang Belanja &amp; Kalkulasi Total Otomatis.","Checkout via WhatsApp / Integrasi Payment Gateway Dasar.","Dashboard Admin untuk Cek Pesanan.","Gratis Domain &amp; Hosting 1 Tahun.","Revisi Maksimal 3 Kali.","❌ Belum Termasuk Sistem POS Kasir / WMS Stok Gudang Kompleks."],"created_at":"2026-06-30T15:56:14.000Z","updated_at":"2026-10-27T17:21:23.000Z","tag":"UMKM /F&amp;B","desc":"Website toko online / katalog produk mandiri. Dilengkapi keranjang belanja, manajemen produk, dan tombol checkout langsung ke WhatsApp atau Payment Gateway.","popular":0,"estimated_days":30,"features":["Katalog Produk &amp; Kategori (Bisa tambah/edit produk sendiri).","Keranjang Belanja &amp; Kalkulasi Total Otomatis.","Checkout via WhatsApp / Integrasi Payment Gateway Dasar.","Dashboard Admin untuk Cek Pesanan.","Gratis Domain &amp; Hosting 1 Tahun.","Revisi Maksimal 3 Kali.","❌ Belum Termasuk Sistem POS Kasir / WMS Stok Gudang Kompleks."]},{"id":1,"name":"Custom Enterprise App","price":25000000,"is_active":1,"code":["Full-Stack Custom System (Laravel / Next.js)","Multi-User Role (Admin, Staff, Owner)","Database Dedicated &amp; Integrasi API","Fitur Custom (GPS / QR / Scanner / Payment / Laporan DLL )","Pelatihan Penggunaan &amp; Panduan Sistem","aransi Maintenance Bug &amp; Error selama 3 bulan petama."],"created_at":"2026-06-30T15:56:14.000Z","updated_at":"2026-10-27T17:09:41.000Z","tag":"Sistem Bisnis &amp; Internal","desc":"Aplikasi web custom full-stack sesuai kebutuhan bisnis (WMS, POS, ERP, Sistem Digital). Harga dapat disesuaikan skala fitur","popular":0,"estimated_days":30,"features":["Full-Stack Custom System (Laravel / Next.js)","Multi-User Role (Admin, Staff, Owner)","Database Dedicated &amp; Integrasi API","Fitur Custom (GPS / QR / Scanner / Payment / Laporan DLL )","Pelatihan Penggunaan &amp; Panduan Sistem","aransi Maintenance Bug &amp; Error selama 3 bulan petama."]}]} 
+ </msg>
+<arg>${alias}</arg>
+<arg>${path}</arg>
+<arg>params=${params}</arg>
+<arg>json=${body}</arg>
+<arg>headers=${headers}</arg>
+<arg>expected_status=anything</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-12-11T14:08:00.226031" elapsed="0.554805"/>
+</kw>
+<msg time="2026-12-11T14:08:00.781184" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>${http_method} On Session</arg>
+<arg>${alias}</arg>
+<arg>${path}</arg>
+<arg>params=${params}</arg>
+<arg>json=${body}</arg>
+<arg>headers=${headers}</arg>
+<arg>expected_status=anything</arg>
+<doc>Executes the given keyword with the given arguments.</doc>
+<status status="PASS" start="2026-12-11T14:08:00.225562" elapsed="0.555675"/>
+</kw>
+<kw name="Set Test Variable" owner="BuiltIn">
+<msg time="2026-12-11T14:08:00.783097" level="INFO">${LAST_RESPONSE} = &lt;Response [200]&gt;</msg>
+<arg>${LAST_RESPONSE}</arg>
+<arg>${response}</arg>
+<doc>Makes the variable available everywhere within the scope of the current test.</doc>
+<status status="PASS" start="2026-12-11T14:08:00.781706" elapsed="0.001463"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-12-11T14:08:01.785638" level="INFO">Slept 1 second.</msg>
+<arg>${API_THROTTLE}</arg>
+<doc>Pauses execution for the given time.</doc>
+<status status="PASS" start="2026-12-11T14:08:00.783361" elapsed="1.002638"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-12-11T14:08:01.786222" elapsed="0.000155"/>
+</return>
+<msg time="2026-12-11T14:08:01.786800" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>GET</arg>
+<arg>${path}</arg>
+<arg>alias=${alias}</arg>
+<arg>params=${params}</arg>
+<doc>[Navigation] Mengirim request HTTP dan menyimpan respons sebagai ${LAST_RESPONSE} (lingkup test).
+Status non-2xx TIDAK menggagalkan keyword ini; penilaian dilakukan keyword Verification.
+Parameter: method (wajib); path (wajib); alias (sut); params (kosong); body (kosong, JSON); headers (kosong).</doc>
+<status status="PASS" start="2026-12-11T14:08:00.222259" elapsed="1.564602"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-12-11T14:08:01.786982" elapsed="0.000050"/>
+</return>
+<arg>${path}</arg>
+<doc>[Navigation] Pintasan untuk request GET (aman, hanya baca).
+Parameter: path (wajib); params (kosong); alias (sut).</doc>
+<status status="PASS" start="2026-12-11T14:08:00.221517" elapsed="1.565668"/>
+</kw>
+<kw name="Verify Response Status Is" owner="api">
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2026-12-11T14:08:01.789414" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${LAST_RESPONSE.status_code}</arg>
+<arg>${expected}</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-12-11T14:08:01.788425" elapsed="0.001156"/>
+</kw>
+<arg>${expected_status}</arg>
+<doc>[Verification] Memastikan kode status respons terakhir sama dengan yang diharapkan.
+Parameter: expected (wajib).</doc>
+<status status="PASS" start="2026-12-11T14:08:01.787621" elapsed="0.002315"/>
+</kw>
+<kw name="Verify Response Header Contains" owner="api">
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-12-11T14:08:01.792734" level="INFO">${value} = application/json</msg>
+<var>${value}</var>
+<arg>$LAST_RESPONSE.headers.get($header, '')</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-12-11T14:08:01.791953" elapsed="0.000844"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${value}</arg>
+<arg>${expected}</arg>
+<arg>ignore_case=True</arg>
+<arg>msg=Header '${header}' tidak memuat '${expected}' (nilai: '${value}')</arg>
+<doc>Fails if the `container` does not contain the `item` one or more times.</doc>
+<status status="PASS" start="2026-12-11T14:08:01.793034" elapsed="0.000959"/>
+</kw>
+<arg>Content-Type</arg>
+<arg>application/json</arg>
+<doc>[Verification] Memastikan header respons memuat teks yang diharapkan (nama header tidak peka huruf besar-kecil).
+Parameter: header (wajib); expected (wajib).</doc>
+<status status="PASS" start="2026-12-11T14:08:01.790874" elapsed="0.003281"/>
+</kw>
+<if>
+<branch type="IF" condition="&quot;${required_key}&quot; != &quot;&quot;">
+<kw name="Verify Response JSON Has Key" owner="api">
+<arg>${required_key}</arg>
+<doc>[Verification] Memastikan body JSON memuat kunci level atas. Bila body berupa list, elemen pertama yang diperiksa.
+Parameter: key (wajib).</doc>
+<status status="NOT RUN" start="2026-12-11T14:08:01.794847" elapsed="0.000047"/>
+</kw>
+<status status="NOT RUN" start="2026-12-11T14:08:01.794302" elapsed="0.000652"/>
+</branch>
+<status status="PASS" start="2026-12-11T14:08:01.794256" elapsed="0.000745"/>
+</if>
+<arg>${path}</arg>
+<arg>${expected_status}</arg>
+<arg>${required_key}</arg>
+<doc>[Composite] GET ke endpoint JSON lalu memeriksa status, tipe konten JSON, dan kunci wajib (bila diisi).
+Parameter (semua wajib): path; expected_status; required_key (kosong = tidak dicek).</doc>
+<status status="PASS" start="2026-12-11T14:08:00.221048" elapsed="1.574038"/>
+</kw>
+<arg>path=/api/v1/packages</arg>
+<arg>expected_status=200</arg>
+<arg>required_key=</arg>
+<doc>Wrapper lokal untuk DataDriver yang meneruskan ke Domain Layer Verify JSON Endpoint Contract.</doc>
+<status status="PASS" start="2026-12-11T14:08:00.220546" elapsed="1.574624"/>
+</kw>
+<kw name="Log Failed Response" owner="api" type="TEARDOWN">
+<if>
+<branch type="IF" condition="&quot;${TEST STATUS}&quot; == &quot;FAIL&quot;">
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<var>${has_response}</var>
+<arg>Variable Should Exist</arg>
+<arg>${LAST_RESPONSE}</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="NOT RUN" start="2026-12-11T14:08:01.796333" elapsed="0.000030"/>
+</kw>
+<if>
+<branch type="IF" condition="${has_response}">
+<kw name="Log" owner="BuiltIn">
+<arg>Status: ${LAST_RESPONSE.status_code}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" start="2026-12-11T14:08:01.796687" elapsed="0.000022"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<arg>Headers: ${LAST_RESPONSE.headers}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" start="2026-12-11T14:08:01.796928" elapsed="0.000020"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<var>${snippet}</var>
+<arg>$LAST_RESPONSE.text[:500]</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="NOT RUN" start="2026-12-11T14:08:01.797112" elapsed="0.000023"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<arg>Body (500 karakter pertama): ${snippet}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" start="2026-12-11T14:08:01.797351" elapsed="0.000020"/>
+</kw>
+<status status="NOT RUN" start="2026-12-11T14:08:01.796453" elapsed="0.000950"/>
+</branch>
+<status status="NOT RUN" start="2026-12-11T14:08:01.796431" elapsed="0.001005"/>
+</if>
+<status status="NOT RUN" start="2026-12-11T14:08:01.796070" elapsed="0.001394"/>
+</branch>
+<status status="PASS" start="2026-12-11T14:08:01.796041" elapsed="0.001449"/>
+</if>
+<doc>[Reporting] Bila test gagal, mencatat status, header, dan 500 karakter pertama body.
+Pasang sebagai Test Teardown. Tidak membuat teardown gagal.</doc>
+<status status="PASS" start="2026-12-11T14:08:01.795726" elapsed="0.001819"/>
+</kw>
+<doc>Katalog paket layanan dari DB TiDB (D03/D06 API-003 R-002)</doc>
+<tag>api</tag>
+<tag>data-driven</tag>
+<tag>feature-order</tag>
+<tag>json</tag>
+<tag>risk-high</tag>
+<status status="PASS" start="2026-12-11T14:08:00.219450" elapsed="1.578182"/>
+</test>
+<kw name="End API Session" owner="api" type="TEARDOWN">
+<kw name="Delete All Sessions" owner="RequestsLibrary">
+<msg time="2026-12-11T14:08:01.798804" level="INFO">Deleting All Sessions</msg>
+<doc>Removes all the session objects </doc>
+<status status="PASS" start="2026-12-11T14:08:01.798712" elapsed="0.000215"/>
+</kw>
+<doc>[Navigation, housekeeping] Menutup semua sesi HTTP. Dipakai di Suite Teardown.</doc>
+<status status="PASS" start="2026-12-11T14:08:01.798512" elapsed="0.000484"/>
+</kw>
+<doc>Suite API JSON data-driven (D14). Endpoint dari observasi DevTools (D03/D06), GET saja.</doc>
+<status status="PASS" start="2026-12-11T14:07:52.165400" elapsed="9.633662"/>
+</suite>
+<statistics>
+<total>
+<stat pass="3" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+<stat pass="3" fail="0" skip="0">api</stat>
+<stat pass="3" fail="0" skip="0">data-driven</stat>
+<stat pass="2" fail="0" skip="0">feature-home</stat>
+<stat pass="1" fail="0" skip="0">feature-order</stat>
+<stat pass="3" fail="0" skip="0">json</stat>
+<stat pass="1" fail="0" skip="0">risk-high</stat>
+<stat pass="2" fail="0" skip="0">risk-medium</stat>
+</tag>
+<suite>
+<stat name="Api Json Dd" id="s1" pass="3" fail="0" skip="0">Api Json Dd</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
