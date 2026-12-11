@@ -1,0 +1,33 @@
+D19 - KEYWORD LIBRARY CHECK
+Tester: Fitrah
+Hari: D19
+Pertemuan: P16
+Tanggal: 2026-12-11
+
+1. DOCUMENT CHECK
+File: keyword-library/keyword-library.md
+Status: CREATED
+Line count: 231
+
+2. KEYWORD COUNT
+Domain Keywords (DK): 22
+Interface Keywords (IK): 23
+Total: 45
+Status: MATCH
+
+3. REPOSITORY CHECK
+Command: git diff --check
+Result: No whitespace errors found.
+
+4. TABLE F.1 CHECK
+Status: DOCUMENTED
+Catatan: Dokumentasi keyword gabungan disusun dari Domain Layer dan Interface Layer.
+
+5. TABLE F.4 CHECK
+Status: GAP FOUND
+Catatan: Dokumen Test Procedure (TP) belum tersedia pada repository saat pemeriksaan.
+KTC dan test-data CSV tersedia, tetapi belum menggantikan dokumen TP.
+
+6. SCOPE
+Tidak mengubah file JSON milik anggota lain.
+Tidak menjalankan pengujian yang mengubah data SUT.
