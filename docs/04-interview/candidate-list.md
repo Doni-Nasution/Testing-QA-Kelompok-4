@@ -40,5 +40,3 @@
 | Tanggal | Inisial | Kanal | Ringkasan |
 |---|---|---|---|
 | [DD-MM-2026] | [..] | [..] | Pesan perkenalan dikirim |
-
-![Dokumentasi Wawancara Narasumber - Muhammad Bilal](./foto-wawancara-narasumber.jpg)
