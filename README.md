@@ -471,11 +471,11 @@ Penilaian jujur terhadap isi repositori per modul. **Selesai** berarti ada artef
 > Diisi pada D21 dari `git shortlog -sn` dan daftar PR.
 
 | Anggota | Jumlah commit | PR | Ringkasan kontribusi |
-| :--- | :---: | :---: | :--- |
-| Doni Nasution | [isi] | [isi] | [isi] |
-| Fiyado Yudha Witama | [isi] | [isi] | [isi] |
-| Fitrah Gisma Ripan | [isi] | [isi] | [isi] |
-| Ghatfani Muhammad Ilham | [isi] | [isi] | [isi] |
+|---|---|---|---|
+| Doni Nasution | `<commit>` | `<#PR>` | QA Lead / Test Manager: manajemen repositori & rilis, *Test Plan*, manajemen cacat (*bug reports*), UAT, wawancara QA, dan kompilasi laporan akhir. |
+| Fiyado Yudha Witama | `<commit>` | `<#PR>` | Domain Expert [D.2]: spesifikasi alur bisnis SUT, *workload model* uji kinerja, validasi domain keyword, dan log eksekusi. |
+| Fitrah Gisma Ripan | `<commit>` | `<#PR>` | Test Designer [D.3]: perancangan *test case*, matriks ketertelusuran (*traceability matrix*), dan spesifikasi *Domain/Interface keyword* (`keyword-library/`). |
+| Ghatfani Muhammad Ilham | `<commit>` | `<#PR>` | Test Automation Expert [D.4]: framework Robot Framework dua lapis, uji API & `pytest` (*unit/integration*), skrip validasi JSON, CI GitHub Actions, uji `k6` & `OWASP ZAP`, serta dokumentasi *How to run*. |
 
 Baca [CONTRIBUTING.md](CONTRIBUTING.md) sebelum berkontribusi.
 
