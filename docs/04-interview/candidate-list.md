@@ -35,6 +35,8 @@
 - D06: pelaksanaan wawancara (DN memimpin, FG mencatat)
 - D19: kirim paket validasi
 
+![Dokumentasi Wawancara Narasumber - Muhammad Bilal](./foto-wawancara-narasumber.jpeg)
+
 ## Log Kontak
 
 | Tanggal | Inisial | Kanal | Ringkasan |
