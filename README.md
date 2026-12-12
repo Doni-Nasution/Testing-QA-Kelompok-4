@@ -396,10 +396,10 @@ Dari seluruh pengujian yang dijalankan terhadap SUT (31 test Robot, 8 integrasi,
 
 | Item | Isi |
 | :--- | :--- |
-| Narasumber (nama, jabatan, pengalaman) | [isi setelah narasumber memberi izin] |
-| Tanggal wawancara | [isi] |
-| Masukan utama dan tindak lanjut | [isi] |
-| Perubahan severity / skenario tambahan | [isi] |
+| Narasumber | Muhammad Bilal. QA Engineer,SDET,Software Tester. Pengalaman 5 Tahun |
+| Tanggal wawancara | 05-12-2026 |
+| Masukan utama dan tindak lanjut | Perbanyak Melakukan Test Case |
+| Perubahan severity / skenario tambahan | **Perubahan severity:** Menaikkan tingkat severity risiko/temuan pada alur `/checkout` dan validasi input kritis dari *Medium* ke *High* karena berdampak langsung pada proses transaksi; menyesuaikan ekspektasi verifikasi pada `/chat` agar berfokus pada ketersediaan elemen UI (bukan teks jawaban AI yang nondeterministik). **Skenario tambahan:** Penambahan uji *negative/boundary* (input kosong, panjang ekstrem, karakter khusus) berbasis *data-driven*, verifikasi respons saat terjadi pembatasan laju (*rate limit* HTTP `403`/`429`), serta pengecekan pasif *security headers* tanpa mengubah data produksi. |
 
 ### Kesimpulan
 
